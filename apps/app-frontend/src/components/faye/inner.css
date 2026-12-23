@@ -1,0 +1,515 @@
+/* SPDX-FileCopyrightText: 2026 Faye Launcher contributors */
+/* SPDX-License-Identifier: GPL-3.0-only */
+
+/* Resolve the accent on the same node as the palette. Teleports (including
+   Radix menus) are outside the Vue root, and must not fall back to pink. */
+html:root {
+    --faye-action: var(--color-brand);
+    --faye-on: var(--color-accent-contrast);
+    --faye-ink: #131d30;
+    --faye-dim: #56647b;
+    --faye-quiet: #667389;
+    --faye-card: rgb(255 255 255 / 72%);
+    --faye-raised: rgb(255 255 255 / 89%);
+    --faye-fill: rgb(43 63 105 / 6%);
+    --faye-stroke: rgb(255 255 255 / 72%);
+    --faye-divider: rgb(50 73 108 / 11%);
+    --faye-shadow: 0 9px 28px -14px rgb(49 74 120 / 15%), inset 0 1px 1px rgb(255 255 255 / 70%);
+    --faye-spring: cubic-bezier(0.18, 0.88, 0.25, 1.08);
+    --faye-curve: cubic-bezier(0.2, 0.7, 0.16, 1);
+    --faye-pad: clamp(20px, 3.5vw, 70px);
+    --faye-gap: clamp(12px, 1.35vw, 22px);
+    --faye-corner: clamp(21px, 2.05vw, 32px);
+    --faye-title: clamp(26px, 2.42vw, 38px);
+}
+html:root:is(.dark-mode, .dark, .oled-mode) {
+    --faye-ink: #f5f8ff;
+    --faye-dim: #bec8dc;
+    --faye-quiet: #a1aec5;
+    --faye-card: rgb(41 51 72 / 69%);
+    --faye-raised: rgb(44 54 75 / 94%);
+    --faye-fill: rgb(192 213 255 / 9%);
+    --faye-stroke: rgb(221 238 255 / 10%);
+    --faye-divider: rgb(218 235 255 / 12%);
+    --faye-shadow: 0 10px 26px -13px rgb(1 6 18 / 23%), inset 0 1px 0 rgb(235 245 255 / 7%);
+}
+html:root.oled-mode {
+    --faye-card: rgb(23 24 29 / 94%);
+    --faye-raised: #1b1c22;
+}
+html:root.faye-tint {
+    --faye-action: var(--faye-scene);
+    --faye-on: white;
+    --color-brand: var(--faye-scene);
+    --color-brand-highlight-opaque: var(--color-brand);
+    --color-brand-shadow: color-mix(in srgb, var(--faye-action) 23%, transparent);
+    --color-accent-contrast: white;
+}
+html:root.faye-tint:is(.dark-mode, .dark, .oled-mode) {
+    --color-brand: color-mix(in srgb, var(--faye-scene) 48%, white);
+    --color-accent-contrast: #091325;
+}
+html:root:has(.app-grid-layout.faye-inner):not(.oled-mode) {
+    --color-text-primary: var(--faye-ink);
+    --color-text-default: var(--faye-dim);
+    --color-text-tertiary: var(--faye-quiet);
+    --radius-xl: 24px;
+    --radius-lg: 17px;
+    --radius-md: 13px;
+    --radius-sm: 10px;
+}
+html:root.light-mode:has(.faye-inner) {
+    --surface-1: #f1f5fc;
+    --surface-2: #ffffff;
+    --surface-3: #f5f8fc;
+    --surface-4: #edf2f9;
+    --surface-5: #dae3ef;
+    --color-bg: #f1f5fc;
+}
+html:root.dark-mode:has(.faye-inner):not(.oled-mode) {
+    --surface-1: #151d2a;
+    --surface-2: #222d40;
+    --surface-3: #293548;
+    --surface-4: #354259;
+    --surface-5: #45546c;
+    --color-bg: #151d2a;
+}
+
+/* The wallpaper is decoded once. The narrow colour bands remain visible at
+   the edges while the content field has predictable text contrast. */
+body .faye-backdrop.inner.scenic {
+    background: #e7eef9;
+}
+body .faye-backdrop.inner.scenic img {
+    filter: blur(48px) saturate(0.84);
+    transform: scale(1.16);
+    opacity: 0.21;
+}
+body .faye-backdrop.inner.scenic::after {
+    background:
+        radial-gradient(
+            ellipse 84% 110% at 0% 0%,
+            color-mix(in srgb, var(--color-brand) 11%, #f6faff),
+            transparent 84%
+        ),
+        linear-gradient(
+            165deg,
+            rgb(250 252 255 / 32%),
+            rgb(237 243 252 / 83%) 66%,
+            rgb(230 239 252 / 44%)
+        );
+}
+:is(.dark-mode, .dark, .oled-mode) body .faye-backdrop.inner.scenic {
+    background: #101727;
+}
+:is(.dark-mode, .dark, .oled-mode) body .faye-backdrop.inner.scenic img {
+    opacity: 0.17;
+}
+:is(.dark-mode, .dark, .oled-mode) body .faye-backdrop.inner.scenic::after {
+    background:
+        radial-gradient(
+            ellipse 83% 120% at 0% 0%,
+            color-mix(in srgb, var(--faye-scene) 26%, #121d36),
+            transparent 76%
+        ),
+        linear-gradient(163deg, rgb(10 15 28 / 10%), rgb(12 19 35 / 93%) 64%, rgb(19 27 47 / 60%));
+}
+.oled-mode body .faye-backdrop.inner.scenic::after {
+    background: #000;
+}
+body:has(.faye-inner.disable-advanced-rendering) .faye-backdrop.inner img {
+    display: none;
+}
+body .faye-inner:is(.app-grid-layout, .app-contents) {
+    --top-bar-height: clamp(64px, 9.55vh, 84px) !important;
+    --left-bar-width: 0px !important;
+    border-radius: 0;
+}
+body .faye-inner.faye-scenic:is(.app-grid-layout, .app-contents) {
+    background: transparent !important;
+}
+body .app-contents.faye-inner {
+    grid-template-columns: minmax(0, 1fr) var(--right-bar-width);
+}
+body .app-contents.faye-inner::before,
+body .app-contents.faye-inner .app-sidebar::before {
+    display: none;
+}
+body .app-contents.faye-inner .app-viewport {
+    min-width: 0;
+    scrollbar-gutter: auto;
+}
+.app-contents.faye-inner .page-transition-grid,
+.app-contents.faye-inner .page-transition-layer {
+    min-width: 0;
+}
+.app-contents.faye-inner .page-transition-layer {
+    transition-timing-function: var(--faye-curve);
+}
+body .app-grid-layout.faye-inner .app-grid-statusbar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 0 clamp(14px, 2vw, 36px);
+    background: transparent !important;
+    color: var(--faye-ink);
+    container: system-bar / inline-size;
+}
+body:has([role='dialog'][aria-modal='true']:not(.faye-panel))
+    .app-grid-layout.faye-inner
+    .app-grid-statusbar {
+    z-index: 0;
+}
+.faye-inner .app-grid-statusbar > div:first-child {
+    height: 31px;
+    padding: 0;
+}
+.faye-inner .faye-wordmark {
+    color: var(--faye-ink);
+    font-size: 17px;
+    font-weight: 720;
+    letter-spacing: -0.035em;
+}
+.faye-history,
+.faye-inner .app-grid-statusbar > section,
+.faye-navigation {
+    position: relative;
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    border-radius: 999px;
+    padding: 4px;
+    box-sizing: border-box;
+    color: var(--faye-ink);
+    background: var(--faye-card);
+    border: 1px solid var(--faye-stroke);
+    box-shadow: var(--faye-shadow);
+}
+.faye-history {
+    height: 36px;
+    gap: 0;
+    background: transparent;
+    box-shadow: none;
+    border: 0;
+    padding: 0;
+}
+.faye-navigation {
+    margin-inline: auto;
+    gap: 1px;
+    height: 50px;
+    padding: 4px;
+    isolation: isolate;
+    min-width: 0;
+}
+.faye-navigation::before {
+    content: '';
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 0;
+    width: var(--tab-width, 0);
+    transform: translateX(var(--tab-left, 0));
+    opacity: var(--tab-opacity, 0);
+    border-radius: 999px;
+    background:
+        linear-gradient(175deg, rgb(255 255 255 / 10%), transparent 60%), var(--faye-action);
+    box-shadow:
+        0 5px 13px color-mix(in srgb, var(--faye-action) 25%, transparent),
+        inset 0 1px 1px rgb(255 255 255 / 23%);
+    transition:
+        transform 330ms var(--faye-spring),
+        width 320ms var(--faye-curve),
+        opacity 150ms;
+    z-index: -1;
+}
+.faye-navigation a,
+.faye-history button,
+.faye-inner .app-grid-statusbar section :is(button, .expanded-button) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: transparent;
+    border: 0;
+    height: 34px;
+    min-width: 34px;
+    padding: 0;
+    margin: 0;
+    font-size: 14px;
+    font-weight: 550;
+    border-radius: 999px;
+    color: var(--faye-ink) !important;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: none;
+    transition:
+        color 160ms,
+        background-color 160ms,
+        transform 210ms var(--faye-spring);
+}
+.faye-navigation a {
+    height: 100%;
+    min-width: 0;
+    padding: 0 clamp(12px, 1.17vw, 24px);
+    gap: 7px;
+    white-space: nowrap;
+}
+.faye-navigation a[aria-current='page'] {
+    color: var(--faye-on) !important;
+}
+.faye-navigation a svg {
+    width: 19px;
+    height: 19px;
+    flex: none;
+}
+.faye-history button svg,
+.faye-inner .app-grid-statusbar section button > svg {
+    width: 18px;
+    height: 18px;
+}
+.faye-inner .app-grid-statusbar > section {
+    margin: 0;
+    gap: 0;
+    padding-inline: 5px;
+    flex-shrink: 0;
+}
+.faye-inner .app-grid-statusbar .faye-user-menu {
+    order: -1;
+    height: 34px;
+    background: none;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    backdrop-filter: none;
+    box-shadow: none;
+}
+.faye-inner .app-grid-statusbar section .faye-account-button {
+    padding: 0 10px;
+    gap: 7px;
+}
+.faye-inner .faye-account-button span {
+    max-width: 72px;
+}
+.faye-inner .app-grid-statusbar section > section {
+    margin-left: 4px;
+    gap: 0;
+}
+.faye-inner .app-grid-statusbar section > section::before {
+    content: '';
+    width: 1px;
+    height: 16px;
+    margin-right: 4px;
+    background: var(--faye-divider);
+}
+.faye-inner .app-grid-statusbar section > div:has(.faye-actions) {
+    margin: 0;
+}
+.faye-inner .faye-actions {
+    gap: 0;
+}
+.faye-inner .faye-actions button > span.truncate,
+.faye-inner .faye-actions span.text-sm {
+    display: none;
+}
+.faye-inner .faye-actions > div.grid {
+    margin-left: 3px;
+    border: 0;
+    padding: 0 4px;
+    height: 34px;
+    max-width: 200px;
+    background: var(--faye-fill);
+    border-radius: 999px;
+    gap: 4px;
+}
+.faye-inner .faye-actions > div.grid > a {
+    max-width: 84px;
+}
+.faye-navigation a:not([aria-current]):hover,
+.faye-inner .app-grid-statusbar :is(button, .expanded-button):is(:hover, [aria-expanded='true']) {
+    background: var(--faye-fill);
+    filter: none;
+}
+.faye-inner .app-grid-statusbar section .expanded-button.close-button:hover {
+    background: #df394b;
+    color: white !important;
+}
+.faye-inner .app-grid-statusbar .expanded-button::before {
+    inset: -2px 0;
+}
+.faye-history button:active,
+.faye-navigation a:active,
+.faye-inner .app-grid-statusbar section button:active {
+    transform: scale(0.93);
+}
+.faye-inner .app-grid-statusbar :is(button, a):focus-visible,
+.faye-profile button:focus-visible,
+.faye-pill:focus-visible,
+.faye-tile:focus-visible,
+.faye-segments a:focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 2px;
+}
+@container system-bar (max-width: 1200px) {
+    .faye-inner .faye-wordmark {
+        display: none;
+    }
+    .faye-navigation a {
+        padding-inline: 12px;
+    }
+}
+@container system-bar (max-width: 1060px) {
+    .faye-inner .app-grid-statusbar section .faye-account-button {
+        padding: 0;
+    }
+    .faye-inner .faye-account-button span {
+        display: none;
+    }
+    .faye-navigation a {
+        padding: 0 10px;
+        gap: 5px;
+    }
+    .faye-inner .app-grid-statusbar:has(.faye-actions > .grid) .faye-navigation a {
+        padding-inline: 8px;
+    }
+}
+@media (max-width: 1060px) {
+    body .app-grid-layout.faye-inner .app-grid-statusbar {
+        gap: 7px;
+        padding-inline: 12px;
+    }
+    .faye-inner .app-grid-statusbar:has(.faye-actions > .grid) .faye-actions > .grid {
+        max-width: 181px;
+        gap: 2px;
+    }
+    .faye-inner .app-grid-statusbar:has(.faye-actions > .grid) .faye-navigation a {
+        padding-inline: 8px;
+    }
+    .faye-inner
+        .app-grid-statusbar:has(.faye-actions > .grid)
+        section
+        :is(button, .expanded-button) {
+        min-width: 30px;
+        width: 30px;
+    }
+}
+@container system-bar (max-width: 973px) {
+    .faye-navigation a:not([aria-current]) span {
+        display: none;
+    }
+    .faye-navigation a {
+        padding-inline: 13px;
+    }
+}
+@container system-bar (max-width: 756px) {
+    .faye-navigation a {
+        padding: 0 9px;
+    }
+    .faye-history button + button,
+    .faye-inner .app-grid-statusbar > div:first-child,
+    .faye-inner .app-grid-statusbar .faye-find-icon {
+        display: none;
+    }
+    .faye-inner .app-grid-statusbar section :is(button, .expanded-button) {
+        min-width: 30px;
+        width: 30px;
+    }
+}
+@container system-bar (max-width: 630px) {
+    .faye-navigation a[aria-current] span,
+    .faye-history {
+        display: none;
+    }
+    .faye-navigation a {
+        padding: 0 8px;
+    }
+}
+.faye-inner
+    .app-grid-statusbar:has(.faye-actions > .grid)
+    :is(.faye-wordmark, .faye-account-button span),
+.faye-inner .app-grid-statusbar:has(.faye-navigation.wide-labels) .faye-wordmark {
+    display: none;
+}
+@media (max-width: 1255px) {
+    .faye-inner
+        .app-grid-statusbar:has(.faye-actions > .grid)
+        .faye-navigation
+        a:not([aria-current])
+        span,
+    .faye-inner .faye-navigation.wide-labels a:not([aria-current]) span {
+        display: none;
+    }
+}
+body .app-contents .faye-profile {
+    position: absolute;
+    z-index: 42;
+    width: min(350px, calc(100vw - 32px));
+    max-height: calc(100% - 16px);
+    top: 0;
+    right: clamp(16px, 2vw, 36px);
+    padding: 18px;
+    border: 1px solid var(--faye-stroke);
+    border-radius: 26px;
+    overflow-y: auto;
+    background: var(--faye-raised);
+    backdrop-filter: blur(32px) saturate(155%);
+    box-shadow: 0 18px 65px rgb(8 22 46 / 22%);
+    animation: faye-open 260ms var(--faye-curve);
+}
+.app-contents .faye-dismiss-account {
+    z-index: 41;
+}
+.faye-profile header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.faye-profile header h2 {
+    margin: 0;
+    font-size: 19px;
+    color: var(--faye-ink);
+}
+.faye-profile header button {
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 0;
+    background: var(--faye-fill);
+    cursor: pointer;
+    color: var(--faye-dim);
+}
+.faye-profile header button svg {
+    width: 17px;
+    height: 17px;
+}
+.faye-inner .app-sidebar.faye-context {
+    border-radius: var(--faye-corner);
+    width: calc(100% - 20px);
+    height: calc(100% - 32px);
+    align-self: start;
+    margin: 10px 20px 0 0;
+    background: var(--faye-card);
+    border: 1px solid var(--faye-stroke);
+    box-shadow: var(--faye-shadow);
+    overflow: hidden;
+    --sidebar-control-surface: var(--faye-fill);
+    --sidebar-control-surface-hover: var(--faye-divider);
+    --sidebar-stroke: var(--faye-divider);
+}
+html.faye-still .faye-inner *,
+html.faye-still .faye-inner *::before,
+html.faye-still .faye-profile {
+    animation-duration: 0.01ms !important;
+    transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+    .faye-inner *,
+    .faye-inner *::before,
+    .faye-profile {
+        animation-duration: 0.01ms !important;
+        transition: none !important;
+    }
+}

@@ -1,0 +1,2511 @@
+/* SPDX-FileCopyrightText: 2026 Faye Launcher contributors */
+/* SPDX-License-Identifier: GPL-3.0-only */
+
+/* Shared typographic hierarchy, grouped actions and icon tiles. */
+.faye-page {
+    width: 100%;
+    max-width: 1700px;
+    margin-inline: auto;
+    padding: clamp(12px, 2.4vh, 30px) var(--faye-pad) 30px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--faye-gap);
+    color: var(--faye-ink);
+    box-sizing: border-box;
+}
+.faye-heading,
+.faye-group,
+.faye-pill,
+.faye-segments,
+.faye-tile,
+.faye-glyph,
+.faye-segments a {
+    display: flex;
+    align-items: center;
+}
+.faye-heading {
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin: 0 2px 5px;
+}
+.faye-heading h1,
+.faye-inner .faye-title {
+    color: var(--faye-ink);
+    font-size: var(--faye-title);
+    line-height: 1.32;
+    font-weight: 680;
+    letter-spacing: -0.03em;
+    margin: 0;
+}
+.faye-heading h1 small {
+    margin-left: 12px;
+    font-size: 0.64em;
+    font-weight: 530;
+    color: var(--faye-quiet);
+}
+.faye-group {
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.faye-pill,
+.faye-tile,
+.faye-glyph,
+.faye-segments,
+.faye-segments a {
+    color: var(--faye-ink);
+    text-decoration: none;
+    box-sizing: border-box;
+    border: 0;
+}
+.faye-pill,
+.faye-tile,
+.faye-segments {
+    background: var(--faye-card);
+    box-shadow: var(--faye-shadow);
+    border: 1px solid var(--faye-stroke);
+}
+.faye-pill,
+.faye-tile,
+.faye-segments a {
+    cursor: pointer;
+    transition:
+        background 170ms,
+        transform 200ms var(--faye-spring),
+        box-shadow 170ms;
+}
+.faye-pill,
+.faye-segments a {
+    font-size: 14px;
+    font-weight: 560;
+    padding: 0 18px;
+    gap: 8px;
+    min-height: 41px;
+    border-radius: 999px;
+    white-space: nowrap;
+    justify-content: center;
+}
+.faye-pill svg,
+.faye-tile > svg {
+    width: 18px;
+    height: 18px;
+    flex: none;
+}
+.faye-pill:hover,
+.faye-tile:hover,
+.faye-segments a:not([aria-current]):hover {
+    background: var(--faye-raised);
+    transform: translateY(-1px);
+}
+.faye-pill:active,
+.faye-tile:active,
+.faye-segments a:active {
+    transform: scale(0.98);
+}
+.faye-pill.primary {
+    background: var(--faye-action);
+    color: var(--faye-on);
+    border: 0;
+    box-shadow:
+        0 5px 17px color-mix(in srgb, var(--faye-action) 25%, transparent),
+        inset 0 1px 0 rgb(255 255 255 / 19%);
+}
+.faye-pill.primary:hover {
+    background: color-mix(in srgb, var(--faye-action) 93%, white);
+}
+.faye-pill:disabled {
+    opacity: 0.68;
+    cursor: progress;
+}
+.faye-glyph {
+    --a: #55b5ff;
+    --b: #1667ee;
+    width: 48px;
+    height: 48px;
+    flex: none;
+    justify-content: center;
+    border-radius: 31%;
+    color: white;
+    background: linear-gradient(152deg, var(--a), var(--b) 90%);
+    box-shadow:
+        inset 0 1px 1px rgb(255 255 255 / 44%),
+        0 5px 13px -5px color-mix(in srgb, var(--b) 48%, transparent);
+}
+.faye-glyph svg {
+    width: 52%;
+    height: 52%;
+    stroke-width: 2;
+}
+.faye-glyph[data-tone='green'] {
+    --a: #52ddb3;
+    --b: #06a482;
+}
+.faye-glyph[data-tone='amber'] {
+    --a: #ffca69;
+    --b: #ef8039;
+}
+.faye-glyph[data-tone='violet'] {
+    --a: #b091ff;
+    --b: #7151f0;
+}
+.faye-glyph[data-tone='red'] {
+    --a: #ff9788;
+    --b: #f44963;
+}
+.faye-glyph[data-tone='cyan'] {
+    --a: #6cdfef;
+    --b: #0790c4;
+}
+.faye-glyph[data-tone='slate'] {
+    --a: #9daad1;
+    --b: #556681;
+}
+.faye-tile {
+    min-width: 0;
+    gap: 17px;
+    padding: clamp(18px, 2.2vw, 32px);
+    border-radius: var(--faye-corner);
+    text-align: start;
+}
+.faye-tile > span:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+}
+.faye-tile > svg {
+    color: var(--faye-quiet);
+}
+.faye-tile strong,
+.faye-tile small {
+    display: block;
+    line-height: 1.45;
+}
+.faye-tile strong {
+    font-size: 17px;
+    font-weight: 635;
+}
+.faye-tile small {
+    font-size: 14px;
+    color: var(--faye-dim);
+    margin-top: 4px;
+}
+.faye-segments {
+    padding: 4px;
+    gap: 2px;
+    max-width: 100%;
+    width: fit-content;
+    border-radius: 999px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+.faye-segments a {
+    min-height: 35px;
+    color: var(--faye-dim);
+}
+.faye-segments a[aria-current] {
+    background: var(--faye-fill);
+    color: var(--color-brand);
+}
+.faye-inner .faye-no-match {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: clamp(32px, 8vh, 100px) 24px;
+    background: var(--faye-card);
+    border: 1px solid var(--faye-stroke);
+    border-radius: var(--faye-corner);
+    color: var(--faye-dim);
+}
+.faye-no-match > svg {
+    width: 40px;
+    height: 40px;
+    color: var(--color-brand);
+}
+/* Library. A first install is a single decision, with two migration options.
+   As soon as there are instances the scene shrinks to a resume strip. */
+.faye-library {
+    max-width: 1630px;
+}
+.faye-library.is-empty {
+    max-width: 1540px;
+}
+.library-scene {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: calc(var(--faye-corner) + 5px);
+    color: #fff;
+    min-height: clamp(176px, 25vh, 238px);
+    display: flex;
+    align-items: center;
+    background:
+        radial-gradient(ellipse 90% 175% at 86% -20%, #ffc47c 2%, transparent 59%),
+        radial-gradient(ellipse 100% 88% at 85% 100%, #5de4ec 2%, transparent 90%),
+        linear-gradient(100deg, #0e4ab7, #87bdff);
+    box-shadow: 0 12px 36px -20px rgb(20 38 78 / 42%);
+}
+.library-scene.new-game {
+    min-height: clamp(290px, 51vh, 552px);
+}
+.library-scene img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 45%;
+    z-index: -2;
+    user-select: none;
+}
+.library-scene::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(90deg, rgb(10 23 50 / 82%), rgb(14 32 65 / 45%) 32%, transparent 68%),
+        linear-gradient(180deg, transparent 68%, rgb(3 22 57 / 17%));
+    border-radius: inherit;
+    box-shadow: inset 0 1px 1px rgb(255 255 255 / 27%);
+}
+.library-scene .library-copy {
+    padding: 22px clamp(26px, 3.15vw, 60px);
+    max-width: 75%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+.library-edition {
+    font-size: 14px;
+    font-weight: 530;
+    line-height: 1.5;
+    color: rgb(255 255 255 / 87%);
+}
+.library-copy h2 {
+    font-size: clamp(25px, 2.35vw, 38px);
+    letter-spacing: -0.03em;
+    font-weight: 650;
+    line-height: 1.2;
+    margin: 6px 0;
+    max-width: 100%;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    color: white;
+}
+.library-copy p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0 0 18px;
+    color: rgb(255 255 255 / 92%);
+    text-shadow: 0 1px 4px rgb(0 0 0 / 30%);
+}
+.new-game .library-copy {
+    padding: 28px clamp(30px, 4.2vw, 80px);
+}
+.new-game .library-copy h2 {
+    font-size: clamp(32px, 3.05vw, 48px);
+    margin: 12px 0 13px;
+}
+.new-game .library-copy p {
+    font-size: 16px;
+    margin-bottom: 32px;
+}
+.library-scene .faye-pill {
+    font-size: 15px;
+    min-height: 41px;
+    padding: 0 22px;
+}
+.new-game .faye-pill {
+    min-height: 48px;
+    font-size: 16px;
+    padding: 0 30px;
+}
+.library-scene .scene-detail,
+.scene-choice {
+    background: rgb(253 253 255 / 18%);
+    color: white;
+    border: 1px solid rgb(255 255 255 / 22%);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 3px 14px rgb(20 25 50 / 8%);
+}
+.scene-choice {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    background: rgb(9 18 44 / 32%);
+}
+.scene-choice svg {
+    width: 19px;
+    height: 19px;
+}
+.library-scene .scene-detail:hover,
+.scene-choice:hover {
+    background: rgb(9 18 44 / 57%);
+}
+.library-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--faye-gap);
+}
+.faye-library .faye-segments {
+    margin-top: 4px;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    gap: 6px;
+    padding: 0;
+}
+.faye-library .faye-segments a {
+    min-height: 37px;
+    font-size: 15px;
+}
+.faye-library .faye-segments a[aria-current] {
+    background: var(--faye-raised);
+    box-shadow: inset 0 0 0 1px var(--faye-stroke);
+    color: var(--color-brand);
+    font-weight: 650;
+}
+.faye-collection-bar,
+.faye-collection-query {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.faye-collection-bar {
+    justify-content: space-between;
+}
+.faye-collection-query {
+    flex: 1;
+    min-width: min(340px, 100%);
+}
+.faye-collection-bar :is(button, [role='combobox']),
+.faye-collection-query > div {
+    border-radius: 999px;
+    background: var(--faye-card);
+    border: 1px solid var(--faye-stroke);
+    box-shadow: none;
+}
+.faye-collection-query > div input {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+}
+.faye-collection-bar button:hover {
+    background: var(--faye-raised);
+}
+.faye-collection-bar .faye-collection-query > div button {
+    background: transparent;
+    border: 0;
+}
+.faye-collection .instance-group .grid {
+    gap: var(--faye-gap);
+    padding-block: 3px;
+}
+.faye-collection .instance-group .grid .group > .relative,
+.faye-collection .instance-group .grid .bg-surface-2 {
+    border-radius: 21px;
+}
+.faye-collection .instance-group .grid .bg-surface-2 {
+    background: var(--faye-card);
+    border: 1px solid var(--faye-stroke);
+    box-shadow: var(--faye-shadow);
+    padding: 18px;
+}
+@media (max-height: 665px) {
+    .faye-page {
+        padding-top: 6px;
+        gap: 12px;
+    }
+    .library-scene.new-game {
+        min-height: clamp(230px, 48vh, 300px);
+    }
+    .library-scene:not(.new-game) {
+        min-height: 142px;
+    }
+    .library-scene:not(.new-game) .library-copy {
+        padding-block: 14px;
+    }
+    .library-copy p {
+        margin-bottom: 12px;
+    }
+    .new-game .library-copy p {
+        margin-bottom: 20px;
+    }
+    .faye-tile {
+        padding: 17px 20px;
+    }
+}
+@media (max-width: 840px) {
+    .faye-group {
+        gap: 6px;
+    }
+    .faye-pill {
+        padding-inline: 13px;
+    }
+    .faye-tile {
+        gap: 12px;
+    }
+    .library-copy {
+        max-width: 86%;
+    }
+}
+@media (max-width: 690px) {
+    .library-options {
+        grid-template-columns: 1fr;
+    }
+    .faye-heading .faye-group {
+        gap: 5px;
+    }
+    .faye-heading .faye-pill {
+        font-size: 13px;
+    }
+}
+
+/* A common container and lightweight controls. Explicit classes keep
+   virtualised lists and fixed-height editors free to do their own sizing. */
+.faye-inner :where(.page-transition-layer) .card:not(.no-faye-surface),
+.faye-inner .faye-clothes,
+.faye-inner .faye-dressing-room,
+.faye-blank,
+.faye-online-start,
+.faye-room-source,
+.faye-tool-shelf article,
+.faye-inner .faye-discover .browse-toolbar-chrome {
+    background: var(--faye-card);
+    border: 1px solid var(--faye-stroke);
+    border-radius: var(--faye-corner);
+    box-shadow: var(--faye-shadow);
+}
+.faye-inner
+    :is(
+        .faye-collection-bar,
+        .faye-album-bar,
+        .faye-lab-filters,
+        .faye-server-page,
+        .faye-room-source,
+        .faye-download-bar,
+        .faye-clothes,
+        .faye-dressing-room,
+        .faye-discover,
+        .faye-context,
+        .faye-instance,
+        .faye-rooms
+    )
+    :is(button.inline-flex, [role='combobox'], input[type='text'], input[type='search']):not(
+        [role='checkbox']
+    ) {
+    border-radius: 999px;
+    box-shadow: none;
+}
+.faye-inner
+    :is(.faye-lab-filters, .faye-album-bar, .faye-download-bar, .faye-server-page)
+    :is(
+        input[type='text'],
+        input[type='search'],
+        button[role='combobox'],
+        button[aria-haspopup='listbox']
+    ) {
+    background: var(--faye-card);
+    border: 1px solid var(--faye-stroke);
+}
+.faye-inner nav.rounded-full,
+.faye-inner [role='tablist'].rounded-full {
+    box-shadow: none;
+    background: var(--faye-fill);
+    border: 0;
+}
+.faye-inner :is(nav, [role='tablist']) :is(.router-link-exact-active, [aria-selected='true']) {
+    color: var(--color-brand);
+}
+.faye-inner
+    :is(
+        .faye-clothes,
+        .faye-multi,
+        .faye-downloads,
+        .faye-instance,
+        .faye-discover,
+        .faye-context,
+        .faye-project
+    )
+    .bg-brand:not(:disabled):is(button, a) {
+    color: var(--faye-on);
+    background: var(--faye-action);
+}
+.faye-blank {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: clamp(35px, 8vh, 110px) 32px;
+    text-align: center;
+    min-height: 280px;
+    background:
+        radial-gradient(
+            ellipse 46% 75% at 50% 0%,
+            color-mix(in srgb, var(--faye-action) 12%, transparent),
+            transparent
+        ),
+        var(--faye-card);
+}
+.faye-blank .faye-glyph {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 8px;
+}
+.faye-blank h2,
+.faye-blank-title {
+    font-size: 23px;
+    font-weight: 650;
+    line-height: 1.35;
+    margin: 0;
+}
+.faye-blank p,
+.faye-world-list p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.65;
+    max-width: 38em;
+    color: var(--faye-dim);
+}
+.faye-blank .faye-pill {
+    margin-top: 10px;
+}
+.faye-shortcuts,
+.faye-create-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--faye-gap);
+}
+.faye-shortcuts .faye-tile {
+    padding: clamp(16px, 1.6vw, 26px);
+    gap: 15px;
+}
+.faye-shortcuts .faye-tile::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    transform: rotate(45deg);
+    border: solid var(--faye-quiet);
+    border-width: 1.6px 1.6px 0 0;
+    margin: 0 4px 0 0;
+}
+.faye-shortcuts .faye-tile .faye-glyph {
+    width: 43px;
+    height: 43px;
+}
+.faye-tool-shelf,
+.faye-world-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr));
+    gap: var(--faye-gap);
+}
+.faye-world-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+}
+.faye-world-grid strong {
+    overflow-wrap: anywhere;
+}
+.faye-tool-shelf article {
+    position: relative;
+    isolation: isolate;
+    transition:
+        transform 240ms var(--faye-spring),
+        background-color 200ms;
+}
+.faye-tool-shelf article:hover {
+    transform: translateY(-3px);
+    background: var(--faye-raised);
+}
+.faye-tool-shelf article > a {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    text-decoration: none;
+    color: inherit;
+    padding: clamp(18px, 1.65vw, 30px);
+}
+.faye-tool-shelf article button {
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    border-radius: 50%;
+}
+.faye-tool-shelf article button:hover {
+    background: var(--faye-fill);
+}
+.faye-tool-shelf article button:focus-visible {
+    outline: 2px solid var(--color-brand) !important;
+}
+.faye-tool-shelf h2 {
+    margin: 15px 0 5px;
+    font-size: 18px;
+    line-height: 1.35;
+    font-weight: 635;
+    color: var(--faye-ink);
+}
+.faye-tool-shelf p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--faye-dim);
+    line-height: 1.58;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.faye-lab-filters,
+.faye-download-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.faye-lab-filters {
+    margin-top: 12px;
+}
+.faye-lab-filters h2 {
+    margin: 0 auto 0 3px;
+    padding-right: 20px;
+    font-size: 20px;
+    font-weight: 650;
+}
+.faye-lab-filters h2 small,
+.faye-total {
+    margin-left: 10px;
+    font-size: 16px;
+    font-weight: 520;
+    color: var(--faye-dim);
+}
+.faye-lab-filters > div:first-of-type {
+    max-width: 350px;
+}
+.faye-lab-filters > div:nth-of-type(n + 2) {
+    width: 145px;
+}
+.faye-create-grid .faye-tile {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: clamp(22px, 3vw, 48px);
+    gap: clamp(28px, 6vh, 60px);
+    background:
+        linear-gradient(
+            130deg,
+            color-mix(in srgb, var(--tone, #4f98ff) 14%, transparent),
+            transparent 60%
+        ),
+        var(--faye-card);
+}
+.faye-create-grid .faye-tile:nth-child(2) {
+    --tone: #a26dfc;
+}
+.faye-create-grid .faye-tile:nth-child(3) {
+    --tone: #19dca7;
+}
+.faye-create-grid .faye-tile:hover {
+    background-color: var(--faye-raised);
+    transform: translateY(-3px);
+}
+.faye-create-grid .faye-glyph {
+    width: 62px;
+    height: 62px;
+}
+.faye-create-grid strong {
+    font-size: 21px;
+    margin-bottom: 9px;
+}
+.faye-create-grid small {
+    line-height: 1.7;
+}
+.faye-inner .faye-album-bar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+}
+.faye-album-bar > div:first-child {
+    flex: 1;
+}
+.faye-album [data-screenshot-id] {
+    border-radius: 20px;
+}
+.faye-downloads [data-testid='slow-downloads-hint'] {
+    padding: 14px 22px;
+    position: relative;
+    order: 2;
+}
+.faye-downloads [data-testid='slow-downloads-hint'] p {
+    margin-bottom: 0;
+}
+.faye-downloads [data-testid='downloads-tabs'] {
+    margin-right: auto;
+}
+.faye-download-bar .flex-1 {
+    min-width: min(205px, 100%);
+}
+.faye-download-bar > .relative.flex-1 {
+    max-width: 375px;
+}
+.faye-multi.is-fixed {
+    padding: 5px 24px 14px;
+    gap: 9px;
+}
+.faye-multi.is-fixed h1 {
+    font-size: 22px;
+}
+.faye-multi .faye-heading {
+    flex-shrink: 0;
+}
+.faye-multi .faye-heading > :last-child {
+    background: var(--faye-card);
+    border: 1px solid var(--faye-stroke);
+}
+.faye-inner .faye-rooms {
+    gap: var(--faye-gap);
+}
+.faye-room-source {
+    order: 1;
+    padding: 15px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 16px;
+    font-weight: 590;
+}
+.faye-rooms > .mt-auto {
+    order: 3;
+    padding: 0;
+}
+.faye-server-link.faye-tile {
+    order: 2;
+    padding: 16px 22px;
+    gap: 14px;
+}
+.faye-server-link .faye-glyph {
+    width: 36px;
+    height: 36px;
+}
+.faye-server-link strong {
+    font-size: 16px;
+}
+.faye-online-start {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    min-height: clamp(240px, 36vh, 364px);
+    padding: clamp(28px, 4vw, 64px);
+    background: linear-gradient(
+        115deg,
+        var(--faye-card) 7%,
+        color-mix(in srgb, var(--faye-action) 23%, var(--faye-card))
+    );
+}
+.faye-online-start > div:last-child {
+    max-width: 60%;
+    gap: 24px;
+}
+.faye-online-start .items-start > .size-10 {
+    display: none;
+}
+.faye-online-start h2 {
+    font-size: clamp(23px, 2.2vw, 35px);
+    line-height: 1.33;
+    font-weight: 650;
+}
+.faye-online-start p {
+    color: var(--faye-dim);
+    line-height: 1.7;
+    margin-top: 12px;
+}
+.faye-inner .faye-online-start button.inline-flex {
+    min-height: 45px;
+    padding-inline: 24px;
+    background: var(--faye-action);
+    color: var(--faye-on);
+}
+.faye-signal {
+    position: absolute;
+    left: 78%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: clamp(84px, 9vw, 124px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(150deg, #6edaff, #337bff 65%, #465bf2);
+    color: white;
+    box-shadow:
+        0 18px 44px -12px #1861e472,
+        inset 2px 2px 5px #ffffff69;
+    z-index: -1;
+}
+.faye-signal svg {
+    width: 48%;
+    height: 48%;
+}
+.faye-signal::before,
+.faye-signal::after {
+    content: '';
+    position: absolute;
+    inset: -40%;
+    border-radius: 50%;
+    border: 1px solid color-mix(in srgb, var(--color-brand) 26%, transparent);
+    box-shadow: 0 0 0 32px color-mix(in srgb, var(--color-brand) 5%, transparent);
+}
+.faye-signal::after {
+    inset: -120%;
+    opacity: 0.72;
+}
+.faye-server-page > div.grid > * {
+    background: var(--faye-card);
+    border-color: var(--faye-stroke);
+    border-radius: var(--faye-corner);
+    box-shadow: var(--faye-shadow);
+}
+.faye-server-page > .relative:has(input) {
+    max-width: 100%;
+}
+.faye-wardrobe .skin-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(290px, 29%, 450px);
+    gap: var(--faye-gap);
+    align-items: start;
+}
+.faye-wardrobe .faye-dressing-room {
+    grid-area: 1/2;
+    position: sticky;
+    top: 12px;
+    padding: 22px 16px;
+    text-align: center;
+    background:
+        radial-gradient(
+            ellipse 80% 72% at 50% 48%,
+            color-mix(in srgb, var(--faye-action) 23%, transparent),
+            transparent 92%
+        ),
+        var(--faye-card);
+}
+.faye-dressing-room > h2 {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.4;
+    font-weight: 620;
+}
+.faye-avatar-stage {
+    height: clamp(222px, calc(100dvh - var(--top-bar-height) - 246px), 660px);
+}
+.faye-wardrobe .faye-clothes {
+    min-width: 0;
+    grid-area: 1/1;
+    padding: clamp(16px, 1.85vw, 32px);
+}
+.faye-skin-tip {
+    margin-top: 21px;
+    padding-top: 17px;
+    border-top: 1px solid var(--faye-divider);
+}
+.faye-skin-tip h3 {
+    font-size: 15px;
+    color: var(--faye-dim);
+}
+.faye-skin-tip p {
+    margin-top: 4px;
+    color: var(--faye-quiet);
+}
+@media (max-width: 1020px) {
+    .faye-tool-shelf {
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr));
+    }
+    .faye-lab-filters > div:first-of-type {
+        max-width: none;
+    }
+    .faye-wardrobe .skin-layout {
+        grid-template-columns: minmax(0, 1fr) 250px;
+    }
+    .faye-dressing-room > div:last-child {
+        gap: 5px;
+    }
+    .faye-dressing-room > div:last-child button {
+        padding-inline: 10px;
+        font-size: 14px;
+    }
+}
+@media (max-width: 760px) {
+    .faye-wardrobe .skin-layout {
+        display: flex;
+        flex-direction: column;
+    }
+    .faye-wardrobe .faye-dressing-room {
+        position: static;
+        width: 100%;
+    }
+    .faye-wardrobe .faye-clothes {
+        width: 100%;
+    }
+    .faye-avatar-stage {
+        height: 255px;
+    }
+    .faye-create-grid {
+        grid-template-columns: 1fr;
+    }
+    .faye-create-grid .faye-tile {
+        flex-direction: row;
+        gap: 18px;
+    }
+    .faye-shortcuts .faye-tile {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+    .faye-shortcuts .faye-tile::after {
+        display: none;
+    }
+}
+
+/* Discover. Keep the active source and install target intact as the drawer
+   opens. The result grid always receives the full window width. */
+body .faye-inner .faye-context.app-sidebar {
+    position: absolute;
+    right: 0;
+    top: 0;
+    z-index: 48;
+    margin: 2px 17px 17px 0;
+    width: min(370px, calc(100vw - 34px));
+    height: calc(100% - 20px);
+    backdrop-filter: blur(32px) saturate(145%);
+    background: var(--faye-raised);
+    box-shadow: 0 17px 58px rgb(5 20 51 / 20%);
+    animation: context-in 245ms var(--faye-curve);
+}
+@keyframes context-in {
+    from {
+        opacity: 0;
+        transform: translateX(34px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+.faye-context .context-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: none;
+    padding: 20px 18px 15px 22px;
+    border-bottom: 1px solid var(--faye-divider);
+}
+.context-title h2 {
+    font-size: 22px;
+    line-height: 1.3;
+    font-weight: 650;
+    margin: 0;
+    color: var(--faye-ink);
+}
+.context-title button {
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    background: var(--faye-fill);
+    border-radius: 999px;
+    color: var(--faye-dim);
+    cursor: pointer;
+}
+.context-title button svg {
+    width: 17px;
+    height: 17px;
+}
+.faye-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 47;
+    background: rgb(10 16 28 / 22%);
+    border: 0;
+    backdrop-filter: blur(3px);
+    cursor: default;
+}
+.faye-inner .faye-discover .browse-toolbar-chrome {
+    margin: 0 0 2px;
+    gap: 0;
+    z-index: 13;
+    backdrop-filter: blur(29px) saturate(144%);
+}
+.faye-inner .faye-discover .browse-toolbar-chrome > div:last-child {
+    padding: 14px 18px;
+    gap: 12px;
+}
+.faye-inner .faye-discover .browse-toolbar-chrome > div:last-child > div:nth-child(2) {
+    order: -1;
+}
+.faye-inner .faye-discover .browse-toolbar-chrome > div:last-child > div:first-child {
+    gap: 6px;
+    flex-wrap: nowrap;
+}
+.faye-inner .faye-discover .browse-toolbar-chrome > div:last-child > div:first-child button {
+    height: 38px;
+    font-size: 14px;
+}
+.faye-inner .faye-discover nav.rounded-full {
+    background: transparent;
+    padding: 0;
+}
+.faye-inner .faye-discover nav.rounded-full a {
+    font-size: 15px;
+    padding-inline: 14px;
+}
+.faye-inner .faye-discover .browse-toolbar-chrome :is(input[type='text'], input[type='search']) {
+    background: var(--faye-fill);
+    border: 0;
+    height: 44px;
+    font-size: 16px;
+}
+.faye-discover .search > .gap-3.flex.flex-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--faye-gap);
+}
+.faye-discover .search > .gap-3.flex.flex-col > :only-child {
+    grid-column: 1/-1;
+}
+.faye-discover .search > .gap-3.flex.flex-col > * {
+    min-width: 0;
+}
+.faye-discover .search > .gap-3.flex.flex-col:has(> [role='alert']) {
+    grid-template-columns: 1fr;
+}
+.faye-discover .search > .gap-3.flex.flex-col > :is(article, a, div[class]) {
+    border-radius: 20px;
+}
+.faye-inner .project-tools {
+    margin: 8px var(--faye-pad) 0;
+}
+.faye-inner[data-section='project'] .page-transition-layer > div > div.flex.flex-col.gap-4.p-6 {
+    padding: var(--faye-gap) var(--faye-pad) 38px;
+}
+.faye-inner[data-section='project'] .flex.flex-col.gap-4.p-6 > .border-b.pb-4 {
+    background:
+        linear-gradient(
+            112deg,
+            color-mix(in srgb, var(--faye-action) 15%, transparent),
+            transparent 68%
+        ),
+        var(--faye-card);
+    border: 1px solid var(--faye-stroke);
+    border-radius: var(--faye-corner);
+    padding: 24px;
+}
+.faye-inner[data-section='project'] .card {
+    padding: 25px;
+}
+.faye-inner[data-section='project'] .markdown-body {
+    max-width: 100%;
+    margin-inline: auto;
+}
+@media (max-width: 1130px) {
+    .faye-discover .search > .gap-3.flex.flex-col {
+        grid-template-columns: 1fr;
+    }
+    .faye-inner .faye-discover nav.rounded-full a {
+        font-size: 14px;
+        padding-inline: 10px;
+    }
+}
+
+/* Settings starts with a compact, grouped overview. A deep link opens the
+   matching sheet directly; the same group buttons stay alongside it. */
+.faye-inner .settings-fixed-render {
+    padding: 10px clamp(16px, 2.55vw, 50px) 19px;
+}
+.faye-inner .settings-layout {
+    --settings-divider: var(--faye-divider);
+    margin-inline: auto;
+    max-width: 1640px;
+    grid-template-columns: clamp(220px, 22.2vw, 335px) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: clamp(16px, 2.5vw, 38px);
+}
+.faye-inner .settings-layout .settings-sidebar,
+.faye-inner .settings-layout .settings-content {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    border-radius: 0;
+    height: 100%;
+    min-width: 0;
+}
+.faye-inner .settings-field input {
+    border-radius: 999px;
+    min-height: 41px;
+    border: 1px solid var(--faye-stroke);
+    background: var(--faye-card);
+    box-shadow: none;
+    color: var(--faye-ink);
+    font-size: 15px;
+}
+.faye-inner .settings-field input:focus {
+    border-color: var(--color-brand);
+}
+.faye-inner .settings-sidebar-list {
+    gap: 13px;
+    padding: 0 4px 4px 0;
+    max-height: none;
+}
+.faye-inner .settings-nav-group {
+    gap: 6px;
+}
+.faye-inner .settings-nav-items,
+.faye-inner .settings-search-results:not(:has(.settings-search-skeleton)) {
+    gap: 0;
+    display: flex;
+    padding: 5px;
+    background: var(--faye-card);
+    border-radius: 22px;
+    border: 1px solid var(--faye-stroke);
+    box-shadow: var(--faye-shadow);
+}
+.faye-inner .settings-group-button {
+    color: var(--faye-dim);
+    font-size: 13px;
+    font-weight: 570;
+    padding-inline: 13px;
+}
+.faye-inner .settings-group-button > svg:first-child {
+    display: none;
+}
+.faye-inner .settings-category-button {
+    gap: 12px;
+    color: var(--faye-ink);
+    min-height: 46px;
+    padding-inline: 11px;
+    font-size: 15px;
+    font-weight: 530;
+    border-radius: 17px;
+    position: relative;
+}
+.faye-inner .settings-category-button:hover {
+    background: var(--faye-fill);
+}
+.faye-inner .settings-category-button.is-active {
+    color: var(--color-brand);
+    background: color-mix(in srgb, var(--color-brand) 14%, transparent);
+}
+.settings-category-button .faye-glyph {
+    width: 27px;
+    height: 27px;
+    border-radius: 9px;
+}
+.settings-category-button .faye-glyph svg {
+    width: 16px;
+    height: 16px;
+}
+.settings-category-button .category-arrow {
+    width: 15px;
+    height: 15px;
+    flex: none;
+    color: var(--faye-quiet);
+    margin-left: auto;
+}
+.faye-inner .settings-sidebar footer {
+    padding: 3px 0 0 10px;
+    font-size: 12px;
+}
+.faye-inner .settings-layout .settings-content-header {
+    padding: 4px 8px 18px;
+}
+.faye-inner .settings-content-body.p-6 {
+    padding: 0 8px 32px;
+    max-width: none;
+}
+.faye-inner .settings-content-scroll {
+    scrollbar-gutter: stable;
+}
+.faye-inner .settings-section-header {
+    padding-left: 8px;
+}
+.faye-inner .settings-section-header h2 {
+    font-size: 17px;
+    line-height: 1.4;
+}
+.faye-inner .settings-section-header p {
+    margin-top: 3px;
+    color: var(--faye-dim);
+}
+.faye-inner .settings-content .settings-section-card {
+    background: var(--faye-card);
+    box-shadow: var(--faye-shadow);
+    border: 1px solid var(--faye-stroke);
+    border-radius: var(--faye-corner);
+}
+.faye-inner .settings-row {
+    border-bottom-color: var(--faye-divider);
+    padding: 17px 22px;
+    gap: 20px;
+}
+.faye-inner
+    .settings-row-control
+    :is(input:not([type='range'], [type='checkbox']), button:not([role='switch'])) {
+    border-radius: 18px;
+}
+.faye-inner .settings-row :is([role='switch'], button[aria-checked]) {
+    border-radius: 100px;
+}
+.faye-inner .settings-row [role='switch'][aria-checked='true'] {
+    background-color: var(--faye-action);
+}
+.faye-inner .settings-row-control button {
+    box-shadow: none;
+}
+.faye-inner .settings-content .theme-options {
+    margin: 0;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+.faye-inner .theme-options .preview-radio {
+    min-width: 0;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: none;
+}
+.faye-inner .theme-options .preview-radio .preview {
+    height: clamp(76px, 8vw, 112px);
+    padding: 12px;
+}
+.faye-inner .theme-options .preview .example-card {
+    padding: 11px;
+    border: 0;
+    box-shadow: none;
+    background: var(--surface-3);
+    border-radius: 12px;
+}
+.faye-inner .theme-options .preview .example-icon {
+    width: 25px;
+    height: 25px;
+}
+.faye-inner .theme-options .preview-radio .label {
+    padding: 12px;
+    gap: 6px;
+}
+.faye-inner .theme-options .preview-radio.selected {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 1px;
+}
+.faye-back-settings {
+    border: 0;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 6px;
+    background: transparent;
+    color: var(--color-brand);
+    font-size: 18px;
+    font-weight: 620;
+    cursor: pointer;
+}
+.faye-back-settings svg {
+    width: 18px;
+    height: 18px;
+    transform: rotate(180deg);
+}
+.faye-style-hero {
+    display: flex;
+    position: relative;
+    isolation: isolate;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    overflow: hidden;
+    background: linear-gradient(120deg, #135bc9, #31cad5);
+    border-radius: var(--faye-corner);
+    padding: 24px clamp(23px, 2.8vw, 48px);
+    color: white;
+    border: 0;
+    min-height: clamp(130px, 19vh, 206px);
+    cursor: pointer;
+    text-align: left;
+}
+.faye-style-hero img {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    object-fit: cover;
+    object-position: 50% 40%;
+    transition: transform 0.48s var(--faye-curve);
+}
+.faye-style-hero:hover img {
+    transform: scale(1.025);
+}
+.faye-style-hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, rgb(9 23 51 / 65%), transparent 64%, rgb(9 23 51 / 21%));
+}
+.faye-style-hero strong,
+.faye-style-hero small {
+    display: block;
+}
+.faye-style-hero strong {
+    font-size: 24px;
+    font-weight: 670;
+}
+.faye-style-hero small {
+    font-size: 14px;
+    margin-top: 6px;
+    opacity: 0.94;
+}
+.faye-personalize {
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 11px 18px;
+    background: rgb(14 25 43 / 42%);
+    backdrop-filter: blur(22px);
+    color: white;
+    border: 1px solid rgb(255 255 255 / 24%);
+    border-radius: 999px;
+}
+.faye-personalize svg {
+    width: 15px;
+    height: 15px;
+}
+.faye-inner .settings-layout.faye-settings-hub {
+    display: block;
+    max-width: 1470px;
+    padding: 0 clamp(2px, 1vw, 24px);
+}
+.faye-inner .faye-settings-hub .settings-sidebar {
+    display: grid;
+    grid-template-columns: 1fr minmax(270px, 37%);
+    grid-template-rows: auto;
+    grid-auto-rows: min-content;
+    gap: var(--faye-gap);
+    overflow-y: auto;
+    padding: 5px 7px 16px;
+    align-content: start;
+}
+.faye-settings-hub .faye-title {
+    align-self: center;
+}
+.faye-settings-hub .faye-style-hero,
+.faye-settings-hub .settings-sidebar-list,
+.faye-settings-hub footer {
+    grid-column: 1/-1;
+}
+.faye-inner .faye-settings-hub .settings-sidebar-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: grid;
+    gap: 15px 23px;
+    padding: 0;
+    overflow: visible;
+    align-items: start;
+}
+.faye-inner .faye-settings-hub .settings-sidebar-list.settings-search-results {
+    display: flex;
+    padding: 12px;
+}
+.faye-inner .faye-settings-hub .settings-search-result {
+    min-height: 52px;
+    gap: 12px;
+}
+.faye-inner .faye-settings-hub .settings-group-button {
+    padding-inline: 7px;
+    font-size: 15px;
+    font-weight: 550;
+}
+.faye-inner .faye-settings-hub .settings-category-button {
+    min-height: 52px;
+    padding-inline: 16px;
+    font-size: 16px;
+}
+.faye-settings-hub .settings-category-button .faye-glyph {
+    width: 30px;
+    height: 30px;
+}
+.faye-inner .faye-settings-hub .settings-category-button:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 59px;
+    right: 19px;
+    height: 1px;
+    background: var(--faye-divider);
+}
+@media (max-width: 1030px) {
+    .faye-inner .settings-content .theme-options {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .faye-inner .settings-row {
+        padding: 14px 17px;
+        gap: 14px;
+    }
+    .faye-inner .settings-layout {
+        grid-template-columns: 205px minmax(0, 1fr);
+        gap: 13px;
+    }
+    .faye-inner .settings-category-button {
+        padding-inline: 8px;
+        gap: 8px;
+        font-size: 14px;
+    }
+}
+@media (max-width: 740px) {
+    .faye-inner .faye-settings-hub .settings-sidebar-list {
+        grid-template-columns: 1fr;
+    }
+    .faye-inner .settings-layout:not(.faye-settings-hub) {
+        grid-template-columns: 1fr;
+        display: flex;
+        flex-direction: column;
+    }
+    .faye-inner .settings-layout:not(.faye-settings-hub) .settings-sidebar {
+        height: auto;
+        flex: none;
+    }
+    .faye-inner
+        .settings-layout:not(.faye-settings-hub)
+        .settings-sidebar
+        > :not(.faye-back-settings) {
+        display: none;
+    }
+    .faye-inner .settings-layout:not(.faye-settings-hub) .settings-content {
+        flex: 1;
+    }
+    .faye-inner .settings-content .theme-options {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* The instance's identity and actions stay together as its children change.
+   Editors which own a fullscreen canvas bypass this sheet entirely. */
+.faye-inner .faye-instance {
+    display: grid;
+    grid-template-columns: clamp(245px, 21.7vw, 322px) minmax(0, 1fr);
+    gap: clamp(17px, 2vw, 34px);
+    align-items: start;
+    max-width: 2050px;
+    margin: auto;
+    padding: 12px clamp(20px, 2.45vw, 52px) 20px;
+}
+.faye-inner .faye-instance.instance-fixed-render {
+    grid-template-rows: minmax(0, 1fr);
+    align-items: stretch;
+}
+.faye-version-sheet {
+    position: sticky;
+    top: 12px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    max-height: calc(100dvh - var(--top-bar-height) - 35px);
+    padding: 12px;
+    border-radius: var(--faye-corner);
+    background:
+        linear-gradient(
+            155deg,
+            color-mix(in srgb, var(--faye-action) 15%, transparent),
+            transparent 52%
+        ),
+        var(--faye-card);
+    border: 1px solid var(--faye-stroke);
+    box-shadow: var(--faye-shadow);
+    overflow-y: auto;
+}
+.faye-instance .faye-version-badge {
+    padding: 14px 2px 19px;
+    border-color: var(--faye-divider);
+}
+.faye-instance .faye-version-badge > div:first-child,
+.faye-instance .faye-version-badge > div:first-child > div:first-child {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+    width: 100%;
+    min-width: 0;
+}
+.faye-instance .faye-version-badge > div:first-child > div:first-child > div:last-child {
+    max-width: 100%;
+    align-items: center;
+}
+.faye-version-badge h1 {
+    font-size: 20px;
+    line-height: 1.28;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+.faye-version-badge .items-center.flex-wrap {
+    justify-content: center;
+}
+.faye-version-badge .flex-wrap.font-medium,
+.faye-version-badge .flex-wrap.items-center.gap-2 {
+    font-size: 13px;
+}
+.faye-version-badge .flex.flex-wrap.gap-2.items-center > .flex.gap-2 {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px;
+}
+.faye-version-badge .flex.flex-wrap.gap-2.items-center button {
+    height: 40px;
+    padding-inline: 11px;
+    font-size: 14px;
+}
+.faye-version-sheet .faye-instance-links {
+    display: flex;
+    gap: 5px;
+    flex-direction: column;
+    padding-top: 14px;
+}
+.faye-instance-links a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    white-space: nowrap;
+    gap: 13px;
+    color: var(--faye-dim);
+    font-size: 15px;
+    font-weight: 560;
+    min-height: 44px;
+    padding-inline: 19px;
+    border-radius: 16px;
+    transition:
+        background-color 0.18s,
+        transform 0.2s var(--faye-spring);
+}
+.faye-instance-links a:hover {
+    background: var(--faye-fill);
+}
+.faye-instance-links a:active {
+    transform: scale(0.98);
+}
+.faye-instance-links a.chosen {
+    color: var(--color-brand);
+    background: color-mix(in srgb, var(--color-brand) 15%, transparent);
+}
+.faye-instance-links svg {
+    width: 20px;
+    height: 20px;
+}
+.faye-version-main {
+    min-width: 0;
+}
+.faye-version-main > .faye-version-title {
+    margin-bottom: 16px;
+    flex: none;
+}
+.faye-version-title h2 {
+    margin: 4px 0 0;
+    font-size: var(--faye-title);
+    line-height: 1.32;
+    font-weight: 665;
+    letter-spacing: -0.03em;
+}
+.faye-instance-upgrade .faye-version-badge {
+    border: 0;
+}
+.faye-instance-upgrade .faye-version-sheet {
+    height: fit-content;
+}
+.faye-instance .faye-version-main :is(.bg-surface-2, .bg-surface-3).rounded-xl {
+    border-radius: 20px;
+}
+@media (max-width: 1110px) {
+    .faye-inner .faye-instance,
+    .faye-inner .faye-instance.instance-fixed-render {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 13px;
+        padding-top: 5px;
+    }
+    .faye-inner .faye-version-sheet {
+        position: static;
+        max-height: none;
+        padding: 12px 18px;
+        flex-shrink: 0;
+        overflow: visible;
+    }
+    .faye-instance .faye-version-badge {
+        padding: 0;
+        border: 0;
+    }
+    .faye-instance .faye-version-badge > div:first-child,
+    .faye-instance .faye-version-badge > div:first-child > div:first-child {
+        flex-direction: row;
+        text-align: left;
+        width: auto;
+        align-items: center;
+    }
+    .faye-instance .faye-version-badge > div:first-child > div:first-child > div:last-child {
+        align-items: flex-start;
+    }
+    .faye-instance .faye-version-badge .flex-wrap.items-center {
+        justify-content: flex-start;
+    }
+    .faye-version-sheet .faye-instance-links {
+        flex-direction: row;
+        flex-wrap: wrap;
+        padding-top: 12px;
+    }
+    .faye-instance-links a {
+        font-size: 14px;
+        gap: 7px;
+        min-height: 34px;
+        padding-inline: 15px;
+    }
+    .faye-instance-links svg {
+        width: 17px;
+        height: 17px;
+    }
+    .faye-version-title {
+        display: none;
+    }
+}
+.faye-discover .search .project-card-container > div:not(.project-card--compact) {
+    border-radius: 22px;
+    background-color: var(--faye-card);
+    border-color: var(--faye-stroke);
+}
+.faye-discover .search .project-card-container > div:hover {
+    background-color: var(--faye-raised);
+}
+@media (min-width: 1131px) {
+    .faye-discover .project-card-container .grid-project-card-list {
+        grid-template:
+            'icon info info' auto
+            'tags tags tags' minmax(26px, auto)
+            'stats stats actions' auto
+            / auto minmax(0, 1fr) auto;
+        align-items: center;
+        padding: 20px;
+        gap: 14px;
+    }
+    .faye-discover .project-card-container .grid-project-card-list__stats {
+        flex-direction: row;
+        gap: 14px;
+        margin: 0;
+        justify-self: start;
+        align-items: center;
+        color: var(--faye-quiet);
+        font-size: 13px;
+        flex-wrap: wrap;
+    }
+    .faye-discover .project-card-container .grid-project-card-list__icon {
+        --_override-size: 68px;
+    }
+    .faye-discover .project-card-container .grid-project-card-list__tags {
+        min-width: 0;
+        overflow: hidden;
+    }
+    .faye-discover .grid-project-card-list__info .project-card-summary {
+        color: var(--faye-dim);
+        font-size: 14px;
+        line-height: 1.5;
+    }
+}
+
+/* Workshop. Each editor keeps its own form, shortcuts and tool-specific
+   viewport. The icon links back to the tool collection. */
+.faye-inner .faye-workspace:not(.work-schematic, .work-banner, .work-map) {
+    padding: 14px var(--faye-pad) 36px;
+    max-width: 1730px;
+    margin-inline: auto;
+    gap: var(--faye-gap);
+}
+.faye-workspace > header h1,
+.faye-workspace .recipe-generator-title {
+    font-size: clamp(23px, 2vw, 31px);
+    line-height: 1.33;
+    font-weight: 655;
+    margin: 0;
+    color: var(--faye-ink);
+    letter-spacing: -0.02em;
+}
+.faye-tool-identity.faye-glyph {
+    display: inline-flex;
+    width: 42px;
+    height: 42px;
+    margin-inline: 0 14px;
+    vertical-align: middle;
+    transition: transform 210ms var(--faye-spring);
+}
+.faye-tool-identity:hover {
+    transform: translateY(-2px) scale(1.05);
+}
+.faye-workspace > header h1 + p {
+    margin-left: 56px;
+    line-height: 1.4;
+    color: var(--faye-dim);
+}
+.faye-inner
+    .faye-workspace
+    :is(
+        .lab-panel,
+        .panel,
+        section.rounded-xl.bg-surface-2,
+        .seed-map-toolbar,
+        .seed-map-experience
+    ) {
+    background: var(--faye-card);
+    border: 1px solid var(--faye-stroke);
+    border-radius: var(--faye-corner);
+    box-shadow: var(--faye-shadow);
+}
+.faye-inner .faye-workspace :is(.lab-panel-section, .panel, section.rounded-xl.bg-surface-2.p-4) {
+    padding: 20px;
+}
+.faye-inner
+    .faye-workspace
+    :is(
+        input[type='text'],
+        .recipe-sidebar-row,
+        input[type='number'],
+        textarea,
+        [role='combobox']
+    ) {
+    border-radius: 14px;
+}
+.faye-inner .faye-workspace :is(button[data-button], button.inline-flex:not([role='checkbox'])) {
+    border-radius: 99px;
+    box-shadow: none;
+}
+.faye-workspace .grid [data-testid='stronghold-results'] {
+    background:
+        linear-gradient(155deg, color-mix(in srgb, #08a8d8 13%, transparent), transparent 72%),
+        var(--faye-card);
+}
+.faye-inner .work-command > .grid > section > .flex > .items-start {
+    flex-flow: row wrap;
+    gap: 14px;
+}
+.faye-inner .work-command > .grid > section > .flex > .items-start > div:last-child {
+    flex: 1;
+    min-width: min(260px, 100%);
+}
+.faye-inner .work-command > .grid > section > .flex > .items-start .flex.flex-wrap > div {
+    flex: 1;
+    min-width: 110px;
+}
+.faye-inner .work-command > .grid > section > .flex > .items-start [data-combobox] {
+    min-width: 0;
+    width: 100%;
+}
+.faye-inner .work-gradient .lab-panel {
+    background: var(--faye-card);
+}
+.faye-inner .work-gradient .lab-preview-section {
+    padding-block: 14px;
+}
+.faye-inner .work-gradient .lab-preview-section [style*='background-image'] {
+    border-radius: 17px;
+}
+.faye-inner .faye-workspace.work-schematic {
+    background: transparent;
+    height: calc(100dvh - var(--top-bar-height));
+    min-height: 390px;
+}
+.faye-inner .work-schematic .schematic-empty,
+.faye-inner .work-banner > div:first-child:has(.faye-design-start) > section:first-child {
+    justify-content: flex-start;
+    align-items: stretch;
+    padding: 18px var(--faye-pad);
+}
+.faye-inner .work-schematic .schematic-empty {
+    min-height: 0;
+    overflow-y: auto;
+}
+.faye-inner .work-schematic .schematic-toolbar {
+    background: var(--faye-card);
+    border-radius: 24px 24px 0 0;
+}
+.faye-design-start {
+    width: 100%;
+    min-width: 0;
+    position: relative;
+    overflow: hidden;
+    margin: 0 auto;
+    max-width: 1600px;
+    padding: clamp(32px, 4.5vw, 82px);
+    border-radius: 30px;
+    border: 1px solid var(--faye-stroke);
+    box-shadow: var(--faye-shadow);
+    background: linear-gradient(
+        125deg,
+        var(--faye-card),
+        color-mix(in srgb, var(--art, #377dfa) 17%, var(--faye-card))
+    );
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex-shrink: 0;
+}
+.work-banner .faye-design-start {
+    --art: #ff6c62;
+}
+.faye-design-start .faye-tool-identity {
+    width: clamp(85px, 10vw, 158px);
+    height: auto;
+    aspect-ratio: 1;
+    position: absolute;
+    right: 11%;
+    top: 50%;
+    margin-top: 0;
+    transform: translateY(-50%) rotate(8deg);
+}
+.faye-design-start .faye-tool-identity:hover {
+    transform: translateY(-50%) rotate(0) scale(1.04);
+}
+.faye-design-start h1 {
+    font-size: var(--faye-title);
+    font-weight: 660;
+    color: var(--faye-ink);
+    margin: 5px 0 13px;
+}
+.faye-design-start p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--faye-dim);
+    margin: 0 0 31px;
+    max-width: 60%;
+}
+.faye-design-start .faye-group button {
+    min-height: 44px;
+    padding-inline: 21px;
+}
+.faye-design-start .faye-group button:first-child {
+    background: var(--faye-action);
+    color: var(--faye-on);
+}
+.faye-inner .work-map {
+    padding: 6px clamp(14px, 2vw, 36px) 19px;
+}
+.faye-inner .work-map h1 {
+    font-size: 23px;
+}
+.work-map .faye-tool-identity {
+    width: 34px;
+    height: 34px;
+    margin-right: 10px;
+}
+.work-map > header h1 + p {
+    margin-left: 44px;
+}
+.faye-inner .work-map .seed-map-toolbar {
+    padding: 13px 18px;
+    gap: 11px;
+}
+.faye-inner .work-map .toolbar-secondary {
+    border: 0;
+    padding-top: 0;
+}
+.faye-inner .work-map .seed-map-experience {
+    min-width: 0;
+}
+.faye-inner .work-map .seed-map-workspace-panes {
+    border-bottom-left-radius: 21px;
+    border-bottom-right-radius: 21px;
+    overflow: hidden;
+}
+.faye-inner .work-map .seed-map-toolbar input {
+    border-radius: 999px;
+}
+.faye-inner .skin-editor-page {
+    background: transparent;
+    padding: 7px 15px 15px;
+}
+.faye-inner .skin-editor-page :is(iframe, .absolute.inset-0) {
+    border-radius: 20px;
+    overflow: hidden;
+}
+@media (min-width: 970px) {
+    .faye-inner .work-stronghold > .grid {
+        grid-template-columns: minmax(0, 1.1fr) minmax(360px, 0.9fr);
+        gap: var(--faye-gap);
+    }
+    .work-stronghold > .grid > section[data-testid='stronghold-results'] {
+        grid-area: 1/1;
+        min-height: 350px;
+        position: sticky;
+        top: 14px;
+    }
+    .work-stronghold > .grid > div:first-child {
+        grid-area: 1/2;
+    }
+    .faye-inner .work-translation .mod-translation-grid {
+        grid-template-columns: minmax(310px, 2fr) minmax(0, 3fr);
+        gap: var(--faye-gap);
+    }
+    .faye-inner .work-translation .mod-translation-grid > :first-child {
+        grid-area: 1/2;
+    }
+    .faye-inner .work-translation .mod-translation-grid > :last-child {
+        grid-area: 1/1;
+    }
+    .faye-inner .work-gradient .lab-workbench {
+        grid-template-columns: minmax(400px, 1.24fr) minmax(324px, 0.86fr);
+        gap: var(--faye-gap);
+    }
+    .faye-inner .work-gradient .lab-workbench > .lab-panel:last-child {
+        grid-area: 1/1;
+    }
+    .faye-inner .work-gradient .lab-workbench > .lab-panel:first-child {
+        grid-area: 1/2;
+    }
+    .faye-inner .work-craft .recipe-workbench {
+        grid-template-columns: minmax(0, 1.52fr) minmax(300px, 1fr);
+        gap: var(--faye-gap);
+    }
+    .faye-inner .work-craft .recipe-sidebar {
+        grid-column: 1/-1;
+        flex-direction: row;
+        align-items: center;
+        padding: 5px 14px;
+        min-height: 77px;
+    }
+    .faye-inner .work-craft .recipe-sidebar-heading {
+        border: 0;
+        gap: 14px;
+        flex: none;
+        padding: 0 16px 0 5px;
+    }
+    .faye-inner .work-craft .recipe-sidebar-footer {
+        flex: none;
+        min-width: 145px;
+        padding: 5px;
+        border: 0;
+    }
+    .faye-inner .work-craft .recipe-sidebar-list {
+        flex: 1;
+        min-width: 0;
+        flex-flow: row nowrap;
+        gap: 10px;
+        overflow-x: auto;
+        padding: 7px;
+    }
+    .faye-inner .work-craft .recipe-sidebar-row {
+        flex: none;
+        min-width: 150px;
+        max-width: 235px;
+    }
+    .faye-inner .work-craft .recipe-editor {
+        grid-area: 2/1;
+    }
+    .faye-inner .work-craft .recipe-palette {
+        grid-area: 2/2;
+    }
+}
+@media (max-height: 680px) {
+    .faye-inner .faye-workspace.work-map {
+        padding-top: 4px;
+    }
+    .faye-inner .work-map .seed-map-toolbar {
+        padding-block: 9px;
+        gap: 8px;
+    }
+    .work-map > header h1 + p {
+        display: none;
+    }
+    .faye-inner .work-map h1 {
+        font-size: 20px;
+    }
+    .faye-inner .work-map .seed-map-experience {
+        min-height: 300px;
+    }
+}
+@media (max-width: 700px) {
+    .faye-design-start .faye-tool-identity {
+        position: static;
+        transform: none;
+        width: 50px;
+        margin-bottom: 14px;
+    }
+    .faye-design-start p {
+        max-width: 100%;
+    }
+}
+
+/* App overlays also mount outside the page transition tree. */
+html body .modal-container > .modal-body {
+    background: var(--faye-raised);
+    border: 1px solid var(--faye-stroke);
+    border-radius: var(--faye-corner);
+    box-shadow:
+        0 30px 100px -30px rgb(4 19 48 / 46%),
+        var(--faye-shadow);
+    backdrop-filter: blur(40px) saturate(135%);
+}
+html body .modal-container > .modal-body > [data-tauri-drag-region] {
+    border-bottom-color: var(--faye-divider);
+    padding: 19px 24px;
+}
+html body .modal-container > .modal-body > .p-4:last-child {
+    border-top-color: var(--faye-divider);
+    padding: 14px 22px 20px;
+}
+html body .modal-container > .modal-body > .p-4:last-child [data-button],
+html body .oobe-root footer [data-button] {
+    border-radius: 999px;
+    min-height: 38px;
+}
+html.faye-tint [data-button].button-frame--colored[style*='var(--color-brand)'] {
+    --button-color: var(--faye-action) !important;
+    color: var(--faye-on) !important;
+    box-shadow: 0 4px 13px color-mix(in srgb, var(--faye-action) 18%, transparent);
+}
+html body .modal-container > .modal-body:has(.instance-options, .import-options) {
+    width: min(734px, calc(100vw - 36px));
+    max-width: calc(100vw - 36px);
+}
+.modal-body .instance-options {
+    display: grid;
+    grid-template-columns: minmax(165px, 0.84fr) minmax(0, 2fr);
+    gap: 16px 19px;
+}
+.modal-body .instance-options > * {
+    grid-column: 1/-1;
+    min-width: 0;
+    margin-block: 0 !important;
+}
+.modal-body .instance-options .creation-icon {
+    grid-area: 1/1/3/2;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px;
+    background: linear-gradient(
+        155deg,
+        color-mix(in srgb, var(--faye-action) 15%, transparent),
+        var(--faye-fill)
+    );
+    border-radius: 21px;
+}
+.modal-body .instance-options .creation-icon > :first-child {
+    width: 62px;
+    height: 62px;
+    border-radius: 16px;
+}
+.modal-body .instance-options .creation-icon > div:last-child {
+    gap: 5px;
+}
+.modal-body .instance-options .creation-icon [data-button] {
+    border-radius: 999px;
+    min-height: 28px;
+    height: auto;
+    font-size: 13px;
+}
+.modal-body .instance-options .creation-name {
+    grid-area: 1/2;
+    justify-content: center;
+}
+.modal-body .instance-options .creation-directory {
+    grid-area: 2/2;
+    justify-content: center;
+}
+.modal-body .instance-options .creation-version {
+    border-top: 1px solid var(--faye-divider);
+    padding-top: 15px;
+}
+.modal-body .instance-options :is([role='combobox'], input) {
+    border-radius: 14px;
+    min-height: 39px;
+}
+.modal-body .instance-options :is([role='radio'], .chip) {
+    border-radius: 999px;
+}
+.modal-body .import-options > div:first-child {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+.modal-body .import-options > div:first-child > * {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 18px;
+    padding: 22px;
+    min-height: 170px;
+    height: auto;
+    white-space: normal;
+    border-radius: 21px;
+    background: var(--faye-fill);
+    border: 1px solid transparent;
+}
+.modal-body .import-options > div:first-child > :hover {
+    background: color-mix(in srgb, var(--color-brand) 11%, transparent);
+    border-color: color-mix(in srgb, var(--color-brand) 28%, transparent);
+}
+.modal-body .import-options > div:first-child > * > svg:first-child {
+    height: 32px;
+    width: 32px;
+    color: var(--color-brand);
+}
+html body .oobe-root {
+    background:
+        radial-gradient(
+            100% 130% at 10% 0%,
+            color-mix(in srgb, var(--faye-action) 19%, transparent),
+            transparent 66%
+        ),
+        var(--surface-1);
+}
+html body .oobe-root .oobe-card {
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+    padding: 10px;
+    border-radius: 32px;
+    background: var(--faye-raised);
+    border-color: var(--faye-stroke);
+    box-shadow:
+        0 28px 90px -52px rgb(14 37 84 / 50%),
+        var(--faye-shadow);
+}
+html body .oobe-root .oobe-art-panel {
+    border-radius: 23px;
+}
+html body .oobe-root .oobe-rail-item[data-state='current'] {
+    color: var(--faye-on);
+    background: var(--faye-action);
+}
+html body .oobe-root .oobe-rail-item {
+    padding: 7px 15px;
+}
+@media (max-height: 660px) {
+    html body .oobe-root .oobe-art-panel + div {
+        padding: 20px 23px;
+    }
+    html body .modal-container > .modal-body > [data-tauri-drag-region] {
+        padding-block: 12px;
+    }
+    html body .modal-container > .modal-body > .p-4:last-child {
+        padding-block: 11px;
+    }
+    .modal-body .instance-options {
+        gap: 12px 18px;
+    }
+    .modal-body .instance-options .creation-icon {
+        padding: 8px;
+        gap: 6px;
+    }
+}
+@media (max-width: 700px) {
+    .modal-body .instance-options,
+    .modal-body .import-options > div:first-child {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .modal-body .instance-options :is(.creation-icon, .creation-name, .creation-directory) {
+        grid-area: auto;
+    }
+    .modal-body .instance-options .creation-icon {
+        flex-direction: row;
+        justify-content: space-evenly;
+    }
+    .faye-design-start .faye-tool-identity:hover {
+        transform: none;
+    }
+}
+
+.faye-drop-grid {
+    display: grid;
+    gap: var(--faye-gap);
+    grid-template-columns: repeat(auto-fit, minmax(min(430px, 100%), 1fr));
+}
+.faye-drop-grid article,
+.faye-inner .faye-server-summary,
+.faye-inner .faye-world-editor > section,
+.faye-inner .faye-world-summary,
+.faye-inner .faye-studio > .grid > :is(aside, .faye-studio-editor),
+.faye-inner .faye-upgrade-steps .grid > :is(.bg-surface-2, .bg-surface-3, .card),
+.faye-inner .faye-server-detail > [role='tabpanel'] {
+    background: var(--faye-card);
+    box-shadow: var(--faye-shadow);
+    padding: clamp(15px, 1.6vw, 24px);
+    border: 1px solid var(--faye-stroke);
+    border-radius: var(--faye-corner);
+    min-width: 0;
+}
+.faye-drop-grid article {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+}
+.faye-drop-grid h2 {
+    margin: 1px 0 6px;
+    font-size: 18px;
+}
+.faye-drop-grid p {
+    margin: 0 0 8px;
+    color: var(--faye-dim);
+    line-height: 1.5;
+    font-size: 14px;
+}
+.faye-drop-grid small {
+    font-size: 13px;
+    color: var(--color-brand);
+    overflow-wrap: anywhere;
+}
+.faye-inner .faye-world-editor {
+    display: grid;
+    gap: var(--faye-gap);
+    grid-template-columns: minmax(0, 1.68fr) minmax(0, 1fr);
+}
+.faye-inner .faye-world-editor > * {
+    grid-column: 1/-1;
+    min-width: 0;
+}
+@media (min-width: 1180px) {
+    .faye-inner .faye-world-editor > section:has(#world-name):has(+ section .max-w-md) {
+        grid-column: 1;
+    }
+    .faye-inner .faye-world-editor > section:has(#world-name) + section:has(.max-w-md) {
+        grid-column: 2;
+    }
+}
+.faye-inner .faye-world-editor > .sticky {
+    border-radius: 22px;
+    border: 1px solid var(--faye-stroke);
+    background: var(--faye-raised);
+    margin-inline: 0;
+    backdrop-filter: blur(25px);
+}
+.faye-inner .faye-world-editor h2 {
+    margin: 0;
+}
+.faye-inner .faye-server-summary,
+.faye-inner .faye-world-summary {
+    background:
+        linear-gradient(
+            108deg,
+            color-mix(in srgb, var(--faye-action) 13%, transparent),
+            transparent 81%
+        ),
+        var(--faye-card);
+}
+.faye-inner .faye-server-detail > [role='tabpanel'] {
+    padding: 14px 18px;
+}
+.faye-inner .faye-server-detail > [role='tabpanel'] [data-button] {
+    border-radius: 999px;
+}
+.faye-inner .faye-server-detail .faye-server-summary [data-button] {
+    border-radius: 999px;
+}
+@media (max-height: 670px) {
+    .faye-inner .faye-server-summary {
+        padding: 10px 15px;
+    }
+    .faye-inner .faye-server-detail > [role='tabpanel'] {
+        padding: 9px 12px;
+    }
+}
+.faye-inner .faye-studio {
+    padding: 7px clamp(15px, 2.5vw, 50px) 20px;
+    box-sizing: border-box;
+}
+.faye-inner .faye-studio > .grid {
+    display: flex;
+    padding: 0;
+    gap: var(--faye-gap);
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
+}
+.faye-inner .faye-studio > .grid > :is(aside, .faye-studio-editor) {
+    overflow: hidden;
+    padding: 0;
+}
+.faye-inner .faye-studio > .grid > aside {
+    resize: horizontal;
+    flex-shrink: 0;
+    width: clamp(270px, 24vw, 410px);
+    min-width: min(244px, 42%);
+    max-width: 49%;
+    padding: 6px;
+}
+.faye-inner .faye-studio > .grid > aside header {
+    background: transparent;
+    border: 0;
+    height: 50px;
+    padding-inline: 13px 3px;
+}
+.faye-inner .faye-studio > .grid > aside h1 {
+    font-size: 19px;
+}
+.faye-inner .faye-studio > .grid > aside button {
+    border-radius: 15px;
+}
+.faye-inner .faye-studio > .grid > aside button:not([data-button]) {
+    min-height: 37px;
+}
+.faye-inner .faye-studio > .grid > aside button > svg:last-of-type {
+    color: var(--color-brand);
+}
+.faye-inner .faye-studio > .grid > .faye-studio-editor {
+    flex: 1;
+}
+.faye-inner .faye-studio-editor > :first-child {
+    background: var(--faye-fill);
+    border-color: var(--faye-divider);
+}
+.faye-inner .faye-studio-start > div > svg {
+    padding: 18px;
+    box-sizing: content-box;
+    border-radius: 26px;
+    background: linear-gradient(150deg, #77baff, var(--faye-action));
+    color: var(--faye-on);
+    box-shadow: 0 12px 29px -14px var(--faye-action);
+    margin-bottom: 15px;
+}
+.faye-inner .faye-upgrade-steps :is(h1, h2):first-child {
+    margin: 0;
+    color: var(--faye-ink);
+}
+.faye-inner .faye-upgrade-steps h1:first-child {
+    font-size: var(--faye-title);
+}
+
+/* Optional home layouts share the same content width and palette as the library. */
+.faye-widget-page:not(.faye-minimal) {
+    max-width: 1710px;
+    margin-inline: auto;
+    padding: clamp(12px, 2.4vh, 30px) var(--faye-pad) 80px;
+}
+.faye-widget-page .faye-heading {
+    margin-bottom: var(--faye-gap);
+}
+.faye-widget-switch {
+    display: flex;
+    padding: 4px;
+    gap: 2px;
+    border-radius: 999px;
+    box-shadow: var(--faye-shadow);
+    background: var(--faye-card);
+    border: 1px solid var(--faye-stroke);
+}
+.faye-widget-switch button {
+    height: 36px;
+    padding: 0 21px;
+    background: transparent;
+    color: var(--faye-ink);
+    font-size: 15px;
+    font-weight: 580;
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+}
+.faye-widget-switch button:hover {
+    background: var(--faye-fill);
+}
+.faye-widget-switch button:disabled {
+    opacity: 0.42;
+    cursor: default;
+}
+.faye-widget-switch button[aria-pressed='true'] {
+    background: var(--faye-action);
+    color: var(--faye-on);
+}
+.faye-inner .faye-widget-page .home-dashboard {
+    padding: 0;
+}
+.faye-widget-page .home-dashboard .home-widget.home-surface,
+.faye-widget-page .minimal-home-column .home-launch-card.home-surface,
+.faye-widget-page .faye-activity > .home-news,
+.faye-widget-page .faye-activity-column > * {
+    border-radius: var(--faye-corner);
+    background-color: var(--faye-card);
+    border: 1px solid var(--faye-stroke);
+    box-shadow: var(--faye-shadow);
+}
+.faye-widget-page .home-widget .home-widget-content {
+    padding: clamp(14px, 1.35vw, 22px);
+}
+.faye-widget-page :is(.home-widget, .minimal-home-column .home-launch-card).home-surface-hero {
+    background:
+        linear-gradient(
+            109deg,
+            rgba(15, 28, 62, 0.89) 0%,
+            rgba(14, 35, 67, 0.67) 48%,
+            rgba(18, 44, 84, 0.18)
+        ),
+        var(--faye-mural, linear-gradient(135deg, #9edaff, #4868dc)) 56% 43% / cover;
+    color: white;
+    --color-text-primary: white;
+    --color-text-default: #f1f6ff;
+    --color-text-tertiary: #dae7ff;
+    --color-text-secondary: #f2f8ff;
+}
+.faye-widget-page .home-surface-hero .home-launch-card.home-surface-bare {
+    background: none;
+}
+.faye-widget-page .home-surface-hero .home-launch-glow {
+    opacity: 0;
+}
+.faye-widget-page
+    .home-surface-hero
+    :is(.home-launch-name, .home-launch-status, .home-launch-meta, .home-greeting-title) {
+    color: white;
+}
+.faye-widget-page .home-launch button:is(.home-launch-button, [data-button]) {
+    border-radius: 999px;
+}
+.faye-inner .home-floating-controls {
+    background: var(--faye-raised);
+    backdrop-filter: blur(36px);
+    border-color: var(--faye-stroke);
+    box-shadow: var(--faye-shadow);
+    padding: 5px;
+    height: 46px;
+}
+.faye-activity {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: var(--faye-gap);
+    align-items: start;
+}
+.faye-activity > * {
+    min-width: 0;
+}
+.faye-activity-column {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: var(--faye-gap);
+}
+.faye-inner .faye-activity .home-news-cover {
+    max-height: clamp(160px, 23vh, 290px);
+}
+.faye-inner .faye-activity .home-news-cover img {
+    object-fit: cover;
+}
+.faye-inner .faye-activity .home-news {
+    min-width: 0;
+}
+@media (max-width: 800px) {
+    .faye-activity {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+    }
+}

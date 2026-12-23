@@ -1,0 +1,372 @@
+/* SPDX-FileCopyrightText: 2026 Faye Launcher contributors */
+/* SPDX-License-Identifier: GPL-3.0-only */
+
+.app-grid-layout.faye-home::before {
+    display: none;
+}
+body:has([role='dialog'][aria-modal='true']:not(.faye-panel))
+    .app-grid-layout.faye-home
+    .app-grid-statusbar {
+    z-index: 0;
+}
+/* A floating system bar on the scenic page, and the same contour on the app rail. */
+body .app-grid-layout.faye-home,
+body .app-contents.faye-home {
+    --top-bar-height: clamp(60px, 8.6vh, 80px) !important;
+    --left-bar-width: 0px !important;
+    --faye-inset: clamp(24px, 4.7vw, 112px);
+    --faye-spring: cubic-bezier(0.18, 0.86, 0.2, 1.13);
+    --faye-bar: rgb(27 34 46 / 32%);
+    --faye-line: rgb(255 255 255 / 24%);
+    background: transparent !important;
+}
+.app-grid-layout.faye-home .app-grid-statusbar {
+    background: transparent !important;
+    padding: 0 clamp(12px, 1.7vw, 32px);
+    transition: opacity 190ms ease;
+}
+.app-grid-layout.faye-home .app-grid-statusbar > div:first-child {
+    padding: 0;
+    height: 32px;
+    gap: 10px;
+}
+.app-grid-layout.faye-home .faye-wordmark {
+    color: white;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.032em;
+    text-shadow: 0 1px 8px rgb(0 20 52 / 38%);
+}
+.faye-search,
+.faye-user-menu,
+.faye-home .faye-actions,
+.faye-home .app-grid-statusbar section > section {
+    display: flex;
+    align-items: center;
+    color: white;
+    background: var(--faye-bar);
+    box-shadow:
+        0 2px 12px rgb(0 0 0 / 6%),
+        inset 0 1px 1px rgb(255 255 255 / 10%);
+    border: 1px solid var(--faye-line);
+    backdrop-filter: blur(26px) saturate(142%);
+    border-radius: 999px;
+    height: 40px;
+    transition: background-color 180ms;
+}
+.faye-search {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: clamp(250px, 26vw, 420px);
+    gap: 10px;
+    padding: 0 11px 0 16px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: text;
+    white-space: nowrap;
+}
+.faye-search span,
+.faye-account-button span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.faye-search svg,
+.faye-user-menu svg {
+    width: 18px;
+    height: 18px;
+    flex: none;
+}
+.faye-search kbd {
+    line-height: 21px;
+    font-family: inherit;
+    font-size: 12px;
+    margin-left: auto;
+    border-radius: 7px;
+    padding: 2px 7px;
+    color: inherit;
+    background: rgb(255 255 255 / 16%);
+    white-space: nowrap;
+}
+.faye-search:hover {
+    background: rgb(23 30 49 / 48%);
+}
+.faye-user-menu,
+.faye-home .faye-actions,
+.faye-home .app-grid-statusbar section > section {
+    gap: 0;
+    padding: 2px;
+    margin-right: 6px;
+}
+.faye-home .app-grid-statusbar section > section {
+    margin-right: 0;
+}
+.faye-home .app-grid-statusbar section > div:has(.faye-actions) {
+    margin: 0;
+}
+.faye-home .faye-actions button,
+.faye-home .app-grid-statusbar section .expanded-button,
+.faye-user-menu button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    cursor: pointer;
+    color: white !important;
+    min-width: 34px;
+    height: 34px;
+    font-size: 14px;
+    font-weight: 550;
+    border-radius: 999px;
+    border: 0;
+    padding: 0;
+    transition: background-color 160ms;
+}
+.faye-home .faye-actions button:not(:has(span)),
+.faye-home .app-grid-statusbar .expanded-button {
+    width: 34px;
+}
+.faye-home .faye-actions button:has(span) {
+    padding: 0 7px;
+}
+.faye-home .faye-actions button:hover,
+.faye-home .app-grid-statusbar section .expanded-button:hover,
+.faye-user-menu button:hover,
+.faye-user-menu button[aria-expanded='true'] {
+    background: rgb(255 255 255 / 19%);
+}
+.faye-home .app-grid-statusbar section .expanded-button.close-button:hover {
+    background: #de3c43;
+}
+.faye-home .faye-actions > .grid {
+    border: none;
+    margin-left: 3px;
+    padding: 0 3px 0 8px;
+    height: 34px;
+    background: rgb(18 39 66 / 27%);
+    border-radius: 999px;
+    gap: 4px;
+}
+.faye-home .faye-actions > .grid > a {
+    max-width: clamp(55px, 9vw, 135px);
+    color: white;
+}
+.faye-user-menu .faye-account-button {
+    gap: 8px;
+    padding: 0 10px;
+}
+.faye-account-button img {
+    height: 22px;
+    width: 22px;
+    border-radius: 7px;
+    image-rendering: pixelated;
+}
+.faye-account-button span {
+    max-width: 110px;
+}
+.faye-user-menu .faye-settings-button {
+    margin-left: 1px;
+}
+.faye-search:focus-visible,
+.faye-home button:focus-visible,
+.faye-home a:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px #2276ef;
+}
+.app-contents.faye-home,
+.app-contents.faye-home.sidebar-enabled {
+    grid-template-columns: 1fr 0px;
+    --right-bar-width: 0px;
+    border-radius: 0;
+    transition: none;
+}
+.app-contents.faye-home::before,
+.app-contents.faye-home .app-sidebar::before {
+    display: none;
+}
+.app-contents.faye-home .app-viewport {
+    scrollbar-gutter: auto;
+    overflow: hidden;
+}
+.app-contents.faye-home .page-transition-grid,
+.app-contents.faye-home .page-transition-layer {
+    height: 100%;
+}
+.faye-dismiss-account {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    background: transparent;
+    border: 0;
+}
+.app-grid-layout.faye-photo .app-grid-statusbar,
+.app-contents.faye-photo .faye-homepage > :not(.faye-restore) {
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+}
+@keyframes faye-open {
+    from {
+        opacity: 0;
+        transform: translateY(-6px) scale(0.975);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+@media (max-width: 1110px) {
+    .faye-search {
+        left: 43%;
+        width: 24vw;
+    }
+    .faye-search kbd {
+        display: none;
+    }
+    .faye-account-button span {
+        max-width: 68px;
+    }
+}
+@media (max-width: 940px) {
+    .faye-user-menu .faye-account-button {
+        padding: 0;
+    }
+    .faye-account-button span {
+        display: none;
+    }
+    .faye-search {
+        width: 190px;
+        left: 43%;
+    }
+}
+@media (max-width: 780px) {
+    .faye-search {
+        position: static;
+        transform: none;
+        width: 40px;
+        padding: 0;
+        justify-content: center;
+        margin-left: auto;
+        margin-right: 6px;
+    }
+    .faye-search span {
+        display: none;
+    }
+    .faye-home .app-grid-statusbar > section {
+        margin-left: 0;
+    }
+}
+@media (max-width: 540px) {
+    .faye-wordmark {
+        display: none;
+    }
+}
+.faye-reduced
+    :is(.faye-homepage, .faye-panel, .faye-actions, .faye-user-menu, .faye-search, .app-sidebar),
+.faye-reduced :is(.faye-homepage, .faye-panel) *,
+.faye-panel.faye-reduced,
+.faye-panel.faye-reduced * {
+    transition: none !important;
+    animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+    .faye-home *,
+    .faye-panel,
+    .faye-panel * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+.app-grid-layout.faye-compact .app-grid-statusbar > section {
+    margin-left: auto;
+    padding: 2px;
+    gap: 0;
+    height: 42px;
+    color: white;
+    background: rgb(28 37 55 / 32%);
+    border: 1px solid var(--faye-line);
+    box-shadow:
+        0 2px 14px rgb(5 16 45 / 7%),
+        inset 0 1px 1px rgb(255 255 255 / 7%);
+    backdrop-filter: blur(30px) saturate(135%);
+    border-radius: 999px;
+}
+.faye-compact .app-grid-statusbar .faye-user-menu,
+.faye-compact .app-grid-statusbar .faye-actions,
+.faye-compact .app-grid-statusbar section > section {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    gap: 1px;
+    border-radius: 0;
+    height: auto;
+    box-shadow: none;
+    backdrop-filter: none;
+}
+.faye-compact .faye-find-icon {
+    color: white;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    background: transparent;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    border: 0;
+}
+.faye-compact .faye-find-icon:hover {
+    background: rgb(255 255 255 / 18%);
+}
+.faye-find-icon svg {
+    width: 18px;
+    height: 18px;
+}
+.faye-compact .app-grid-statusbar .faye-user-menu {
+    order: -1;
+}
+.faye-compact .app-grid-statusbar .faye-settings-button {
+    order: 2;
+}
+.faye-compact .app-grid-statusbar section > section::before {
+    content: '';
+    width: 1px;
+    height: 15px;
+    margin: 0 5px;
+    background: rgb(255 255 255 / 28%);
+}
+.faye-compact .app-grid-statusbar .expanded-button::before {
+    inset: -2px 0;
+}
+.faye-compact .app-grid-statusbar .faye-account-button {
+    padding-left: 12px;
+}
+.faye-home .faye-actions button > span.truncate,
+.faye-home .faye-actions span.text-sm {
+    display: none;
+}
+.faye-home .faye-actions > div > span {
+    color: white;
+}
+.faye-home .faye-actions button > svg {
+    max-width: 19px;
+}
+.faye-home .faye-actions [class*='bg-green'] {
+    background: #128645;
+}
+.faye-home .faye-actions > div:has(.size-2) {
+    max-width: 215px;
+}
+@media (max-width: 1080px) {
+    .faye-home
+        .app-grid-statusbar:has(.faye-actions > .grid)
+        :is(.faye-wordmark, .faye-account-button span) {
+        display: none;
+    }
+    .faye-home .faye-actions > .grid > a {
+        max-width: 74px;
+    }
+}

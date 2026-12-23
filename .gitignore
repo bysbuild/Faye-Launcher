@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.env*
+FayeData/
+*.log
+*.exe
+*.db
+.DS_Store
+node_modules/
+target/

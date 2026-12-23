@@ -1,0 +1,3752 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index 9b9db14b3436d3b4b5148c0a3d2e82b2d618141f..c2febb448e111aae2cef29f4c2cf43bb670dda41 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -7757,0 +7758 @@ dependencies = [
++ "reqwest",
+diff --git a/apps/app-frontend/index.html b/apps/app-frontend/index.html
+index 58e480c398acc4fa04b8c3bcf5b466c5758a1f1d..2667a1d6a103d98c589a588223d81e82d7f53431 100644
+--- a/apps/app-frontend/index.html
++++ b/apps/app-frontend/index.html
+@@ -6 +6 @@
+-<html lang="en" class="dark-mode accent-pink">
++<html lang="zh-CN" class="light-mode accent-blue">
+@@ -9 +9 @@
+-        <link rel="icon" type="image/png" href="/src/assets/axolotl.png" />
++        <link rel="icon" type="image/png" href="/src/assets/faye/mark.png" />
+@@ -11 +11 @@
+-        <title>Axolotl Launcher</title>
++        <title>Faye Launcher</title>
+diff --git a/apps/app-frontend/src/components/browse/SundialCard.visual.spec.ts b/apps/app-frontend/src/components/browse/SundialCard.visual.spec.ts
+index 0d08ca14e3f1cb19becd9d15e0a415c35bd66461..87f908f9171be42816e98563cb26a34bf62a8ce2 100644
+--- a/apps/app-frontend/src/components/browse/SundialCard.visual.spec.ts
++++ b/apps/app-frontend/src/components/browse/SundialCard.visual.spec.ts
+@@ -17 +17 @@ function mountCard(layout: 'grid' | 'list', handleError = vi.fn()) {
+-            provideNotificationManager({ handleError } as Parameters<
++            provideNotificationManager({ handleError } as unknown as Parameters<
+diff --git a/apps/app-frontend/src/components/lab/recipe-generator/RecipeGeneratorCopyrightModal.vue b/apps/app-frontend/src/components/lab/recipe-generator/RecipeGeneratorCopyrightModal.vue
+index 724bbe41f7e5e617c0bfbced82857cb0dd634eaf..e7a4870d6beaa9fb9772fc48ebf4dbef68a40856 100644
+--- a/apps/app-frontend/src/components/lab/recipe-generator/RecipeGeneratorCopyrightModal.vue
++++ b/apps/app-frontend/src/components/lab/recipe-generator/RecipeGeneratorCopyrightModal.vue
+@@ -51 +51 @@ const messages = defineMessages({
+-            'Minecraft assets are Copyright Mojang Studios / Microsoft and are used only to identify compatible content. Axolotl Launcher is not affiliated with or endorsed by Mojang Studios or Microsoft.',
++            'Minecraft assets are Copyright Mojang Studios / Microsoft and are used only to identify compatible content. Faye Launcher is not affiliated with or endorsed by Mojang Studios or Microsoft.',
+diff --git a/apps/app-frontend/src/components/lab/seed-map/SeedMapCopyrightModal.vue b/apps/app-frontend/src/components/lab/seed-map/SeedMapCopyrightModal.vue
+index ff42d6e7fb381b08ab8c1057d1f4d739ab9c495d..63b34b04018f85d606ccf97db2b8733e3c39fc75 100644
+--- a/apps/app-frontend/src/components/lab/seed-map/SeedMapCopyrightModal.vue
++++ b/apps/app-frontend/src/components/lab/seed-map/SeedMapCopyrightModal.vue
+@@ -57 +57 @@ const messages = defineMessages({
+-            'Minecraft is a trademark of Mojang Synergies AB. Axolotl Launcher is not affiliated with or endorsed by Mojang or MinecraftSearch.',
++            'Minecraft is a trademark of Mojang Synergies AB. Faye Launcher is not affiliated with or endorsed by Mojang or MinecraftSearch.',
+diff --git a/apps/app-frontend/src/components/lab/seed-map/SeedMapStructureDetails.visual.spec.ts b/apps/app-frontend/src/components/lab/seed-map/SeedMapStructureDetails.visual.spec.ts
+index bedd5b21edab2530277dbdb00ebc80406a772537..a5acfee4bee5d941eccd2e6cb2992d87813d579d 100644
+--- a/apps/app-frontend/src/components/lab/seed-map/SeedMapStructureDetails.visual.spec.ts
++++ b/apps/app-frontend/src/components/lab/seed-map/SeedMapStructureDetails.visual.spec.ts
+@@ -249,0 +250,5 @@ it('loads original End city and ship geometry on demand and switches modes witho
++    // SeedMapLayoutScene.render batches WebGL writes in requestAnimationFrame.
++    // Vue can expose the next mode or selection before the canvas contains it.
++    // Read the finished frame for each state, keeping exact pixel comparisons.
++    const afterDraw = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()))
++    await afterDraw()
+@@ -261,0 +267 @@ it('loads original End city and ship geometry on demand and switches modes witho
++    await afterDraw()
+@@ -267,0 +274 @@ it('loads original End city and ship geometry on demand and switches modes witho
++    await afterDraw()
+@@ -269,0 +277 @@ it('loads original End city and ship geometry on demand and switches modes witho
++    await afterDraw()
+@@ -271,0 +280 @@ it('loads original End city and ship geometry on demand and switches modes witho
++    await afterDraw()
+@@ -279,0 +289 @@ it('loads original End city and ship geometry on demand and switches modes witho
++    await afterDraw()
+@@ -285,0 +296 @@ it('loads original End city and ship geometry on demand and switches modes witho
++    await afterDraw()
+@@ -287,0 +299 @@ it('loads original End city and ship geometry on demand and switches modes witho
++    await afterDraw()
+diff --git a/apps/app-frontend/src/components/ui/JavaSelector.visual.spec.ts b/apps/app-frontend/src/components/ui/JavaSelector.visual.spec.ts
+index df83ea03e67188d0914f36bf3e2e7ac059ac546e..302c69a26f86304a63938425178c666e11b5c9b9 100644
+--- a/apps/app-frontend/src/components/ui/JavaSelector.visual.spec.ts
++++ b/apps/app-frontend/src/components/ui/JavaSelector.visual.spec.ts
+@@ -30 +30 @@ function mountSelector(props: InstanceType<typeof JavaSelector>['$props']) {
+-                provideNotificationManager({ handleError: vi.fn() } as Parameters<
++                provideNotificationManager({ handleError: vi.fn() } as unknown as Parameters<
+diff --git a/apps/app-frontend/src/components/ui/NavRail.visual.spec.ts b/apps/app-frontend/src/components/ui/NavRail.visual.spec.ts
+index 9a6796c55110fb14d7f6ada5028c106c34d19f5b..0f6b6a5c9ee80dc750a77bd561a438357ea00e03 100644
+--- a/apps/app-frontend/src/components/ui/NavRail.visual.spec.ts
++++ b/apps/app-frontend/src/components/ui/NavRail.visual.spec.ts
+@@ -202 +202 @@ it('invalidates cached geometry when an existing item changes size', async () =>
+-    const library = wrapper.get('a[href="/library"]')
++    const library = wrapper.get<HTMLElement>('a[href="/library"]')
+diff --git a/apps/app-frontend/src/components/ui/SplashScreen.visual.spec.ts b/apps/app-frontend/src/components/ui/SplashScreen.visual.spec.ts
+index 30042f1711a93d18f2e8c9bceb164eb15711366a..bf0995a5e844e72c1111b9c9019e4b0fa8043bbc 100644
+--- a/apps/app-frontend/src/components/ui/SplashScreen.visual.spec.ts
++++ b/apps/app-frontend/src/components/ui/SplashScreen.visual.spec.ts
+@@ -30 +30,3 @@ async function mountSplash(initialProgress: StartupLoadingProgress | null, pendi
+-                    const message = (zhCN as Record<string, { message: string }>)[key]?.message
++                    const message = (
++                        zhCN as Record<string, { message?: string; defaultMessage?: string }>
++                    )[key]?.message
+@@ -94 +96 @@ it.each([1, null])(
+-        expect(wrapper.text()).toContain('正在启动 Axolotl 启动器……')
++        expect(wrapper.text()).toContain('正在启动 Faye 启动器……')
+diff --git a/apps/app-frontend/src/components/ui/minecraft-auth-error-modal/minecraft-auth-errors-zh.ts b/apps/app-frontend/src/components/ui/minecraft-auth-error-modal/minecraft-auth-errors-zh.ts
+index 0dc911fef5dfcea7e634404898f4c996c3606542..23578111ba769adbbcba6d80ac76032616d133ad 100644
+--- a/apps/app-frontend/src/components/ui/minecraft-auth-error-modal/minecraft-auth-errors-zh.ts
++++ b/apps/app-frontend/src/components/ui/minecraft-auth-error-modal/minecraft-auth-errors-zh.ts
+@@ -5,4 +5,4 @@ const translations: Record<string, string> = {
+-    'Your saved Microsoft sign-in token has expired or was revoked, so Axolotl Launcher cannot refresh your Minecraft session.':
+-        '已保存的 Microsoft 登录令牌已过期或被撤销，因此 Axolotl Launcher 无法刷新你的 Minecraft 会话。',
+-    'Sign out of the affected Minecraft account in Axolotl Launcher':
+-        '在 Axolotl Launcher 中退出受影响的 Minecraft 账号',
++    'Your saved Microsoft sign-in token has expired or was revoked, so Faye Launcher cannot refresh your Minecraft session.':
++        '已保存的 Microsoft 登录令牌已过期或被撤销，因此 Faye Launcher 无法刷新你的 Minecraft 会话。',
++    'Sign out of the affected Minecraft account in Faye Launcher':
++        '在 Faye Launcher 中退出受影响的 Minecraft 账号',
+@@ -19 +19 @@ const translations: Record<string, string> = {
+-    'Restart Axolotl Launcher': '重启 Axolotl Launcher',
++    'Restart Faye Launcher': '重启 Faye Launcher',
+@@ -24 +24 @@ const translations: Record<string, string> = {
+-    'Restart Axolotl Launcher after waiting': '等待后重启 Axolotl Launcher',
++    'Restart Faye Launcher after waiting': '等待后重启 Faye Launcher',
+@@ -28,2 +28,2 @@ const translations: Record<string, string> = {
+-    "Minecraft's authentication service is returning a server error, so Axolotl Launcher cannot finish signing you in right now.":
+-        'Minecraft 身份验证服务返回了服务器错误，Axolotl Launcher 目前无法完成登录。',
++    "Minecraft's authentication service is returning a server error, so Faye Launcher cannot finish signing you in right now.":
++        'Minecraft 身份验证服务返回了服务器错误，Faye Launcher 目前无法完成登录。',
+@@ -47,4 +47,4 @@ const translations: Record<string, string> = {
+-    'Try signing in to Axolotl Launcher again': '再次尝试登录 Axolotl Launcher',
+-    'Axolotl Launcher could not connect to a Microsoft, Xbox, or Minecraft service needed for sign-in. This is usually caused by a local network, DNS, proxy, firewall, hosts file, VPN, or antivirus issue.':
+-        'Axolotl Launcher 无法连接登录所需的 Microsoft、Xbox 或 Minecraft 服务。通常是本地网络、DNS、代理、防火墙、hosts 文件、VPN 或杀毒软件导致的。',
+-    'Restart Axolotl Launcher and try signing in again': '重启 Axolotl Launcher，然后再次尝试登录',
++    'Try signing in to Faye Launcher again': '再次尝试登录 Faye Launcher',
++    'Faye Launcher could not connect to a Microsoft, Xbox, or Minecraft service needed for sign-in. This is usually caused by a local network, DNS, proxy, firewall, hosts file, VPN, or antivirus issue.':
++        'Faye Launcher 无法连接登录所需的 Microsoft、Xbox 或 Minecraft 服务。通常是本地网络、DNS、代理、防火墙、hosts 文件、VPN 或杀毒软件导致的。',
++    'Restart Faye Launcher and try signing in again': '重启 Faye Launcher，然后再次尝试登录',
+@@ -52,2 +52,2 @@ const translations: Record<string, string> = {
+-    'Allow Axolotl Launcher through your firewall, antivirus, proxy, VPN, and hosts file rules':
+-        '在防火墙、杀毒软件、代理、VPN 和 hosts 文件规则中允许 Axolotl Launcher 通行',
++    'Allow Faye Launcher through your firewall, antivirus, proxy, VPN, and hosts file rules':
++        '在防火墙、杀毒软件、代理、VPN 和 hosts 文件规则中允许 Faye Launcher 通行',
+@@ -101,2 +101,2 @@ const translations: Record<string, string> = {
+-    'Xbox services rejected the request to authorize this account for Minecraft services, but did not return a specific account restriction that Axolotl Launcher recognizes.':
+-        'Xbox 服务拒绝授权此账号访问 Minecraft 服务，但未返回 Axolotl Launcher 能识别的具体账号限制。',
++    'Xbox services rejected the request to authorize this account for Minecraft services, but did not return a specific account restriction that Faye Launcher recognizes.':
++        'Xbox 服务拒绝授权此账号访问 Minecraft 服务，但未返回 Faye Launcher 能识别的具体账号限制。',
+diff --git a/apps/app-frontend/src/components/ui/minecraft-auth-error-modal/minecraft-auth-errors.ts b/apps/app-frontend/src/components/ui/minecraft-auth-error-modal/minecraft-auth-errors.ts
+index b982ad68670c09f3aaf176fdb228668602c39699..d52d52bbeb245869e5fe67aaca81938a20afb2d3 100644
+--- a/apps/app-frontend/src/components/ui/minecraft-auth-error-modal/minecraft-auth-errors.ts
++++ b/apps/app-frontend/src/components/ui/minecraft-auth-error-modal/minecraft-auth-errors.ts
+@@ -17 +17 @@ export const minecraftAuthErrors: MinecraftAuthError[] = [
+-            'Your saved Microsoft sign-in token has expired or was revoked, so Axolotl Launcher cannot refresh your Minecraft session.',
++            'Your saved Microsoft sign-in token has expired or was revoked, so Faye Launcher cannot refresh your Minecraft session.',
+@@ -19 +19 @@ export const minecraftAuthErrors: MinecraftAuthError[] = [
+-            'Sign out of the affected Minecraft account in Axolotl Launcher',
++            'Sign out of the affected Minecraft account in Faye Launcher',
+@@ -32 +32 @@ export const minecraftAuthErrors: MinecraftAuthError[] = [
+-            'Restart Axolotl Launcher',
++            'Restart Faye Launcher',
+@@ -45 +45 @@ export const minecraftAuthErrors: MinecraftAuthError[] = [
+-            'Restart Axolotl Launcher after waiting',
++            'Restart Faye Launcher after waiting',
+@@ -56 +56 @@ export const minecraftAuthErrors: MinecraftAuthError[] = [
+-            "Minecraft's authentication service is returning a server error, so Axolotl Launcher cannot finish signing you in right now.",
++            "Minecraft's authentication service is returning a server error, so Faye Launcher cannot finish signing you in right now.",
+@@ -73 +73 @@ export const minecraftAuthErrors: MinecraftAuthError[] = [
+-            'Try signing in to Axolotl Launcher again',
++            'Try signing in to Faye Launcher again',
+@@ -88 +88 @@ export const minecraftAuthErrors: MinecraftAuthError[] = [
+-            'Axolotl Launcher could not connect to a Microsoft, Xbox, or Minecraft service needed for sign-in. This is usually caused by a local network, DNS, proxy, firewall, hosts file, VPN, or antivirus issue.',
++            'Faye Launcher could not connect to a Microsoft, Xbox, or Minecraft service needed for sign-in. This is usually caused by a local network, DNS, proxy, firewall, hosts file, VPN, or antivirus issue.',
+@@ -90 +90 @@ export const minecraftAuthErrors: MinecraftAuthError[] = [
+-            'Restart Axolotl Launcher and try signing in again',
++            'Restart Faye Launcher and try signing in again',
+@@ -92 +92 @@ export const minecraftAuthErrors: MinecraftAuthError[] = [
+-            'Allow Axolotl Launcher through your firewall, antivirus, proxy, VPN, and hosts file rules',
++            'Allow Faye Launcher through your firewall, antivirus, proxy, VPN, and hosts file rules',
+@@ -182 +182 @@ export const minecraftAuthErrors: MinecraftAuthError[] = [
+-            'Xbox services rejected the request to authorize this account for Minecraft services, but did not return a specific account restriction that Axolotl Launcher recognizes.',
++            'Xbox services rejected the request to authorize this account for Minecraft services, but did not return a specific account restriction that Faye Launcher recognizes.',
+@@ -186 +186 @@ export const minecraftAuthErrors: MinecraftAuthError[] = [
+-            'Try signing in to Axolotl Launcher again',
++            'Try signing in to Faye Launcher again',
+diff --git a/apps/app-frontend/src/components/ui/modal/ModpackInstallModal.visual.spec.ts b/apps/app-frontend/src/components/ui/modal/ModpackInstallModal.visual.spec.ts
+index ba955b97cd707eebe20e3cf4f755eb66ff67011c..972f7bd276840f1bc981ed05e7d9ab346e39004b 100644
+--- a/apps/app-frontend/src/components/ui/modal/ModpackInstallModal.visual.spec.ts
++++ b/apps/app-frontend/src/components/ui/modal/ModpackInstallModal.visual.spec.ts
+@@ -131 +131 @@ it.each(['isolated', 'automatic', 'shared'])(
+-        expect(document.body.textContent).toContain('Axolotl directory')
++        expect(document.body.textContent).toContain('Faye directory')
+diff --git a/apps/app-frontend/src/components/ui/network/NetworkOffline.visual.spec.ts b/apps/app-frontend/src/components/ui/network/NetworkOffline.visual.spec.ts
+index 9296840f69eca0c0b75b36233a94a67a784678fc..2b8d44469f8f107809f448a5bed6454e8cce3206 100644
+--- a/apps/app-frontend/src/components/ui/network/NetworkOffline.visual.spec.ts
++++ b/apps/app-frontend/src/components/ui/network/NetworkOffline.visual.spec.ts
+@@ -30,2 +30,2 @@ vi.mock('@modrinth/ui', async () => ({
+-            (chinese as Record<string, { message: string }>)[message.id]?.message ??
+-            message.defaultMessage,
++            (chinese as Record<string, { message?: string; defaultMessage?: string }>)[message.id]
++                ?.message ?? message.defaultMessage,
+diff --git a/apps/app-frontend/src/components/ui/settings/settings-search.test.ts b/apps/app-frontend/src/components/ui/settings/settings-search.test.ts
+index 147dcc18095959d005b9f5afafc4236cd1f82ffd..cfd3af5180fc312dd4caacb0e235e8624d649b50 100644
+--- a/apps/app-frontend/src/components/ui/settings/settings-search.test.ts
++++ b/apps/app-frontend/src/components/ui/settings/settings-search.test.ts
+@@ -48 +48 @@ const settingsComponentFiles = {
+-    updates: ['./UpdateSettings.vue'],
++    updates: ['../../faye/FayeUpdates.vue'],
+@@ -50 +50 @@ const settingsComponentFiles = {
+-    about: ['./AboutSettings.vue'],
++    about: ['../../faye/FayeAbout.vue'],
+diff --git a/apps/app-frontend/src/composables/browse/use-search-result-translation.visual.spec.ts b/apps/app-frontend/src/composables/browse/use-search-result-translation.visual.spec.ts
+index fc09c4d82aab1249af2c4c6ae5e1f67c698d1c7f..434ea51526fc2ad18d95231f18f5a7fca012cfee 100644
+--- a/apps/app-frontend/src/composables/browse/use-search-result-translation.visual.spec.ts
++++ b/apps/app-frontend/src/composables/browse/use-search-result-translation.visual.spec.ts
+@@ -140,0 +141,30 @@ it('shows raw titles before enrichment and discards enrichment for replaced snap
++
++it('still translates descriptions when the local project-title lookup fails', async () => {
++    const projects = ref([{ title: 'A', description: 'Example' }])
++    const onError = vi.fn()
++    const wrapper = mount(
++        defineComponent({
++            setup() {
++                useSearchResultTranslation({
++                    projectHits: projects,
++                    serverHits: ref([]),
++                    projectType: ref('resourcepack'),
++                    locale: ref('zh-CN'),
++                    onError,
++                    enrichTitles: async () => {
++                        throw new Error('No dictionary')
++                    },
++                    translate: (async () => [{ title: 'A', description: '示例' }]) as never,
++                })
++                return () => h('div')
++            },
++        }),
++    )
++    try {
++        await flushPromises()
++        expect(projects.value[0].description).toBe('示例')
++        expect(onError).toHaveBeenCalledTimes(1)
++    } finally {
++        wrapper.unmount()
++    }
++})
+diff --git a/apps/app-frontend/src/config.ts b/apps/app-frontend/src/config.ts
+index 60c3b5528ab16a7072e2927ad915edee925e8bc7..818397415fa92b5b253949bf3ee0b0a496a6d0a1 100644
+--- a/apps/app-frontend/src/config.ts
++++ b/apps/app-frontend/src/config.ts
+@@ -8,2 +8,2 @@ export const AxolotlBrandConfig = Object.freeze({
+-    productName: 'Axolotl Launcher',
+-    shortProductName: 'Axolotl',
++    productName: 'Faye Launcher',
++    shortProductName: 'Faye',
+@@ -11,2 +11,2 @@ export const AxolotlBrandConfig = Object.freeze({
+-    repositoryUrl: 'https://github.com/Mystic-Stars/Axolotl',
+-    supportUrl: 'https://github.com/Mystic-Stars/Axolotl/issues',
++    repositoryUrl: 'https://github.com/Axolotl-Launcher/Axolotl',
++    supportUrl: 'https://github.com/Axolotl-Launcher/Axolotl/issues',
+@@ -17,3 +17,3 @@ export const AxolotlBrandConfig = Object.freeze({
+-    bundleIdentifier: 'red.ghs.axolotl',
+-    deepLinkScheme: 'axolotl',
+-    userAgent: (version: string, os: string) => `Axolotl-Launcher/${version} (${os})`,
++    bundleIdentifier: 'local.faye.launcher',
++    deepLinkScheme: 'fayelauncher',
++    userAgent: (version: string, os: string) => `Faye-Launcher/${version} (${os})`,
+diff --git a/apps/app-frontend/src/helpers/logs.js b/apps/app-frontend/src/helpers/logs.js
+index f48e68e6a0e997166e478dc93cee961726b19cd5..9e7c0a8b10fbbfa8707c069ca706702262e2335e 100644
+--- a/apps/app-frontend/src/helpers/logs.js
++++ b/apps/app-frontend/src/helpers/logs.js
+@@ -124,0 +125,4 @@ export async function logshare_upload_crash(instanceId) {
++/**
++ * @param {string} id
++ * @param {string | null} [filename]
++ */
+diff --git a/apps/app-frontend/src/helpers/utils.js b/apps/app-frontend/src/helpers/utils.js
+index dad64d420c6f24e4e0fdb4e4780542709ff56a83..c152c17d9f778dc8848c50f53952c5a4768a6347 100644
+--- a/apps/app-frontend/src/helpers/utils.js
++++ b/apps/app-frontend/src/helpers/utils.js
+@@ -69 +69 @@ export async function exportErrorLogs(
+-    fileNamePrefix = 'Axolotl Launcher error logs',
++    fileNamePrefix = 'Faye Launcher error logs',
+@@ -94 +94 @@ export async function exportLauncherLogs({
+-    fileNamePrefix = 'Axolotl Launcher logs',
++    fileNamePrefix = 'Faye Launcher logs',
+diff --git a/apps/app-frontend/src/lab/gradient-text/gradient-text.ts b/apps/app-frontend/src/lab/gradient-text/gradient-text.ts
+index 98ea79c2221be641d534cc590cd608cea0b7ac0e..252f2f4686cd01aa04b1bc87f83d50d1d6d9368e 100644
+--- a/apps/app-frontend/src/lab/gradient-text/gradient-text.ts
++++ b/apps/app-frontend/src/lab/gradient-text/gradient-text.ts
+@@ -69 +69 @@ export const DEFAULT_GRADIENT_DOCUMENT: GradientTextDocument = {
+-    lines: [[{ text: 'Axolotl', formats: [] }]],
++    lines: [[{ text: 'Faye', formats: [] }]],
+diff --git a/apps/app-frontend/src/locales/ar-SA/index.json b/apps/app-frontend/src/locales/ar-SA/index.json
+index 0ec2e83f2fc10e6d3a09ea459ad5eabbdb7391e2..f272d5a0f7155db6268018a5b2c4a67349df8d12 100644
+--- a/apps/app-frontend/src/locales/ar-SA/index.json
++++ b/apps/app-frontend/src/locales/ar-SA/index.json
+@@ -54 +54 @@
+-    "message": "اختر لون سمتك المفضل من أجل تطبيق Axolotl Launcher."
++    "message": "اختر لون سمتك المفضل من أجل تطبيق Faye Launcher."
+@@ -267 +267 @@
+-    "message": "انتهى تنزيل تطبيق Axolotl Launcherv{version}. أعد التحميل للتحديث الآن، أو تلقائيًا عند إغلاق تطبيق Axolotl Launcher."
++    "message": "انتهى تنزيل تطبيق Faye Launcherv{version}. أعد التحميل للتحديث الآن، أو تلقائيًا عند إغلاق تطبيق Faye Launcher."
+@@ -270 +270 @@
+-    "message": "تطبيق Axolotl Launcherv{version} متاح الآن! وبما أنك متصل بشبكة مقيّدة، لم نقم بتنزيله تلقائيًا."
++    "message": "تطبيق Faye Launcherv{version} متاح الآن! وبما أنك متصل بشبكة مقيّدة، لم نقم بتنزيله تلقائيًا."
+diff --git a/apps/app-frontend/src/locales/cs-CZ/index.json b/apps/app-frontend/src/locales/cs-CZ/index.json
+index bf129bd8fb87ebd7ea34761154ed2245b7e615a8..205fd5238137e51cbb6a43199c66ef1712b7a58c 100644
+--- a/apps/app-frontend/src/locales/cs-CZ/index.json
++++ b/apps/app-frontend/src/locales/cs-CZ/index.json
+@@ -69 +69 @@
+-    "message": "Vyberte si váš preferovaný motiv pro aplikaci Axolotl Launcher."
++    "message": "Vyberte si váš preferovaný motiv pro aplikaci Faye Launcher."
+@@ -486 +486 @@
+-    "message": "Přihlas se prosím ke svému Minecraft účtu, abys mohl/a využívat funkce pro správu skinů v aplikaci Axolotl Launcher."
++    "message": "Přihlas se prosím ke svému Minecraft účtu, abys mohl/a využívat funkce pro správu skinů v aplikaci Faye Launcher."
+@@ -489 +489 @@
+-    "message": "Axolotl Launcher"
++    "message": "Faye Launcher"
+@@ -498 +498 @@
+-    "message": "Stahování Axolotl Launcher v{version} bylo dokončeno. Aktualizujte ji znovunačtením nebo se automaticky aktualizuje po zavření."
++    "message": "Stahování Faye Launcher v{version} bylo dokončeno. Aktualizujte ji znovunačtením nebo se automaticky aktualizuje po zavření."
+@@ -501 +501 @@
+-    "message": "Axolotl Launcher v{version} je nyní k dispozici! Protože jste v měřené síti, nebyla stažena automaticky."
++    "message": "Faye Launcher v{version} je nyní k dispozici! Protože jste v měřené síti, nebyla stažena automaticky."
+diff --git a/apps/app-frontend/src/locales/da-DK/index.json b/apps/app-frontend/src/locales/da-DK/index.json
+index c543fb62cc5395ae3af0d06917e2905a003509ac..1b23a822f52f067f263da21cf5b4e24662412904 100644
+--- a/apps/app-frontend/src/locales/da-DK/index.json
++++ b/apps/app-frontend/src/locales/da-DK/index.json
+@@ -54 +54 @@
+-    "message": "Vælg dit foretrukne farvetema til Axolotl Launcher."
++    "message": "Vælg dit foretrukne farvetema til Faye Launcher."
+@@ -357 +357 @@
+-    "message": "Venligst log ind på din Minecraft-konto for at bruge funktionerne til administration af skins i Axolotl Launcher."
++    "message": "Venligst log ind på din Minecraft-konto for at bruge funktionerne til administration af skins i Faye Launcher."
+@@ -360 +360 @@
+-    "message": "Axolotl Launcher"
++    "message": "Faye Launcher"
+@@ -369 +369 @@
+-    "message": "Axolotl Launcher v{version} er færdig med at download. Genindlæs for at opdatere nu, eller automatisk når du lukker Axolotl Launcher."
++    "message": "Faye Launcher v{version} er færdig med at download. Genindlæs for at opdatere nu, eller automatisk når du lukker Faye Launcher."
+@@ -372 +372 @@
+-    "message": "Axolotl Launcher v{version} er nu tilgængelig! Siden du er på et begrænset netværk, vi downloadede den ikke automatisk."
++    "message": "Faye Launcher v{version} er nu tilgængelig! Siden du er på et begrænset netværk, vi downloadede den ikke automatisk."
+diff --git a/apps/app-frontend/src/locales/de-CH/index.json b/apps/app-frontend/src/locales/de-CH/index.json
+index d564285082e2d2f11a5b05ab6098d4cbdeb65d38..eff0841bfc362bf02fe6c3a8c28c1cd77e22e912 100644
+--- a/apps/app-frontend/src/locales/de-CH/index.json
++++ b/apps/app-frontend/src/locales/de-CH/index.json
+@@ -69 +69 @@
+-    "message": "Wähle dein bevorzugtes Farbschema für die Axolotl Launcher."
++    "message": "Wähle dein bevorzugtes Farbschema für die Faye Launcher."
+@@ -486 +486 @@
+-    "message": "Bitte melde dich in deinem Minecraft-Konto an, um die Skin-Verwaltungsfunktionen der Axolotl Launcher zu nutzen."
++    "message": "Bitte melde dich in deinem Minecraft-Konto an, um die Skin-Verwaltungsfunktionen der Faye Launcher zu nutzen."
+@@ -489 +489 @@
+-    "message": "Axolotl Launcher"
++    "message": "Faye Launcher"
+@@ -498 +498 @@
+-    "message": "Axolotl Launcher v{version} wurde heruntergeladen. Lade die App neu um jetzt zu aktualisieren, oder automatisch nach dem schliessen der Axolotl Launcher."
++    "message": "Faye Launcher v{version} wurde heruntergeladen. Lade die App neu um jetzt zu aktualisieren, oder automatisch nach dem schliessen der Faye Launcher."
+@@ -501 +501 @@
+-    "message": "Axolotl Launcher v{version} ist jetzt verfügbar! Da du in einem begrenzten Netzwerk bist, haben wir es nicht automatisch heruntergeladen."
++    "message": "Faye Launcher v{version} ist jetzt verfügbar! Da du in einem begrenzten Netzwerk bist, haben wir es nicht automatisch heruntergeladen."
+diff --git a/apps/app-frontend/src/locales/de-DE/index.json b/apps/app-frontend/src/locales/de-DE/index.json
+index 9f9be04c7838d02fe740fd4e17da996434eccee2..ede6aea4ed5b369daf2428eb0e8d6aed02512786 100644
+--- a/apps/app-frontend/src/locales/de-DE/index.json
++++ b/apps/app-frontend/src/locales/de-DE/index.json
+@@ -69 +69 @@
+-    "message": "Wähle dein bevorzugtes Farbschema für die Axolotl Launcher."
++    "message": "Wähle dein bevorzugtes Farbschema für die Faye Launcher."
+@@ -486 +486 @@
+-    "message": "Bitte melde dich bei deinem Minecraft-Konto an, um die Funktionen zur Skin-Verwaltung von Axolotl Launcher nutzen zu können."
++    "message": "Bitte melde dich bei deinem Minecraft-Konto an, um die Funktionen zur Skin-Verwaltung von Faye Launcher nutzen zu können."
+@@ -489 +489 @@
+-    "message": "Axolotl Launcher"
++    "message": "Faye Launcher"
+@@ -498 +498 @@
+-    "message": "Axolotl Launcher v{version} wurde heruntergeladen. Neu laden, um jetzt zu aktualisieren, oder automatisch aktualisieren, wenn du die Axolotl Launcher schließt."
++    "message": "Faye Launcher v{version} wurde heruntergeladen. Neu laden, um jetzt zu aktualisieren, oder automatisch aktualisieren, wenn du die Faye Launcher schließt."
+@@ -501 +501 @@
+-    "message": "Axolotl Launcher v{version} ist jetzt verfügbar! Da du ein getaktetes Netzwerk nutzt, haben wir den Download nicht automatisch gestartet."
++    "message": "Faye Launcher v{version} ist jetzt verfügbar! Da du ein getaktetes Netzwerk nutzt, haben wir den Download nicht automatisch gestartet."
+diff --git a/apps/app-frontend/src/locales/en-US/index.json b/apps/app-frontend/src/locales/en-US/index.json
+index a4227511da005f6d561872407276f1ef733f5306..5bdce8230ddbe369d9d817e376520caa58c2a57c 100644
+--- a/apps/app-frontend/src/locales/en-US/index.json
++++ b/apps/app-frontend/src/locales/en-US/index.json
+@@ -555 +555 @@
+-    "message": "Choose how to close Axolotl Launcher"
++    "message": "Choose how to close Faye Launcher"
+@@ -558 +558 @@
+-    "message": "Select your preferred color theme for Axolotl Launcher."
++    "message": "Select your preferred color theme for Faye Launcher."
+@@ -822 +822 @@
+-    "message": "Maximum number of instances to show in the sidebar. Set to 0 to show all."
++    "message": "Limit games shown before you type. Set to 0 to show all. Searches always check the entire library."
+@@ -825 +825 @@
+-    "message": "Sidebar instance limit"
++    "message": "Recent games in quick search"
+@@ -1098 +1098 @@
+-    "message": "Choose how to close Axolotl Launcher"
++    "message": "Choose how to close Faye Launcher"
+@@ -2358 +2358 @@
+-    "message": "Axolotl Launcher cannot migrate to the selected directory. Contact support for help or cancel the directory change."
++    "message": "Faye Launcher cannot migrate to the selected directory. Contact support for help or cancel the directory change."
+@@ -2376 +2376 @@
+-    "message": "Axolotl Launcher could not find a loader version for this instance."
++    "message": "Faye Launcher could not find a loader version for this instance."
+@@ -2394 +2394 @@
+-    "message": "Axolotl Launcher had trouble connecting to Microsoft services. This is often caused by a poor connection. Try again, and use our support article if the issue persists."
++    "message": "Faye Launcher had trouble connecting to Microsoft services. This is often caused by a poor connection. Try again, and use our support article if the issue persists."
+@@ -2415 +2415 @@
+-    "message": "Axolotl Launcher cannot write to the selected directory. Adjust its permissions and try again, or cancel the directory change."
++    "message": "Faye Launcher cannot write to the selected directory. Adjust its permissions and try again, or cancel the directory change."
+@@ -2445 +2445 @@
+-    "message": "Axolotl Launcher failed to load correctly. A file may be corrupted or an essential file may be missing."
++    "message": "Faye Launcher failed to load correctly. A file may be corrupted or an essential file may be missing."
+@@ -2457 +2457 @@
+-    "message": "Error initializing Axolotl Launcher"
++    "message": "Error initializing Faye Launcher"
+@@ -4437 +4437 @@
+-    "message": "Axolotl data directory"
++    "message": "Faye data directory"
+@@ -9330 +9330 @@
+-    "message": "Minecraft assets are Copyright Mojang Studios / Microsoft and are used only to identify compatible content. Axolotl Launcher is not affiliated with or endorsed by Mojang Studios or Microsoft."
++    "message": "Minecraft assets are Copyright Mojang Studios / Microsoft and are used only to identify compatible content. Faye Launcher is not affiliated with or endorsed by Mojang Studios or Microsoft."
+@@ -10680 +10680 @@
+-    "message": "Minecraft is a trademark of Mojang Synergies AB. Axolotl Launcher is not affiliated with or endorsed by Mojang or MinecraftSearch."
++    "message": "Minecraft is a trademark of Mojang Synergies AB. Faye Launcher is not affiliated with or endorsed by Mojang or MinecraftSearch."
+@@ -13413 +13413 @@
+-    "message": "Set up Axolotl Launcher"
++    "message": "Set up Faye Launcher"
+@@ -17421 +17421 @@
+-    "message": "Respond to axolotl:// links from browsers and other apps. Turning this off blocks launches, installs and page jumps from outside."
++    "message": "Respond to fayelauncher:// links from browsers and other apps. Turning this off blocks launches, installs and page jumps from outside."
+@@ -17427 +17427 @@
+-    "message": "Let axolotl:// links change settings and stop game processes. Turning this on requires reading a risk warning; every action still asks for your confirmation."
++    "message": "Let fayelauncher:// links change settings and stop game processes. Turning this on requires reading a risk warning; every action still asks for your confirmation."
+@@ -17457 +17457 @@
+-    "message": "Axolotl data directory"
++    "message": "Faye data directory"
+@@ -17589 +17589 @@
+-    "message": "Add one or more .minecraft folders for instances that use an external game directory. These folders are kept separate from Axolotl data."
++    "message": "Add one or more .minecraft folders for instances that use an external game directory. These folders are kept separate from Faye data."
+@@ -17913 +17913 @@
+-    "message": "These directories are managed outside Axolotl and are excluded from the launcher total. Overlapping directories are listed once."
++    "message": "These directories are managed outside Faye and are excluded from the launcher total. Overlapping directories are listed once."
+@@ -18921 +18921 @@
+-    "message": "Axolotl Launcher"
++    "message": "Faye Launcher"
+@@ -18927 +18927 @@
+-    "message": "Please sign into your Minecraft account to use the skin management features of Axolotl Launcher."
++    "message": "Please sign into your Minecraft account to use the skin management features of Faye Launcher."
+@@ -18966 +18966 @@
+-    "message": "Starting Axolotl Launcher..."
++    "message": "Starting Faye Launcher..."
+@@ -19485 +19485 @@
+-    "message": "Axolotl Launcher was updated"
++    "message": "Faye Launcher was updated"
+@@ -19491 +19491 @@
+-    "message": "Axolotl Launcher v{version} has finished downloading. Reload to update now, or automatically when you close Axolotl Launcher."
++    "message": "Faye Launcher v{version} has finished downloading. Reload to update now, or automatically when you close Faye Launcher."
+@@ -19494 +19494 @@
+-    "message": "Axolotl Launcher v{version} is available. This copy can't update itself, so download the new version from the website or update it with your package manager."
++    "message": "Faye Launcher v{version} is available. This copy can't update itself, so download the new version from the website or update it with your package manager."
+@@ -19497 +19497 @@
+-    "message": "Axolotl Launcher v{version} is available now! Since you're on a metered network, we didn't automatically download it."
++    "message": "Faye Launcher v{version} is available now! Since you're on a metered network, we didn't automatically download it."
+@@ -19536 +19536 @@
+-    "message": "Axolotl is running as administrator. Drag-and-drop file import is disabled in this mode; please restart the launcher without administrator privileges."
++    "message": "Faye is running as administrator. Drag-and-drop file import is disabled in this mode; please restart the launcher without administrator privileges."
+@@ -20010 +20010 @@
+-    "message": "What can I drop into Axolotl?"
++    "message": "What can I drop into Faye?"
+@@ -20538 +20538 @@
+-    "message": "This instance uses the Axolotl-managed folder."
++    "message": "This instance uses the Faye-managed folder."
+@@ -21114 +21114 @@
+-    "message": "Fix exact versions for selected content and let Axolotl solve the remaining dependency graph."
++    "message": "Fix exact versions for selected content and let Faye solve the remaining dependency graph."
+@@ -21219 +21219 @@
+-    "message": "Axolotl couldn't find a solution within the search limit. Try relaxing one of your custom choices."
++    "message": "Faye couldn't find a solution within the search limit. Try relaxing one of your custom choices."
+@@ -22068,0 +22069,591 @@
++  },
++  "faye.home": {
++    "message": "Play"
++  },
++  "faye.library": {
++    "message": "Library"
++  },
++  "faye.discover": {
++    "message": "Explore"
++  },
++  "faye.skins": {
++    "message": "Skins"
++  },
++  "faye.multi": {
++    "message": "Multiplayer"
++  },
++  "faye.lab": {
++    "message": "Tools"
++  },
++  "faye.settings": {
++    "message": "Settings"
++  },
++  "faye.account": {
++    "message": "Accounts"
++  },
++  "faye.login": {
++    "message": "Sign in"
++  },
++  "faye.accountTitle": {
++    "message": "Game accounts"
++  },
++  "faye.searchHint": {
++    "message": "Search games, mods and tools"
++  },
++  "faye.searchLocal": {
++    "message": "Search by name, version or loader"
++  },
++  "faye.find": {
++    "message": "Quick search"
++  },
++  "faye.tools": {
++    "message": "Quick tools"
++  },
++  "faye.seeTools": {
++    "message": "All tools"
++  },
++  "faye.looks": {
++    "message": "Wallpaper & style"
++  },
++  "faye.link": {
++    "message": "Link game folder"
++  },
++  "faye.linkChoice": {
++    "message": "Choose a .minecraft folder"
++  },
++  "faye.pickFolder": {
++    "message": "Choose folder"
++  },
++  "faye.sameFolder": {
++    "message": "Game folder found nearby"
++  },
++  "faye.linkAction": {
++    "message": "Link this folder"
++  },
++  "faye.linkDescription": {
++    "message": "Linked games use the original files and saves. Changes to mods and settings will also affect other launchers using this folder."
++  },
++  "faye.linkCopy": {
++    "message": "Prefer a separate copy?"
++  },
++  "faye.copyAction": {
++    "message": "Import from another launcher"
++  },
++  "faye.archiveImport": {
++    "message": "Import modpack"
++  },
++  "faye.linkBusy": {
++    "message": "Reading versions…"
++  },
++  "faye.linkDone": {
++    "message": "Game folder synchronized"
++  },
++  "faye.linkFailed": {
++    "message": "Could not link this folder"
++  },
++  "faye.emptyRoot": {
++    "message": "No versions found. Select a .minecraft folder containing a versions folder."
++  },
++  "faye.knownRoot": {
++    "message": "Already linked"
++  },
++  "faye.check": {
++    "message": "Launch check"
++  },
++  "faye.stop": {
++    "message": "Stop game"
++  },
++  "faye.stopTitle": {
++    "message": "Stop the current game?"
++  },
++  "faye.stopBody": {
++    "message": "Forced shutdown may lose unsaved progress. Save and exit in the game menu first."
++  },
++  "faye.cancel": {
++    "message": "Cancel"
++  },
++  "faye.play": {
++    "message": "Play"
++  },
++  "faye.install": {
++    "message": "Install game"
++  },
++  "faye.choose": {
++    "message": "Switch game"
++  },
++  "faye.continueDownload": {
++    "message": "Resume install"
++  },
++  "faye.downloading": {
++    "message": "Installing"
++  },
++  "faye.running": {
++    "message": "Game is running"
++  },
++  "faye.busy": {
++    "message": "Preparing"
++  },
++  "faye.retry": {
++    "message": "Try again"
++  },
++  "faye.newTitle": {
++    "message": "Start playing"
++  },
++  "faye.newBody": {
++    "message": "Install a version or link an existing game folder."
++  },
++  "faye.intro": {
++    "message": "Minecraft Java Edition"
++  },
++  "faye.installed": {
++    "message": "Installed"
++  },
++  "faye.incomplete": {
++    "message": "Installation incomplete"
++  },
++  "faye.launchState": {
++    "message": "Game files"
++  },
++  "faye.create": {
++    "message": "New instance"
++  },
++  "faye.manage": {
++    "message": "Manage"
++  },
++  "faye.recent": {
++    "message": "My games"
++  },
++  "faye.noGames": {
++    "message": "No game instances yet"
++  },
++  "faye.noMatches": {
++    "message": "No matching games or tools"
++  },
++  "faye.onlineSearch": {
++    "message": "Search for mods in Explore"
++  },
++  "faye.pinned": {
++    "message": "Pinned"
++  },
++  "faye.folders": {
++    "message": "Game folder"
++  },
++  "faye.downloads": {
++    "message": "Downloads"
++  },
++  "faye.java": {
++    "message": "Java & performance"
++  },
++  "faye.memory": {
++    "message": "Memory"
++  },
++  "faye.javaAuto": {
++    "message": "Auto-select on launch"
++  },
++  "faye.override": {
++    "message": "Instance override"
++  },
++  "faye.memoryLimit": {
++    "message": "Exceeds available memory"
++  },
++  "faye.memoryAvailable": {
++    "message": "Available"
++  },
++  "faye.checkHint": {
++    "message": "Select an instance to see its Java and memory settings."
++  },
++  "faye.checking": {
++    "message": "Checking…"
++  },
++  "faye.notRead": {
++    "message": "Unavailable"
++  },
++  "faye.refresh": {
++    "message": "Refresh"
++  },
++  "faye.missingAccount": {
++    "message": "No account selected"
++  },
++  "faye.setup": {
++    "message": "Setup wizard"
++  },
++  "faye.logs": {
++    "message": "Game logs"
++  },
++  "faye.worlds": {
++    "message": "Worlds"
++  },
++  "faye.backups": {
++    "message": "Storage & backups"
++  },
++  "faye.map": {
++    "message": "Seed map"
++  },
++  "faye.schematic": {
++    "message": "Schematic preview"
++  },
++  "faye.editor": {
++    "message": "Skin editor"
++  },
++  "faye.shots": {
++    "message": "Screenshots"
++  },
++  "faye.modpacks": {
++    "message": "Browse modpacks"
++  },
++  "faye.mods": {
++    "message": "Manage mods"
++  },
++  "faye.about": {
++    "message": "About Faye Launcher"
++  },
++  "faye.license": {
++    "message": "Licenses & credits"
++  },
++  "faye.original": {
++    "message": "Upstream project"
++  },
++  "faye.upstreamLinks": {
++    "message": "Axolotl project and contributors"
++  },
++  "faye.legal": {
++    "message": "Modified on 23 December 2026 from Axolotl Launcher 1.11.6 and Modrinth App. Desktop code is provided under GPL-3.0-only, without warranty."
++  },
++  "faye.unofficial": {
++    "message": "Independent unofficial launcher. Not affiliated with or endorsed by Mojang, Microsoft, Rinth, Axolotl or OPPO."
++  },
++  "faye.versionLabel": {
++    "message": "Portable"
++  },
++  "faye.source": {
++    "message": "Corresponding source and build instructions are in Faye-Source.zip. Third-party assets retain their own terms."
++  },
++  "faye.telemetry": {
++    "message": "This independent edition does not send usage statistics to Axolotl."
++  },
++  "faye.updatePolicy": {
++    "message": "The portable edition does not install upstream updates. Quit and back up FayeData before replacing this executable."
++  },
++  "faye.personal": {
++    "message": "Official Minecraft wallpapers are for personal, non-commercial display. First use requires an internet connection."
++  },
++  "faye.wallSite": {
++    "message": "Official wallpapers"
++  },
++  "faye.skies": {
++    "message": "Chase the Skies"
++  },
++  "faye.island": {
++    "message": "Beach Cabin"
++  },
++  "faye.spring": {
++    "message": "Spring to Life"
++  },
++  "faye.frost": {
++    "message": "Deep Freeze"
++  },
++  "faye.wild": {
++    "message": "Wilderness Bound"
++  },
++  "faye.wallLoading": {
++    "message": "Loading wallpaper"
++  },
++  "faye.wallFailed": {
++    "message": "Choose a wallpaper or retry"
++  },
++  "faye.wallError": {
++    "message": "Could not retrieve the original image. Check your connection or select a cached wallpaper."
++  },
++  "faye.moreLooks": {
++    "message": "Custom background & theme"
++  },
++  "faye.wallDisabled": {
++    "message": "Custom background or window transparency is active. Disable it to use an official wallpaper."
++  },
++  "faye.tint": {
++    "message": "Match accent to wallpaper"
++  },
++  "faye.reduced": {
++    "message": "Reduce motion"
++  },
++  "faye.clock": {
++    "message": "Show clock"
++  },
++  "faye.dashboard": {
++    "message": "Switch to widgets"
++  },
++  "faye.landscape": {
++    "message": "Switch to wallpaper home"
++  },
++  "faye.light": {
++    "message": "Light"
++  },
++  "faye.dark": {
++    "message": "Dark"
++  },
++  "faye.system": {
++    "message": "System"
++  },
++  "faye.oled": {
++    "message": "OLED"
++  },
++  "faye.preview": {
++    "message": "View wallpaper"
++  },
++  "faye.back": {
++    "message": "Back"
++  },
++  "faye.close": {
++    "message": "Close"
++  },
++  "faye.custom": {
++    "message": "Custom background"
++  },
++  "faye.total": {
++    "message": "Time played"
++  },
++  "faye.timeHours": {
++    "message": "h"
++  },
++  "faye.timeMin": {
++    "message": "min"
++  },
++  "faye.linked": {
++    "message": "Linked"
++  },
++  "faye.local": {
++    "message": "Local"
++  },
++  "faye.openDir": {
++    "message": "Open data folder"
++  },
++  "faye.directoryChanged": {
++    "message": "All compatible versions in the selected folder will be linked."
++  },
++  "faye.addOther": {
++    "message": "Choose another folder"
++  },
++  "faye.inLibrary": {
++    "message": "Open library"
++  },
++  "faye.theme": {
++    "message": "Theme"
++  },
++  "faye.offline": {
++    "message": "You are offline. Connect to the internet first."
++  },
++  "faye.profile": {
++    "message": "Current instance"
++  },
++  "faye.more": {
++    "message": "More"
++  },
++  "faye.nav": {
++    "message": "Navigation"
++  },
++  "faye.safeLaunch": {
++    "message": "Sign in to play"
++  },
++  "faye.help": {
++    "message": "Help"
++  },
++  "faye.restart": {
++    "message": "Restart"
++  },
++  "faye.defaultGame": {
++    "message": "Vanilla"
++  },
++  "faye.lookHome": {
++    "message": "Wallpaper home"
++  },
++  "faye.persistentDirectory": {
++    "message": "Portable data folder"
++  },
++  "faye.launchFolder": {
++    "message": "Open game folder"
++  },
++  "faye.lastPlayed": {
++    "message": "Last played"
++  },
++  "faye.privacyDesc": {
++    "message": "Game installation, sign-in, content browsing and official wallpapers contact their respective services."
++  },
++  "faye.quickGuide": {
++    "message": "Getting started"
++  },
++  "faye.launchSetup": {
++    "message": "Use the wizard to choose a language, account, game folder and Java."
++  },
++  "faye.changeWallpaper": {
++    "message": "Change wallpaper"
++  },
++  "faye.screen": {
++    "message": "Workspace"
++  },
++  "faye.skip": {
++    "message": "Set up later"
++  },
++  "faye.compact": {
++    "message": "Compact home"
++  },
++  "faye.edition": {
++    "message": "Java Edition"
++  },
++  "faye.firstGame": {
++    "message": "Add your first game"
++  },
++  "faye.installHelp": {
++    "message": "Choose a Minecraft version, then add a mod loader if you need one."
++  },
++  "faye.packFormats": {
++    "message": "Open a local .mrpack or .zip file"
++  },
++  "faye.linkExisting": {
++    "message": "Use versions and saves from PCL or HMCL"
++  },
++  "faye.discoverPacks": {
++    "message": "Explore modpacks"
++  },
++  "faye.emptyType": {
++    "message": "No games in this category"
++  },
++  "faye.noGameResults": {
++    "message": "No games match this search"
++  },
++  "faye.continueGame": {
++    "message": "Play again"
++  },
++  "faye.versionSearch": {
++    "message": "Name, version or loader"
++  },
++  "faye.allGames": {
++    "message": "All"
++  },
++  "faye.myTools": {
++    "message": "Quick access"
++  },
++  "faye.toolsLibrary": {
++    "message": "All tools"
++  },
++  "faye.filters": {
++    "message": "Filters"
++  },
++  "faye.versionsInfo": {
++    "message": "Compatibility and details"
++  },
++  "faye.wardrobe": {
++    "message": "Wardrobe"
++  },
++  "faye.outfit": {
++    "message": "Character preview"
++  },
++  "faye.worldList": {
++    "message": "Worlds by game"
++  },
++  "faye.linkedHint": {
++    "message": "Worlds, backups and multiplayer addresses"
++  },
++  "faye.accountSelect": {
++    "message": "Switch or add an account"
++  },
++  "faye.sourceChoice": {
++    "message": "Connection service"
++  },
++  "faye.gameFiles": {
++    "message": "Games and saves"
++  },
++  "faye.serverList": {
++    "message": "My servers"
++  },
++  "faye.allSettings": {
++    "message": "All settings"
++  },
++  "faye.styleEdit": {
++    "message": "Personalize"
++  },
++  "faye.wallChooser": {
++    "message": "Wallpaper and style"
++  },
++  "loader.vanilla": {
++    "message": "Vanilla"
++  },
++  "faye.myDesktop": {
++    "message": "My desktop"
++  },
++  "faye.widgetBoard": {
++    "message": "Widgets"
++  },
++  "faye.myActivity": {
++    "message": "Activity"
++  },
++  "faye.cfGo": {
++    "message": "Set up CurseForge"
++  },
++  "faye.cfForm": {
++    "message": "Apply for a key"
++  },
++  "faye.cfHelp": {
++    "message": "Official guide"
++  },
++  "faye.cfHow": {
++    "message": "Use the key approved for your project. Save it, check it, then choose CurseForge in Discover. Keep your key private."
++  },
++  "faye.cfBrowse": {
++    "message": "Browse CurseForge"
++  },
++  "faye.mapSearch": {
++    "message": "Search Minecraft Java maps on CurseForge"
++  },
++  "faye.mapWeb": {
++    "message": "Search website"
++  },
++  "faye.mapHello": {
++    "message": "Explore new worlds"
++  },
++  "faye.mapLead": {
++    "message": "Browse the website without a key. After downloading a map, drop the ZIP here or import a local save below."
++  },
++  "faye.mapSaves": {
++    "message": "My worlds"
++  },
++  "faye.mapZip": {
++    "message": "Import map ZIP"
++  },
++  "faye.mapFolder": {
++    "message": "Import save folder"
++  },
++  "faye.mapWithKey": {
++    "message": "Enter a key to browse and install in Faye"
++  },
++  "faye.mapFileHint": {
++    "message": "Select a downloaded world"
++  },
++  "faye.mapFolderHint": {
++    "message": "Select the folder with level.dat"
++  },
++  "faye.cfPolicy": {
++    "message": "In-app browsing requires a key. If the author restricts distribution, use the manual download on CurseForge."
++  },
++  "faye.onHome": {
++    "message": "Launch screen"
++  },
++  "faye.deviceLogin": {
++    "message": "Sign in with a device code"
++  },
++  "faye.deviceAdvice": {
++    "message": "Slow sign-in page? Use a phone or another device to verify your Microsoft account."
++  },
++  "faye.deviceWarn": {
++    "message": "Only enter your own code on the Microsoft page. Never share it."
++  },
++  "faye.deviceRetry": {
++    "message": "Request a new code"
++  },
++  "faye.deviceSlow": {
++    "message": "Microsoft is taking longer than usual. You can close this dialog and try later."
++  },
++  "faye.deviceCanceled": {
++    "message": "Could not get a code within 25 seconds. Check the connection and try again."
++  },
++  "faye.deviceWait": {
++    "message": "Waiting for your confirmation on Microsoft…"
+diff --git a/apps/app-frontend/src/locales/es-419/index.json b/apps/app-frontend/src/locales/es-419/index.json
+index 1015f2775f58cb1422f9aafd7dafc96368f22d63..2e31f3574c5fade9c45e930f3988c181eedf2e6e 100644
+--- a/apps/app-frontend/src/locales/es-419/index.json
++++ b/apps/app-frontend/src/locales/es-419/index.json
+@@ -69 +69 @@
+-    "message": "Selecciona el tema de color que prefieras para la Axolotl Launcher."
++    "message": "Selecciona el tema de color que prefieras para la Faye Launcher."
+@@ -486 +486 @@
+-    "message": "Por favor, inicia sesión en tu cuenta de Minecraft para poder utilizar las funciones de gestión de skins de la Axolotl Launcher."
++    "message": "Por favor, inicia sesión en tu cuenta de Minecraft para poder utilizar las funciones de gestión de skins de la Faye Launcher."
+@@ -489 +489 @@
+-    "message": "Axolotl Launcher"
++    "message": "Faye Launcher"
+@@ -498 +498 @@
+-    "message": "La descarga de la Axolotl Launcher v{version} ha finalizado. Actualiza ahora o automáticamente al cerrar la Axolotl Launcher."
++    "message": "La descarga de la Faye Launcher v{version} ha finalizado. Actualiza ahora o automáticamente al cerrar la Faye Launcher."
+@@ -501 +501 @@
+-    "message": "¡La Axolotl Launcher v{version} ya está disponible! Al estar usando una red de datos límitada, no la hemos descargado automáticamente."
++    "message": "¡La Faye Launcher v{version} ya está disponible! Al estar usando una red de datos límitada, no la hemos descargado automáticamente."
+diff --git a/apps/app-frontend/src/locales/es-ES/index.json b/apps/app-frontend/src/locales/es-ES/index.json
+index 25966be742cd32328f3cedfa35ba6cf52ba8c9af..417694cc8a52b252665238fa3a3cbbd7abb0a7fd 100644
+--- a/apps/app-frontend/src/locales/es-ES/index.json
++++ b/apps/app-frontend/src/locales/es-ES/index.json
+@@ -57 +57 @@
+-    "message": "Selecciona tu tema de color preferido para la Axolotl Launcher."
++    "message": "Selecciona tu tema de color preferido para la Faye Launcher."
+@@ -381 +381 @@
+-    "message": "Por favor, inicia sesión con tu cuenta de Minecraft para usar las funciones del administrador de skins de Axolotl Launcher."
++    "message": "Por favor, inicia sesión con tu cuenta de Minecraft para usar las funciones del administrador de skins de Faye Launcher."
+@@ -384 +384 @@
+-    "message": "Axolotl Launcher"
++    "message": "Faye Launcher"
+@@ -393 +393 @@
+-    "message": "Axolotl Launcher v{version} se ha descargado. Actualiza la página ahora o espera a que se actualice automáticamente al cerrar Axolotl Launcher."
++    "message": "Faye Launcher v{version} se ha descargado. Actualiza la página ahora o espera a que se actualice automáticamente al cerrar Faye Launcher."
+@@ -396 +396 @@
+-    "message": "¡Axolotl Launcher v{version} ya está disponible! Como estás conectado a una red con tarifa por datos, no la hemos descargado automáticamente."
++    "message": "¡Faye Launcher v{version} ya está disponible! Como estás conectado a una red con tarifa por datos, no la hemos descargado automáticamente."
+diff --git a/apps/app-frontend/src/locales/fi-FI/index.json b/apps/app-frontend/src/locales/fi-FI/index.json
+index 768462876e30cab4fc9d4d2eced5bfa7dbfc1dad..676a69a68646a5d9b428400c3a47d65b14b464c7 100644
+--- a/apps/app-frontend/src/locales/fi-FI/index.json
++++ b/apps/app-frontend/src/locales/fi-FI/index.json
+@@ -69 +69 @@
+-    "message": "Valitse haluamasi väriteema Axolotl Launcherille."
++    "message": "Valitse haluamasi väriteema Faye Launcherille."
+@@ -486 +486 @@
+-    "message": "Kirjaudu Minecraft-tilillesi käyttääksesi Axolotl Launcherin ulkoasujen hallintaominaisuuksia."
++    "message": "Kirjaudu Minecraft-tilillesi käyttääksesi Faye Launcherin ulkoasujen hallintaominaisuuksia."
+@@ -489 +489 @@
+-    "message": "Axolotl Launcher"
++    "message": "Faye Launcher"
+@@ -498 +498 @@
+-    "message": "Axolotl Launcher versio {version} on ladattu. Voit käynnistää sovelluksen uudelleen päivittääksesi heti tai antaa päivityksen asentua automaattisesti, kun suljet Axolotl Launcherin."
++    "message": "Faye Launcher versio {version} on ladattu. Voit käynnistää sovelluksen uudelleen päivittääksesi heti tai antaa päivityksen asentua automaattisesti, kun suljet Faye Launcherin."
+@@ -501 +501 @@
+-    "message": "Axolotl Launcher versio {version} on nyt saatavilla! Koska käytät käytön mukaan laskutettavaa verkkoa, emme ladannut sitä automaattisesti."
++    "message": "Faye Launcher versio {version} on nyt saatavilla! Koska käytät käytön mukaan laskutettavaa verkkoa, emme ladannut sitä automaattisesti."
+diff --git a/apps/app-frontend/src/locales/fil-PH/index.json b/apps/app-frontend/src/locales/fil-PH/index.json
+index dca36994f1575fa1771d168057aa94f411073112..ff1187421a2cf01254765bbae1e5dd6a3468bf23 100644
+--- a/apps/app-frontend/src/locales/fil-PH/index.json
++++ b/apps/app-frontend/src/locales/fil-PH/index.json
+@@ -54 +54 @@
+-    "message": "Piliin ang iyong mas gustong kulay para sa Axolotl Launcher."
++    "message": "Piliin ang iyong mas gustong kulay para sa Faye Launcher."
+@@ -267 +267 @@
+-    "message": "Tapos nang ma-download ang Axolotl Launcher v{version}. Mag-reload upang ma-update ngayon, o awtomatiko sa pagsara ng Axolotl Launcher."
++    "message": "Tapos nang ma-download ang Faye Launcher v{version}. Mag-reload upang ma-update ngayon, o awtomatiko sa pagsara ng Faye Launcher."
+@@ -270 +270 @@
+-    "message": "Magagamit na ngayon ang Axolotl Launcher v{version}! Hindi namin dinanload kaagad dahil naka-metro ang inyong network."
++    "message": "Magagamit na ngayon ang Faye Launcher v{version}! Hindi namin dinanload kaagad dahil naka-metro ang inyong network."
+diff --git a/apps/app-frontend/src/locales/fr-FR/index.json b/apps/app-frontend/src/locales/fr-FR/index.json
+index e0671e8882b63f5a2c65e08525c1b3bbdd59d17b..5607c6ed023350bebf204048552495b4abf6f85b 100644
+--- a/apps/app-frontend/src/locales/fr-FR/index.json
++++ b/apps/app-frontend/src/locales/fr-FR/index.json
+@@ -69 +69 @@
+-    "message": "Sélectionnez votre couleur préférée pour le thème de Axolotl Launcher."
++    "message": "Sélectionnez votre couleur préférée pour le thème de Faye Launcher."
+@@ -486 +486 @@
+-    "message": "Veuillez vous connecter à votre compte Minecraft pour utiliser les fonctionnalités de gestion de skins de Axolotl Launcher."
++    "message": "Veuillez vous connecter à votre compte Minecraft pour utiliser les fonctionnalités de gestion de skins de Faye Launcher."
+@@ -489 +489 @@
+-    "message": "Axolotl Launcher"
++    "message": "Faye Launcher"
+@@ -498 +498 @@
+-    "message": "Axolotl Launcher v{version} a finie d'être téléchargée. Rechargez pour mettre à jour maintenant, ou automatiquement quand vous fermez Axolotl Launcher."
++    "message": "Faye Launcher v{version} a finie d'être téléchargée. Rechargez pour mettre à jour maintenant, ou automatiquement quand vous fermez Faye Launcher."
+@@ -501 +501 @@
+-    "message": "Axolotl Launcher v{version} est disponible maintenant ! Puisque vous êtes sur un réseau métré, nous ne l'avons pas téléchargé automatiquement."
++    "message": "Faye Launcher v{version} est disponible maintenant ! Puisque vous êtes sur un réseau métré, nous ne l'avons pas téléchargé automatiquement."
+diff --git a/apps/app-frontend/src/locales/he-IL/index.json b/apps/app-frontend/src/locales/he-IL/index.json
+index 2c755fe5f348c67192c4b76d69588e458af80702..18d9481d3e26bd49a9e9f043628e21773a546459 100644
+--- a/apps/app-frontend/src/locales/he-IL/index.json
++++ b/apps/app-frontend/src/locales/he-IL/index.json
+@@ -135 +135 @@
+-    "message": "Axolotl Launcher v{version} סיימה את תהליך ההורדה. יש לרענן כדי לעדכן עכשיו, או באופן אוטומטי בעת סגירת האפליקציה."
++    "message": "Faye Launcher v{version} סיימה את תהליך ההורדה. יש לרענן כדי לעדכן עכשיו, או באופן אוטומטי בעת סגירת האפליקציה."
+@@ -138 +138 @@
+-    "message": "Axolotl Launcher v{version} זמינה עכשיו! בגלל החיבור לפי שימוש, לא הורדנו אותה אוטומטית."
++    "message": "Faye Launcher v{version} זמינה עכשיו! בגלל החיבור לפי שימוש, לא הורדנו אותה אוטומטית."
+diff --git a/apps/app-frontend/src/locales/hu-HU/index.json b/apps/app-frontend/src/locales/hu-HU/index.json
+index 21dccbb18f2eda2f357c1a000997a8f627113e6d..74175a963663ba9b56b0e0a7fdb76c092c4b8753 100644
+--- a/apps/app-frontend/src/locales/hu-HU/index.json
++++ b/apps/app-frontend/src/locales/hu-HU/index.json
+@@ -60 +60 @@
+-    "message": "Válaszd ki a Axolotl Launcherhoz a kívánt színsémát."
++    "message": "Válaszd ki a Faye Launcherhoz a kívánt színsémát."
+@@ -381 +381 @@
+-    "message": "Kérlek jelentkezz be a Minecraft-fiókodba, hogy használni tudd a Axolotl Launcher kinézetkezelési funkcióit."
++    "message": "Kérlek jelentkezz be a Minecraft-fiókodba, hogy használni tudd a Faye Launcher kinézetkezelési funkcióit."
+@@ -384 +384 @@
+-    "message": "Axolotl Launcher"
++    "message": "Faye Launcher"
+@@ -393 +393 @@
+-    "message": "A Axolotl Launcher v{version} letöltése befejeződött. Frissítéshez válaszd ki a Frissítés opciót, vagy az alkalmazás a bezárásakor automatikusan frissül."
++    "message": "A Faye Launcher v{version} letöltése befejeződött. Frissítéshez válaszd ki a Frissítés opciót, vagy az alkalmazás a bezárásakor automatikusan frissül."
+@@ -396 +396 @@
+-    "message": "A Axolotl Launcher v{version} már elérhető! Mivel mérhető hálózaton vagy, nem töltöttük le automatikusan."
++    "message": "A Faye Launcher v{version} már elérhető! Mivel mérhető hálózaton vagy, nem töltöttük le automatikusan."
+diff --git a/apps/app-frontend/src/locales/id-ID/index.json b/apps/app-frontend/src/locales/id-ID/index.json
+index ee7dd736f41e923ff3cb5b4f341af3e382c40a67..eaea305e628af6c4106794be32c1e398e68571b7 100644
+--- a/apps/app-frontend/src/locales/id-ID/index.json
++++ b/apps/app-frontend/src/locales/id-ID/index.json
+@@ -54 +54 @@
+-    "message": "Pilih tema warna pilihan Anda untuk Axolotl Launcher."
++    "message": "Pilih tema warna pilihan Anda untuk Faye Launcher."
+@@ -378 +378 @@
+-    "message": "Mohon masuk ke akun Minecraft Anda untuk menggunakan fitur pengelolaan rupa dari Axolotl Launcher."
++    "message": "Mohon masuk ke akun Minecraft Anda untuk menggunakan fitur pengelolaan rupa dari Faye Launcher."
+@@ -381 +381 @@
+-    "message": "Axolotl Launcher"
++    "message": "Faye Launcher"
+@@ -390 +390 @@
+-    "message": "Axolotl Launcher v{version} telah selesai mengunduh. Muat ulang untuk memperbarui sekarang, atau secara otomatis saat Anda menutup Axolotl Launcher."
++    "message": "Faye Launcher v{version} telah selesai mengunduh. Muat ulang untuk memperbarui sekarang, atau secara otomatis saat Anda menutup Faye Launcher."
+@@ -393 +393 @@
+-    "message": "Axolotl Launcher v{version} sudah tersedia! Karena Anda saat ini sedang berada dalam jaringan terukur, kami tidak mengunduhnya secara otomatis."
++    "message": "Faye Launcher v{version} sudah tersedia! Karena Anda saat ini sedang berada dalam jaringan terukur, kami tidak mengunduhnya secara otomatis."
+diff --git a/apps/app-frontend/src/locales/it-IT/index.json b/apps/app-frontend/src/locales/it-IT/index.json
+index eedf5c8d2d853a09d54dbc80ef609a25af29cf87..f9f9ab763003fb9613622fc5eeac9368137d54dd 100644
+--- a/apps/app-frontend/src/locales/it-IT/index.json
++++ b/apps/app-frontend/src/locales/it-IT/index.json
+@@ -69 +69 @@
+-    "message": "Scegli il tema che Axolotl Launcher userà su questo dispositivo."
++    "message": "Scegli il tema che Faye Launcher userà su questo dispositivo."
+@@ -486 +486 @@
+-    "message": "Axolotl Launcher"
++    "message": "Faye Launcher"
+@@ -495 +495 @@
+-    "message": "Axolotl Launcher v{version} è stata scaricata. Ricarica per aggiornare ora, o avverrà in automatico alla chiusura dell'app."
++    "message": "Faye Launcher v{version} è stata scaricata. Ricarica per aggiornare ora, o avverrà in automatico alla chiusura dell'app."
+@@ -498 +498 @@
+-    "message": "Axolotl Launcher v{version} è ora disponibile! Poiché sei su una rete a consumo, non l'abbiamo scaricata automaticamente."
++    "message": "Faye Launcher v{version} è ora disponibile! Poiché sei su una rete a consumo, non l'abbiamo scaricata automaticamente."
+diff --git a/apps/app-frontend/src/locales/ja-JP/index.json b/apps/app-frontend/src/locales/ja-JP/index.json
+index be25e8500600781a87aecbdeeb31f4145eef194e..4ca1190e046af1662a065eea012c0492f5c80828 100644
+--- a/apps/app-frontend/src/locales/ja-JP/index.json
++++ b/apps/app-frontend/src/locales/ja-JP/index.json
+@@ -48 +48 @@
+-    "message": "Axolotl Launcherでのお好みのテーマを選択してください。"
++    "message": "Faye Launcherでのお好みのテーマを選択してください。"
+@@ -273 +273 @@
+-    "message": "Axolotl Launcher"
++    "message": "Faye Launcher"
+@@ -276 +276 @@
+-    "message": "Axolotl Launcher v{version} のダウンロードが完了しました。今すぐ更新するには再読み込みするか、Axolotl Launcherを閉じる際に自動更新されます。"
++    "message": "Faye Launcher v{version} のダウンロードが完了しました。今すぐ更新するには再読み込みするか、Faye Launcherを閉じる際に自動更新されます。"
+@@ -279 +279 @@
+-    "message": "Axolotl Launcher v{version} が利用可能になりました！お使いのネットワークが従量制のため、自動ダウンロードは行っておりません。"
++    "message": "Faye Launcher v{version} が利用可能になりました！お使いのネットワークが従量制のため、自動ダウンロードは行っておりません。"
+diff --git a/apps/app-frontend/src/locales/ko-KR/index.json b/apps/app-frontend/src/locales/ko-KR/index.json
+index a8fa7f7cf1e02d419715b4e3e406e36d37dfacfe..7598e8bd6cb4b9d3aa171830da4a4543137751e5 100644
+--- a/apps/app-frontend/src/locales/ko-KR/index.json
++++ b/apps/app-frontend/src/locales/ko-KR/index.json
+@@ -48 +48 @@
+-    "message": "Axolotl Launcher에서 선호하는 색상 테마를 선택합니다."
++    "message": "Faye Launcher에서 선호하는 색상 테마를 선택합니다."
+@@ -366 +366 @@
+-    "message": "Axolotl Launcher의 스킨 관리 기능을 사용하려면 Minecraft 계정에 로그인하세요."
++    "message": "Faye Launcher의 스킨 관리 기능을 사용하려면 Minecraft 계정에 로그인하세요."
+@@ -369 +369 @@
+-    "message": "Axolotl Launcher"
++    "message": "Faye Launcher"
+@@ -378 +378 @@
+-    "message": "Axolotl Launcher v{version} 다운로드가 완료되었습니다. 새로고침하거나 Axolotl Launcher을 종료하면 자동으로 업데이트됩니다."
++    "message": "Faye Launcher v{version} 다운로드가 완료되었습니다. 새로고침하거나 Faye Launcher을 종료하면 자동으로 업데이트됩니다."
+@@ -381 +381 @@
+-    "message": "Axolotl Launcher앱 v{version}을 지금 사용할 수 있습니다! 데이터 통신 연결을 사용 중이므로, 자동으로 다운로드하지 않았습니다."
++    "message": "Faye Launcher앱 v{version}을 지금 사용할 수 있습니다! 데이터 통신 연결을 사용 중이므로, 자동으로 다운로드하지 않았습니다."
+diff --git a/apps/app-frontend/src/locales/ms-MY/index.json b/apps/app-frontend/src/locales/ms-MY/index.json
+index 259b6b32af2a24a53939a42d7645cd3318d1f20a..da41aaad27dc0a938a959f6409cbad55a7fa4431 100644
+--- a/apps/app-frontend/src/locales/ms-MY/index.json
++++ b/apps/app-frontend/src/locales/ms-MY/index.json
+@@ -45 +45 @@
+-    "message": "Pilih tema warna pilihan anda untuk Axolotl Launcher."
++    "message": "Pilih tema warna pilihan anda untuk Faye Launcher."
+@@ -321 +321 @@
+-    "message": "Sila daftar masuk ke akaun Minecraft anda untuk menggunakan ciri pengurusan kekulit milik Axolotl Launcher."
++    "message": "Sila daftar masuk ke akaun Minecraft anda untuk menggunakan ciri pengurusan kekulit milik Faye Launcher."
+@@ -324 +324 @@
+-    "message": "Axolotl Launcher"
++    "message": "Faye Launcher"
+@@ -333 +333 @@
+-    "message": "Axolotl Launcher v{version} sudah selesai dimuat turun! Muat semula untuk kemas kini sekarang, atau kemas kini secara automatik apabila anda menutup Axolotl Launcher."
++    "message": "Faye Launcher v{version} sudah selesai dimuat turun! Muat semula untuk kemas kini sekarang, atau kemas kini secara automatik apabila anda menutup Faye Launcher."
+@@ -336 +336 @@
+-    "message": "Axolotl Launcher v{version} kini tersedia! Memandangkan anda sedang menggunakan rangkaian bermeter, kami tidak memuat turunnya secara automatik."
++    "message": "Faye Launcher v{version} kini tersedia! Memandangkan anda sedang menggunakan rangkaian bermeter, kami tidak memuat turunnya secara automatik."
+diff --git a/apps/app-frontend/src/locales/nl-NL/index.json b/apps/app-frontend/src/locales/nl-NL/index.json
+index cc592b448e99f252ff1ee81d2102ca849847d671..4a0af799875f55d3b034856c90b6e70ee1c733da 100644
+--- a/apps/app-frontend/src/locales/nl-NL/index.json
++++ b/apps/app-frontend/src/locales/nl-NL/index.json
+@@ -54 +54 @@
+-    "message": "Selecteer je voorkeur kleurenthema voor de Axolotl Launcher."
++    "message": "Selecteer je voorkeur kleurenthema voor de Faye Launcher."
+@@ -378 +378 @@
+-    "message": "Log in op je Minecraft-account om de skinbeheerfuncties van Axolotl Launcher te gebruiken."
++    "message": "Log in op je Minecraft-account om de skinbeheerfuncties van Faye Launcher te gebruiken."
+@@ -381 +381 @@
+-    "message": "Axolotl Launcher"
++    "message": "Faye Launcher"
+@@ -390 +390 @@
+-    "message": "Axolotl Launcher v{version} is klaar met downloaden. Herlaad om nu te updaten, of automatisch wanneer je de Axolotl Launcher afsluit."
++    "message": "Faye Launcher v{version} is klaar met downloaden. Herlaad om nu te updaten, of automatisch wanneer je de Faye Launcher afsluit."
+@@ -393 +393 @@
+-    "message": "Axolotl Launcher v{version} is nu beschikbaar! Omdat je nu op een netwerk met datalimiet zit, is de download niet automatisch gestart."
++    "message": "Faye Launcher v{version} is nu beschikbaar! Omdat je nu op een netwerk met datalimiet zit, is de download niet automatisch gestart."
+diff --git a/apps/app-frontend/src/locales/pl-PL/index.json b/apps/app-frontend/src/locales/pl-PL/index.json
+index 4c980cd043243c630bef41f19377f1c2e0ebeff6..7d2608fb2c36191fc0d4e08b1cd105e93c9649cf 100644
+--- a/apps/app-frontend/src/locales/pl-PL/index.json
++++ b/apps/app-frontend/src/locales/pl-PL/index.json
+@@ -69 +69 @@
+-    "message": "Wybierz preferowany motyw w Axolotl Launcher."
++    "message": "Wybierz preferowany motyw w Faye Launcher."
+@@ -483 +483 @@
+-    "message": "Zaloguj się na konto Minecraft, by móc zarządzać skórkami poprzez Axolotl Launcher."
++    "message": "Zaloguj się na konto Minecraft, by móc zarządzać skórkami poprzez Faye Launcher."
+@@ -486 +486 @@
+-    "message": "Axolotl Launcher"
++    "message": "Faye Launcher"
+@@ -495 +495 @@
+-    "message": "Wersja Axolotl Launcher v{version} została pobrana. Załaduj ponownie, żeby zaktualizować teraz, albo automatycznie, gdy zamkniesz Axolotl Launcher."
++    "message": "Wersja Faye Launcher v{version} została pobrana. Załaduj ponownie, żeby zaktualizować teraz, albo automatycznie, gdy zamkniesz Faye Launcher."
+@@ -498 +498 @@
+-    "message": "Wersja Axolotl Launcher v{version} jest dostępna! Skoro korzystasz z sieci taryfowej, nie pobraliśmy jej automatycznie."
++    "message": "Wersja Faye Launcher v{version} jest dostępna! Skoro korzystasz z sieci taryfowej, nie pobraliśmy jej automatycznie."
+diff --git a/apps/app-frontend/src/locales/pt-BR/index.json b/apps/app-frontend/src/locales/pt-BR/index.json
+index 6a6fba511a070e670d196198d860c20720ad1cc4..be3a42290409ae5215c99fd87ad67b7e3d0e1639 100644
+--- a/apps/app-frontend/src/locales/pt-BR/index.json
++++ b/apps/app-frontend/src/locales/pt-BR/index.json
+@@ -69 +69 @@
+-    "message": "Escolha seu tema de cores preferido para o Axolotl Launcher."
++    "message": "Escolha seu tema de cores preferido para o Faye Launcher."
+@@ -486 +486 @@
+-    "message": "Inicie sessão na sua conta do Minecraft para usar os recursos de gerenciamento de skins no Axolotl Launcher."
++    "message": "Inicie sessão na sua conta do Minecraft para usar os recursos de gerenciamento de skins no Faye Launcher."
+@@ -489 +489 @@
+-    "message": "Axolotl Launcher"
++    "message": "Faye Launcher"
+@@ -498 +498 @@
+-    "message": "O Axolotl Launcher v{version} já foi instalado. Recarregue para atualizar agora ou ela será feita automaticamente ao fechar o Axolotl Launcher."
++    "message": "O Faye Launcher v{version} já foi instalado. Recarregue para atualizar agora ou ela será feita automaticamente ao fechar o Faye Launcher."
+@@ -501 +501 @@
+-    "message": "O Axolotl Launcher v{version} já está disponível! Já que sua rede é limitada, não a instalamos automaticamente."
++    "message": "O Faye Launcher v{version} já está disponível! Já que sua rede é limitada, não a instalamos automaticamente."
+diff --git a/apps/app-frontend/src/locales/pt-PT/index.json b/apps/app-frontend/src/locales/pt-PT/index.json
+index a2cdd2dbe5709d3fc77da7e36a352ece856de501..9ccc9d03338b686b1eed7401cad03d7a6c922c77 100644
+--- a/apps/app-frontend/src/locales/pt-PT/index.json
++++ b/apps/app-frontend/src/locales/pt-PT/index.json
+@@ -54 +54 @@
+-    "message": "Seleciona a tua cor preferida para a Axolotl Launcher."
++    "message": "Seleciona a tua cor preferida para a Faye Launcher."
+@@ -198 +198 @@
+-    "message": "Axolotl Launcher v{version} acabou de ser transferida. Recarrega para atualizar agora, ou automaticamente quando fechares a Axolotl Launcher."
++    "message": "Faye Launcher v{version} acabou de ser transferida. Recarrega para atualizar agora, ou automaticamente quando fechares a Faye Launcher."
+@@ -201 +201 @@
+-    "message": "Axolotl Launcher v{version} está disponível! Como estás numa rede com tráfego limitado, não a transferimos automaticamente."
++    "message": "Faye Launcher v{version} está disponível! Como estás numa rede com tráfego limitado, não a transferimos automaticamente."
+diff --git a/apps/app-frontend/src/locales/ro-RO/index.json b/apps/app-frontend/src/locales/ro-RO/index.json
+index a5fbe973d89fabd2f95e4ece4782d43f15f0c764..81a7461c1f113ea9e133ebb93111b38f62d4e501 100644
+--- a/apps/app-frontend/src/locales/ro-RO/index.json
++++ b/apps/app-frontend/src/locales/ro-RO/index.json
+@@ -15 +15 @@
+-    "message": "Aplicația Axolotl Launcherv{version} a terminat descărcarea. Reîncărcați pentru a actualiza acum sau automat când închideți aplicația Axolotl Launcher."
++    "message": "Aplicația Faye Launcherv{version} a terminat descărcarea. Reîncărcați pentru a actualiza acum sau automat când închideți aplicația Faye Launcher."
+@@ -18 +18 @@
+-    "message": "Aplicația Axolotl Launcherv{version} este disponibil acum! Deoarece sunteți într-o rețea cu contorizare, nu am descărcat-o automat."
++    "message": "Aplicația Faye Launcherv{version} este disponibil acum! Deoarece sunteți într-o rețea cu contorizare, nu am descărcat-o automat."
+diff --git a/apps/app-frontend/src/locales/ru-RU/index.json b/apps/app-frontend/src/locales/ru-RU/index.json
+index bced87aa9d1bb0b8600d0702a517bfc1d19e7241..af44e75e2df90671b3a3cb1e5c3b28e981f08bdf 100644
+--- a/apps/app-frontend/src/locales/ru-RU/index.json
++++ b/apps/app-frontend/src/locales/ru-RU/index.json
+@@ -69 +69 @@
+-    "message": "Выберите тему для Axolotl Launcher."
++    "message": "Выберите тему для Faye Launcher."
+@@ -477 +477 @@
+-    "message": "Пожалуйста, войдите в свой аккаунт Minecraft, чтобы воспользоваться функциями управления скинами в Axolotl Launcher."
++    "message": "Пожалуйста, войдите в свой аккаунт Minecraft, чтобы воспользоваться функциями управления скинами в Faye Launcher."
+@@ -480 +480 @@
+-    "message": "Axolotl Launcher"
++    "message": "Faye Launcher"
+@@ -489 +489 @@
+-    "message": "Скачивание версии Axolotl Launcher {version} завершено. Перезапустите приложение, чтобы обновить его, или оно обновится автоматически после закрытия."
++    "message": "Скачивание версии Faye Launcher {version} завершено. Перезапустите приложение, чтобы обновить его, или оно обновится автоматически после закрытия."
+@@ -492 +492 @@
+-    "message": "Версия Axolotl Launcher {version} доступна для скачивания! Используется сеть с лимитным тарифным планом, поэтому скачивание не началось автоматически."
++    "message": "Версия Faye Launcher {version} доступна для скачивания! Используется сеть с лимитным тарифным планом, поэтому скачивание не началось автоматически."
+diff --git a/apps/app-frontend/src/locales/sv-SE/index.json b/apps/app-frontend/src/locales/sv-SE/index.json
+index a58585a0caa1f2e651216f8a4ff347adbda78a63..7a95c88824891aedca7fb60a87ada986f0a32bf9 100644
+--- a/apps/app-frontend/src/locales/sv-SE/index.json
++++ b/apps/app-frontend/src/locales/sv-SE/index.json
+@@ -69 +69 @@
+-    "message": "Välj färgtema för Axolotl Launcheren."
++    "message": "Välj färgtema för Faye Launcheren."
+@@ -471 +471 @@
+-    "message": "Logga in på ditt Minecraft-konto för att använda hudhanteringsfunktionerna i Axolotl Launcher."
++    "message": "Logga in på ditt Minecraft-konto för att använda hudhanteringsfunktionerna i Faye Launcher."
+@@ -474 +474 @@
+-    "message": "Axolotl Launcher"
++    "message": "Faye Launcher"
+@@ -483 +483 @@
+-    "message": "Axolotl Launcher v{version} har laddats ner. Ladda om för att uppdatera nu, eller automatiskt när du stänger Axolotl Launcher."
++    "message": "Faye Launcher v{version} har laddats ner. Ladda om för att uppdatera nu, eller automatiskt när du stänger Faye Launcher."
+@@ -486 +486 @@
+-    "message": "Axolotl Launcher v{version} är nu tillgänglig! Eftersom du använder ett nätverk med datatrafikbegränsningar har vi inte laddat ner det automatiskt."
++    "message": "Faye Launcher v{version} är nu tillgänglig! Eftersom du använder ett nätverk med datatrafikbegränsningar har vi inte laddat ner det automatiskt."
+diff --git a/apps/app-frontend/src/locales/th-TH/index.json b/apps/app-frontend/src/locales/th-TH/index.json
+index b95dfb06080c21579436f1a177355625fd7d2f4c..701a300def7cac2507d13ddba42af4de3cd8c511 100644
+--- a/apps/app-frontend/src/locales/th-TH/index.json
++++ b/apps/app-frontend/src/locales/th-TH/index.json
+@@ -54 +54 @@
+-    "message": "เลือกธีมสีที่คุณต้องการสำหรับ Axolotl Launcher"
++    "message": "เลือกธีมสีที่คุณต้องการสำหรับ Faye Launcher"
+@@ -378 +378 @@
+-    "message": "โปรดลงชื่อเข้าใช้บัญชี Minecraft ของคุณเพื่อใช้งานฟีเจอร์จัดการสกินของ Axolotl Launcher"
++    "message": "โปรดลงชื่อเข้าใช้บัญชี Minecraft ของคุณเพื่อใช้งานฟีเจอร์จัดการสกินของ Faye Launcher"
+@@ -381 +381 @@
+-    "message": "Axolotl Launcher"
++    "message": "Faye Launcher"
+@@ -387 +387 @@
+-    "message": "ดาวน์โหลด Axolotl Launcherv{version} สำเร็จแล้ว เปิดโปรแกรมใหม่อีกครั้งเพื่ออัปเดตตอนนี้ หรือจะรออัปเดตอัตโนมัติ ซึ่งจะเกิดขึ้นเมื่อคุณกดปิดโปรแกรม Axolotl Launcher"
++    "message": "ดาวน์โหลด Faye Launcherv{version} สำเร็จแล้ว เปิดโปรแกรมใหม่อีกครั้งเพื่ออัปเดตตอนนี้ หรือจะรออัปเดตอัตโนมัติ ซึ่งจะเกิดขึ้นเมื่อคุณกดปิดโปรแกรม Faye Launcher"
+@@ -390 +390 @@
+-    "message": "Axolotl Launcherv{version} พร้อมให้บริการแล้ว! แต่เนื่องจากคุณเปิดโหมดจำกัดปริมาณการใช้ข้อมูลเครือข่าย เราจึงไม่ได้อัปเดตเนื้อหาโดยอัตโนมัติ"
++    "message": "Faye Launcherv{version} พร้อมให้บริการแล้ว! แต่เนื่องจากคุณเปิดโหมดจำกัดปริมาณการใช้ข้อมูลเครือข่าย เราจึงไม่ได้อัปเดตเนื้อหาโดยอัตโนมัติ"
+diff --git a/apps/app-frontend/src/locales/tr-TR/index.json b/apps/app-frontend/src/locales/tr-TR/index.json
+index 4229af674f49d425eb0989dfaa3d3eae1e4d874a..436a5b79cdd2b48d27c71fd7cac6583d52ac6c1f 100644
+--- a/apps/app-frontend/src/locales/tr-TR/index.json
++++ b/apps/app-frontend/src/locales/tr-TR/index.json
+@@ -69 +69 @@
+-    "message": "Axolotl Launcher için tercih ettiğiniz temayı seçin."
++    "message": "Faye Launcher için tercih ettiğiniz temayı seçin."
+@@ -486 +486 @@
+-    "message": "Axolotl Launcher'daki skin yönetim özelliklerini kullanmak için lütfen Minecraft hesabınıza giriş yapın."
++    "message": "Faye Launcher'daki skin yönetim özelliklerini kullanmak için lütfen Minecraft hesabınıza giriş yapın."
+@@ -489 +489 @@
+-    "message": "Axolotl Launcher"
++    "message": "Faye Launcher"
+@@ -498 +498 @@
+-    "message": "Axolotl Launcher v{version} indirildi. Güncellemek için yeniden başlatın veya Axolotl Launcher’i kapattığınızda otomatik olarak güncellenecektir."
++    "message": "Faye Launcher v{version} indirildi. Güncellemek için yeniden başlatın veya Faye Launcher’i kapattığınızda otomatik olarak güncellenecektir."
+@@ -501 +501 @@
+-    "message": "Axolotl Launcher v{version} mevcut! Kısıtlı bağlantıda olduğunuzdan otomatik olarak indirmedik."
++    "message": "Faye Launcher v{version} mevcut! Kısıtlı bağlantıda olduğunuzdan otomatik olarak indirmedik."
+diff --git a/apps/app-frontend/src/locales/uk-UA/index.json b/apps/app-frontend/src/locales/uk-UA/index.json
+index 4110f4189ecd9840ad9123e6fc58f7d4d98f7db2..96a089a2b991c1a9a96e3ee2eca80a8fd20fbb42 100644
+--- a/apps/app-frontend/src/locales/uk-UA/index.json
++++ b/apps/app-frontend/src/locales/uk-UA/index.json
+@@ -54 +54 @@
+-    "message": "Виберіть бажану колірну тему для Axolotl Launcher."
++    "message": "Виберіть бажану колірну тему для Faye Launcher."
+@@ -378 +378 @@
+-    "message": "Будь ласка, увійдіть у свій обліковий запис Minecraft, щоб використовувати особливості керування скінами в Axolotl Launcher."
++    "message": "Будь ласка, увійдіть у свій обліковий запис Minecraft, щоб використовувати особливості керування скінами в Faye Launcher."
+@@ -381 +381 @@
+-    "message": "Axolotl Launcher"
++    "message": "Faye Launcher"
+@@ -390 +390 @@
+-    "message": "Axolotl Launcher v{version} завантажено. Перезапустіть, щоб оновити зараз, або це відбудеться автоматично після закриття застосунку."
++    "message": "Faye Launcher v{version} завантажено. Перезапустіть, щоб оновити зараз, або це відбудеться автоматично після закриття застосунку."
+@@ -393 +393 @@
+-    "message": "Axolotl Launcher v{version} вже доступно! Оскільки ви використовуєте лімітне підключення, ми не завантажили його автоматично."
++    "message": "Faye Launcher v{version} вже доступно! Оскільки ви використовуєте лімітне підключення, ми не завантажили його автоматично."
+diff --git a/apps/app-frontend/src/locales/vi-VN/index.json b/apps/app-frontend/src/locales/vi-VN/index.json
+index 7da03909ee0da0ca3f375acb434f3936f627fe18..127b8ebe8e4c2e02488a165bf07bda444ccf5138 100644
+--- a/apps/app-frontend/src/locales/vi-VN/index.json
++++ b/apps/app-frontend/src/locales/vi-VN/index.json
+@@ -54 +54 @@
+-    "message": "Chọn màu nền ưu thích của bạn cho Axolotl Launcher."
++    "message": "Chọn màu nền ưu thích của bạn cho Faye Launcher."
+@@ -381 +381 @@
+-    "message": "Axolotl Launcher"
++    "message": "Faye Launcher"
+@@ -390 +390 @@
+-    "message": "Phiên bản v{version} của Axolotl Launcherđã sẵn sàng để có thể cài đặt. Khởi động lại ứng dụng để cập nhật ngay bây giờ, hoặc tự động cập nhật sau khi bạn tắt Axolotl Launcher."
++    "message": "Phiên bản v{version} của Faye Launcherđã sẵn sàng để có thể cài đặt. Khởi động lại ứng dụng để cập nhật ngay bây giờ, hoặc tự động cập nhật sau khi bạn tắt Faye Launcher."
+@@ -393 +393 @@
+-    "message": "Phiên bản v{version} của Axolotl Launcherhiện đang khả dụng ngay bây giờ! Vì bạn đang sử dụng mạng có tính phí theo dung lượng nên chúng tôi không tự động tải xuống."
++    "message": "Phiên bản v{version} của Faye Launcherhiện đang khả dụng ngay bây giờ! Vì bạn đang sử dụng mạng có tính phí theo dung lượng nên chúng tôi không tự động tải xuống."
+diff --git a/apps/app-frontend/src/locales/zh-CN/index.json b/apps/app-frontend/src/locales/zh-CN/index.json
+index 02a724c01cc1b7e98226fa215037d2086fbabec7..40b621d3e454f0d5e9ea7d85d57a8e8fd17ad556 100644
+--- a/apps/app-frontend/src/locales/zh-CN/index.json
++++ b/apps/app-frontend/src/locales/zh-CN/index.json
+@@ -555 +555 @@
+-    "message": "关闭 Axolotl Launcher 的方式"
++    "message": "关闭 Faye Launcher 的方式"
+@@ -558 +558 @@
+-    "message": "为 Axolotl Launcher 选择偏好的色彩主题。"
++    "message": "为 Faye Launcher 选择偏好的色彩主题。"
+@@ -822 +822 @@
+-    "message": "侧边栏中显示的最大实例数量。设为 0 则显示全部。"
++    "message": "设置输入前显示的游戏数量。0 表示显示全部。输入关键词后仍会搜索整个游戏库。"
+@@ -825 +825 @@
+-    "message": "侧边栏实例数量限制"
++    "message": "快速搜索中的最近游戏"
+@@ -1098 +1098 @@
+-    "message": "选择关闭 Axolotl Launcher 的方式"
++    "message": "选择关闭 Faye Launcher 的方式"
+@@ -2358 +2358 @@
+-    "message": "Axolotl Launcher 无法迁移到所选目录。请联系支持获取帮助，或取消目录更改。"
++    "message": "Faye Launcher 无法迁移到所选目录。请联系支持获取帮助，或取消目录更改。"
+@@ -2376 +2376 @@
+-    "message": "Axolotl Launcher 无法找到此实例所需的加载器版本。"
++    "message": "Faye Launcher 无法找到此实例所需的加载器版本。"
+@@ -2394 +2394 @@
+-    "message": "Axolotl Launcher 连接 Microsoft 服务时遇到问题，这通常是网络连接不佳造成的。请重试；如果问题持续存在，请参考支持文章。"
++    "message": "Faye Launcher 连接 Microsoft 服务时遇到问题，这通常是网络连接不佳造成的。请重试；如果问题持续存在，请参考支持文章。"
+@@ -2415 +2415 @@
+-    "message": "Axolotl Launcher 无法写入所选目录。请调整目录权限后重试，或取消目录更改。"
++    "message": "Faye Launcher 无法写入所选目录。请调整目录权限后重试，或取消目录更改。"
+@@ -2433 +2433 @@
+-    "message": "数据库最后一次是被较新版本的 Axolotl 打开的，它将其升级为当前版本无法读取的格式。你的实例与设置仍然保留。"
++    "message": "数据库最后一次是被较新版本的 Faye 打开的，它将其升级为当前版本无法读取的格式。你的实例与设置仍然保留。"
+@@ -2442 +2442 @@
+-    "message": "重新安装较新版本的 Axolotl——它可以直接打开这个数据库。"
++    "message": "重新安装较新版本的 Faye——它可以直接打开这个数据库。"
+@@ -2445 +2445 @@
+-    "message": "Axolotl Launcher 未能正确加载，可能有文件损坏或缺少必要文件。"
++    "message": "Faye Launcher 未能正确加载，可能有文件损坏或缺少必要文件。"
+@@ -2457 +2457 @@
+-    "message": "Axolotl Launcher 初始化失败"
++    "message": "Faye Launcher 初始化失败"
+@@ -4437 +4437 @@
+-    "message": "Axolotl 数据目录"
++    "message": "Faye 数据目录"
+@@ -4440 +4440 @@
+-    "message": "Axolotl 数据"
++    "message": "Faye 数据"
+@@ -9330 +9330 @@
+-    "message": "Minecraft 素材版权归 Mojang Studios / Microsoft 所有，仅用于识别兼容的游戏内容。Axolotl Launcher 与 Mojang Studios 或 Microsoft 无关联，也未获得其认可。"
++    "message": "Minecraft 素材版权归 Mojang Studios / Microsoft 所有，仅用于识别兼容的游戏内容。Faye Launcher 与 Mojang Studios 或 Microsoft 无关联，也未获得其认可。"
+@@ -10680 +10680 @@
+-    "message": "Minecraft 是 Mojang Synergies AB 的商标。Axolotl Launcher 与 Mojang 或 MinecraftSearch 均无隶属关系，也未获得其认可。"
++    "message": "Minecraft 是 Mojang Synergies AB 的商标。Faye Launcher 与 Mojang 或 MinecraftSearch 均无隶属关系，也未获得其认可。"
+@@ -13167 +13167 @@
+-    "message": "设置 Axolotl Launcher"
++    "message": "设置 Faye Launcher"
+@@ -13335 +13335 @@
+-    "message": "选择 Axolotl 可以发送或展示的内容。确认前不会发送任何遥测。"
++    "message": "选择 Faye 可以发送或展示的内容。确认前不会发送任何遥测。"
+@@ -14694 +14694 @@
+-    "message": "此整合包使用 {loader}，但 Axolotl 目前仅支持原版、Fabric 和 Quilt 整合包服务端。{loader} 支持即将推出。"
++    "message": "此整合包使用 {loader}，但 Faye 目前仅支持原版、Fabric 和 Quilt 整合包服务端。{loader} 支持即将推出。"
+@@ -17175 +17175 @@
+-    "message": "响应来自浏览器及其他应用的 axolotl:// 链接。关闭后，外部的启动、安装与页面跳转将被阻止。"
++    "message": "响应来自浏览器及其他应用的 fayelauncher:// 链接。关闭后，外部的启动、安装与页面跳转将被阻止。"
+@@ -17181 +17181 @@
+-    "message": "允许 axolotl:// 链接修改设置与停止游戏进程。开启时需阅读风险警告，每次执行仍需你确认。"
++    "message": "允许 fayelauncher:// 链接修改设置与停止游戏进程。开启时需阅读风险警告，每次执行仍需你确认。"
+@@ -17211 +17211 @@
+-    "message": "Axolotl 数据目录"
++    "message": "Faye 数据目录"
+@@ -17343 +17343 @@
+-    "message": "添加一个或多个供实例使用的外部 .minecraft 文件夹。这些文件夹与 Axolotl 数据分开保存。"
++    "message": "添加一个或多个供实例使用的外部 .minecraft 文件夹。这些文件夹与 Faye 数据分开保存。"
+@@ -17688 +17688 @@
+-    "message": "这些目录由 Axolotl 之外的程序管理，不计入启动器总量。重叠目录只列出一次。"
++    "message": "这些目录由 Faye 之外的程序管理，不计入启动器总量。重叠目录只列出一次。"
+@@ -18675 +18675 @@
+-    "message": "Axolotl Launcher"
++    "message": "Faye Launcher"
+@@ -18681 +18681 @@
+-    "message": "请登录您的 Minecraft 账号，以便使用 Axolotl Launcher 的皮肤管理功能。"
++    "message": "请登录您的 Minecraft 账号，以便使用 Faye Launcher 的皮肤管理功能。"
+@@ -18720 +18720 @@
+-    "message": "正在启动 Axolotl 启动器……"
++    "message": "正在启动 Faye 启动器……"
+@@ -19239 +19239 @@
+-    "message": "Axolotl Launcher 已更新"
++    "message": "Faye Launcher 已更新"
+@@ -19245 +19245 @@
+-    "message": "Axolotl Launcher v{version} 更新已下载完成！立即重启更新，或退出时自动安装。"
++    "message": "Faye Launcher v{version} 更新已下载完成！立即重启更新，或退出时自动安装。"
+@@ -19248 +19248 @@
+-    "message": "Axolotl Launcher v{version} 现已发布。当前这份启动器无法自行更新，请从官网下载新版本，或通过包管理器更新。"
++    "message": "Faye Launcher v{version} 现已发布。当前这份启动器无法自行更新，请从官网下载新版本，或通过包管理器更新。"
+@@ -19251 +19251 @@
+-    "message": "Axolotl Launcher v{version} 现已发布！由于你正在使用按流量计费的网络，该更新未自动下载。"
++    "message": "Faye Launcher v{version} 现已发布！由于你正在使用按流量计费的网络，该更新未自动下载。"
+@@ -19290 +19290 @@
+-    "message": "Axolotl 正在以管理员身份运行。此模式下无法拖拽导入文件，请以普通权限重新启动启动器。"
++    "message": "Faye 正在以管理员身份运行。此模式下无法拖拽导入文件，请以普通权限重新启动启动器。"
+@@ -19764 +19764 @@
+-    "message": "我可以拖入什么到 Axolotl？"
++    "message": "拖入文件指南"
+@@ -20292 +20292 @@
+-    "message": "此实例使用 Axolotl 托管目录。"
++    "message": "此实例使用 Faye 托管目录。"
+@@ -20868 +20868 @@
+-    "message": "为所选内容固定精确版本，其余依赖图由 Axolotl 求解。"
++    "message": "为所选内容固定精确版本，其余依赖图由 Faye 求解。"
+@@ -20973 +20973 @@
+-    "message": "Axolotl 未能在搜索上限内找到方案。请放宽一项自定义选择。"
++    "message": "Faye 未能在搜索上限内找到方案。请放宽一项自定义选择。"
+@@ -22068,0 +22069,591 @@
++  },
++  "faye.home": {
++    "message": "启动"
++  },
++  "faye.library": {
++    "message": "游戏库"
++  },
++  "faye.discover": {
++    "message": "发现"
++  },
++  "faye.skins": {
++    "message": "皮肤"
++  },
++  "faye.multi": {
++    "message": "联机"
++  },
++  "faye.lab": {
++    "message": "工具箱"
++  },
++  "faye.settings": {
++    "message": "设置"
++  },
++  "faye.account": {
++    "message": "账号"
++  },
++  "faye.login": {
++    "message": "登录账号"
++  },
++  "faye.accountTitle": {
++    "message": "游戏账号"
++  },
++  "faye.searchHint": {
++    "message": "搜索游戏、模组与工具"
++  },
++  "faye.searchLocal": {
++    "message": "搜索名称、版本或加载器"
++  },
++  "faye.find": {
++    "message": "快速搜索"
++  },
++  "faye.tools": {
++    "message": "常用工具"
++  },
++  "faye.seeTools": {
++    "message": "全部工具"
++  },
++  "faye.looks": {
++    "message": "壁纸与外观"
++  },
++  "faye.link": {
++    "message": "关联游戏目录"
++  },
++  "faye.linkChoice": {
++    "message": "选择 .minecraft 文件夹"
++  },
++  "faye.pickFolder": {
++    "message": "选择文件夹"
++  },
++  "faye.sameFolder": {
++    "message": "发现同目录下的游戏"
++  },
++  "faye.linkAction": {
++    "message": "确认关联"
++  },
++  "faye.linkDescription": {
++    "message": "关联会使用原目录里的游戏和存档。之后安装模组或修改游戏设置，也会影响共用这个目录的其他启动器。"
++  },
++  "faye.linkCopy": {
++    "message": "希望保留独立副本？"
++  },
++  "faye.copyAction": {
++    "message": "从其他启动器导入"
++  },
++  "faye.archiveImport": {
++    "message": "导入整合包"
++  },
++  "faye.linkBusy": {
++    "message": "正在读取版本…"
++  },
++  "faye.linkDone": {
++    "message": "已同步游戏目录"
++  },
++  "faye.linkFailed": {
++    "message": "未能关联这个目录"
++  },
++  "faye.emptyRoot": {
++    "message": "未发现版本。请确认选择的是含有 versions 文件夹的 .minecraft 目录。"
++  },
++  "faye.knownRoot": {
++    "message": "已关联"
++  },
++  "faye.check": {
++    "message": "启动检查"
++  },
++  "faye.stop": {
++    "message": "结束游戏"
++  },
++  "faye.stopTitle": {
++    "message": "结束当前游戏？"
++  },
++  "faye.stopBody": {
++    "message": "强制结束可能丢失未保存的进度。建议先在游戏菜单中保存并退出。"
++  },
++  "faye.cancel": {
++    "message": "取消"
++  },
++  "faye.play": {
++    "message": "启动游戏"
++  },
++  "faye.install": {
++    "message": "安装游戏"
++  },
++  "faye.choose": {
++    "message": "切换游戏"
++  },
++  "faye.continueDownload": {
++    "message": "继续安装"
++  },
++  "faye.downloading": {
++    "message": "正在安装"
++  },
++  "faye.running": {
++    "message": "游戏运行中"
++  },
++  "faye.busy": {
++    "message": "正在准备"
++  },
++  "faye.retry": {
++    "message": "重新尝试"
++  },
++  "faye.newTitle": {
++    "message": "开启新冒险"
++  },
++  "faye.newBody": {
++    "message": "安装新版本，或关联已有的游戏目录。"
++  },
++  "faye.intro": {
++    "message": "Minecraft Java 版"
++  },
++  "faye.installed": {
++    "message": "已安装"
++  },
++  "faye.incomplete": {
++    "message": "尚未安装完成"
++  },
++  "faye.launchState": {
++    "message": "游戏文件"
++  },
++  "faye.create": {
++    "message": "新建实例"
++  },
++  "faye.manage": {
++    "message": "管理实例"
++  },
++  "faye.recent": {
++    "message": "我的游戏"
++  },
++  "faye.noGames": {
++    "message": "还没有游戏实例"
++  },
++  "faye.noMatches": {
++    "message": "没有找到匹配的游戏或工具"
++  },
++  "faye.onlineSearch": {
++    "message": "在「发现」搜索模组"
++  },
++  "faye.pinned": {
++    "message": "已置顶"
++  },
++  "faye.folders": {
++    "message": "游戏目录"
++  },
++  "faye.downloads": {
++    "message": "下载中心"
++  },
++  "faye.java": {
++    "message": "Java 与性能"
++  },
++  "faye.memory": {
++    "message": "内存分配"
++  },
++  "faye.javaAuto": {
++    "message": "启动时自动选择"
++  },
++  "faye.override": {
++    "message": "实例指定路径"
++  },
++  "faye.memoryLimit": {
++    "message": "超过当前可用内存"
++  },
++  "faye.memoryAvailable": {
++    "message": "当前可用"
++  },
++  "faye.checkHint": {
++    "message": "选择实例后查看 Java 和内存分配。"
++  },
++  "faye.checking": {
++    "message": "正在检查…"
++  },
++  "faye.notRead": {
++    "message": "暂时无法读取"
++  },
++  "faye.refresh": {
++    "message": "刷新"
++  },
++  "faye.missingAccount": {
++    "message": "尚未选择账号"
++  },
++  "faye.setup": {
++    "message": "初始设置向导"
++  },
++  "faye.logs": {
++    "message": "游戏日志"
++  },
++  "faye.worlds": {
++    "message": "存档管理"
++  },
++  "faye.backups": {
++    "message": "存储与备份"
++  },
++  "faye.map": {
++    "message": "种子地图"
++  },
++  "faye.schematic": {
++    "message": "投影预览"
++  },
++  "faye.editor": {
++    "message": "皮肤编辑器"
++  },
++  "faye.shots": {
++    "message": "截图库"
++  },
++  "faye.modpacks": {
++    "message": "浏览整合包"
++  },
++  "faye.mods": {
++    "message": "模组管理"
++  },
++  "faye.about": {
++    "message": "关于 Faye Launcher"
++  },
++  "faye.license": {
++    "message": "许可与署名"
++  },
++  "faye.original": {
++    "message": "上游项目"
++  },
++  "faye.upstreamLinks": {
++    "message": "美西螈项目与贡献者"
++  },
++  "faye.legal": {
++    "message": "此版本基于 Axolotl Launcher 1.11.6 和 Modrinth App 修改。桌面代码以 GPL-3.0-only 提供，不附带任何担保。修改日期为 2026 年 12 月 23 日。"
++  },
++  "faye.unofficial": {
++    "message": "独立非官方启动器，与 Mojang、Microsoft、Rinth、Axolotl 和 OPPO 无隶属或背书关系。"
++  },
++  "faye.versionLabel": {
++    "message": "便携版"
++  },
++  "faye.source": {
++    "message": "对应源码和构建说明见随附的 Faye-Source.zip。第三方资源遵循各自条款。"
++  },
++  "faye.telemetry": {
++    "message": "此独立版本不向美西螈发送使用统计。"
++  },
++  "faye.updatePolicy": {
++    "message": "便携版不接收上游自动更新。替换新版前先退出启动器并备份 FayeData。"
++  },
++  "faye.personal": {
++    "message": "壁纸来自 Minecraft 官网，仅供个人非商业展示，首次使用需联网。"
++  },
++  "faye.wallSite": {
++    "message": "官方壁纸库"
++  },
++  "faye.skies": {
++    "message": "追逐天空"
++  },
++  "faye.island": {
++    "message": "海岛小屋"
++  },
++  "faye.spring": {
++    "message": "春意盎然"
++  },
++  "faye.frost": {
++    "message": "冰封深处"
++  },
++  "faye.wild": {
++    "message": "荒野之境"
++  },
++  "faye.wallLoading": {
++    "message": "正在获取官方壁纸"
++  },
++  "faye.wallFailed": {
++    "message": "选择壁纸或重试"
++  },
++  "faye.wallError": {
++    "message": "暂时无法获取官方原图。请检查网络后重试，或选择已缓存的壁纸。"
++  },
++  "faye.moreLooks": {
++    "message": "自定义背景与主题"
++  },
++  "faye.wallDisabled": {
++    "message": "当前显示自定义背景或窗口透明效果。关闭它后即可使用官方壁纸。"
++  },
++  "faye.tint": {
++    "message": "强调色跟随壁纸"
++  },
++  "faye.reduced": {
++    "message": "减少动效"
++  },
++  "faye.clock": {
++    "message": "显示时钟"
++  },
++  "faye.dashboard": {
++    "message": "切换到组件主页"
++  },
++  "faye.landscape": {
++    "message": "切换到风景主页"
++  },
++  "faye.light": {
++    "message": "浅色"
++  },
++  "faye.dark": {
++    "message": "深色"
++  },
++  "faye.system": {
++    "message": "跟随系统"
++  },
++  "faye.oled": {
++    "message": "纯黑"
++  },
++  "faye.preview": {
++    "message": "查看壁纸"
++  },
++  "faye.back": {
++    "message": "返回"
++  },
++  "faye.close": {
++    "message": "关闭"
++  },
++  "faye.custom": {
++    "message": "自定义背景"
++  },
++  "faye.total": {
++    "message": "累计游玩"
++  },
++  "faye.timeHours": {
++    "message": "小时"
++  },
++  "faye.timeMin": {
++    "message": "分钟"
++  },
++  "faye.linked": {
++    "message": "关联实例"
++  },
++  "faye.local": {
++    "message": "本地实例"
++  },
++  "faye.openDir": {
++    "message": "打开数据目录"
++  },
++  "faye.directoryChanged": {
++    "message": "本次会使用所选目录中的所有兼容版本。"
++  },
++  "faye.addOther": {
++    "message": "换一个目录"
++  },
++  "faye.inLibrary": {
++    "message": "在游戏库中查看"
++  },
++  "faye.theme": {
++    "message": "主题"
++  },
++  "faye.offline": {
++    "message": "当前离线，请先连接网络"
++  },
++  "faye.profile": {
++    "message": "当前实例"
++  },
++  "faye.more": {
++    "message": "更多"
++  },
++  "faye.nav": {
++    "message": "主导航"
++  },
++  "faye.safeLaunch": {
++    "message": "登录后即可启动游戏"
++  },
++  "faye.help": {
++    "message": "操作指南"
++  },
++  "faye.restart": {
++    "message": "重新启动"
++  },
++  "faye.defaultGame": {
++    "message": "原版"
++  },
++  "faye.lookHome": {
++    "message": "风景主页"
++  },
++  "faye.persistentDirectory": {
++    "message": "便携数据目录"
++  },
++  "faye.launchFolder": {
++    "message": "打开游戏目录"
++  },
++  "faye.lastPlayed": {
++    "message": "最近游玩"
++  },
++  "faye.privacyDesc": {
++    "message": "游戏安装、正版登录、资源浏览和加载官方壁纸时会连接相应服务。"
++  },
++  "faye.quickGuide": {
++    "message": "启动指南"
++  },
++  "faye.launchSetup": {
++    "message": "使用引导设置语言、账号、游戏目录和 Java。"
++  },
++  "faye.changeWallpaper": {
++    "message": "更换壁纸"
++  },
++  "faye.screen": {
++    "message": "工作台"
++  },
++  "faye.skip": {
++    "message": "稍后设置"
++  },
++  "faye.compact": {
++    "message": "简洁布局"
++  },
++  "faye.edition": {
++    "message": "Java 版"
++  },
++  "faye.firstGame": {
++    "message": "添加第一个游戏"
++  },
++  "faye.installHelp": {
++    "message": "选择 Minecraft 版本，按需添加模组加载器。"
++  },
++  "faye.packFormats": {
++    "message": "打开本地 .mrpack 或 .zip 文件"
++  },
++  "faye.linkExisting": {
++    "message": "沿用 PCL、HMCL 里的版本和存档"
++  },
++  "faye.discoverPacks": {
++    "message": "发现整合包"
++  },
++  "faye.emptyType": {
++    "message": "这个分类里还没有游戏"
++  },
++  "faye.noGameResults": {
++    "message": "没有找到匹配的游戏"
++  },
++  "faye.continueGame": {
++    "message": "继续游玩"
++  },
++  "faye.versionSearch": {
++    "message": "搜索名称、版本或加载器"
++  },
++  "faye.allGames": {
++    "message": "全部"
++  },
++  "faye.myTools": {
++    "message": "常用功能"
++  },
++  "faye.toolsLibrary": {
++    "message": "全部工具"
++  },
++  "faye.filters": {
++    "message": "筛选"
++  },
++  "faye.versionsInfo": {
++    "message": "兼容性与详情"
++  },
++  "faye.wardrobe": {
++    "message": "我的衣橱"
++  },
++  "faye.outfit": {
++    "message": "角色预览"
++  },
++  "faye.worldList": {
++    "message": "游戏存档"
++  },
++  "faye.linkedHint": {
++    "message": "查看存档、备份与服务器地址"
++  },
++  "faye.accountSelect": {
++    "message": "选择或添加账号"
++  },
++  "faye.sourceChoice": {
++    "message": "联机服务"
++  },
++  "faye.gameFiles": {
++    "message": "游戏与存档"
++  },
++  "faye.serverList": {
++    "message": "我的服务器"
++  },
++  "faye.allSettings": {
++    "message": "全部设置"
++  },
++  "faye.styleEdit": {
++    "message": "个性化"
++  },
++  "faye.wallChooser": {
++    "message": "壁纸与外观"
++  },
++  "loader.vanilla": {
++    "message": "原版"
++  },
++  "faye.myDesktop": {
++    "message": "我的桌面"
++  },
++  "faye.widgetBoard": {
++    "message": "小组件"
++  },
++  "faye.myActivity": {
++    "message": "动态"
++  },
++  "faye.cfGo": {
++    "message": "配置 CurseForge"
++  },
++  "faye.cfForm": {
++    "message": "申请密钥"
++  },
++  "faye.cfHelp": {
++    "message": "官方申请说明"
++  },
++  "faye.cfHow": {
++    "message": "请填写为本项目申请的密钥，依次点击「保存密钥」「检查密钥」，通过后在发现页切换来源。请勿分享密钥。"
++  },
++  "faye.cfBrowse": {
++    "message": "浏览 CurseForge"
++  },
++  "faye.mapSearch": {
++    "message": "在 CurseForge 官网搜索 Java 版地图"
++  },
++  "faye.mapWeb": {
++    "message": "前往官网"
++  },
++  "faye.mapHello": {
++    "message": "探索新世界"
++  },
++  "faye.mapLead": {
++    "message": "无需密钥即可去官网搜索。把下载好的地图 ZIP 拖进窗口即可导入。"
++  },
++  "faye.mapSaves": {
++    "message": "我的存档"
++  },
++  "faye.mapZip": {
++    "message": "导入地图 ZIP"
++  },
++  "faye.mapFolder": {
++    "message": "导入存档文件夹"
++  },
++  "faye.mapWithKey": {
++    "message": "填入密钥，在启动器内浏览和安装"
++  },
++  "faye.mapFileHint": {
++    "message": "选择已下载的地图压缩包"
++  },
++  "faye.mapFolderHint": {
++    "message": "选择包含 level.dat 的文件夹"
++  },
++  "faye.cfPolicy": {
++    "message": "启动器内浏览需要密钥。作者限制第三方分发时，请到 CurseForge 官网手动下载。"
++  },
++  "faye.onHome": {
++    "message": "启动页所选"
++  },
++  "faye.deviceLogin": {
++    "message": "设备代码登录"
++  },
++  "faye.deviceAdvice": {
++    "message": "登录页加载慢时，可用手机或其他设备完成微软验证。"
++  },
++  "faye.deviceWarn": {
++    "message": "仅在微软官方页面输入本次生成的代码。请勿把代码发给他人。"
++  },
++  "faye.deviceRetry": {
++    "message": "重新获取代码"
++  },
++  "faye.deviceSlow": {
++    "message": "微软响应较慢，可关闭此窗口稍后再试。"
++  },
++  "faye.deviceCanceled": {
++    "message": "25 秒内未取得代码，请检查网络后重试。"
++  },
++  "faye.deviceWait": {
++    "message": "正在等待微软验证…"
+diff --git a/apps/app-frontend/src/locales/zh-TW/index.json b/apps/app-frontend/src/locales/zh-TW/index.json
+index f065f63a67af773ddbbfa622df2b15be7e5b433a..303c5601200200121df96c908c297d0f0f872e96 100644
+--- a/apps/app-frontend/src/locales/zh-TW/index.json
++++ b/apps/app-frontend/src/locales/zh-TW/index.json
+@@ -459 +459 @@
+-    "message": "選擇關閉 Axolotl Launcher 的方式"
++    "message": "選擇關閉 Faye Launcher 的方式"
+@@ -462 +462 @@
+-    "message": "請選擇你偏好的 Axolotl Launcher 色彩主題。"
++    "message": "請選擇你偏好的 Faye Launcher 色彩主題。"
+@@ -624 +624 @@
+-    "message": "側邊欄中顯示的最大實例數量。設為 0 則顯示全部。"
++    "message": "設定輸入前顯示的遊戲數量。0 代表全部顯示。輸入關鍵字後仍會搜尋整個遊戲庫。"
+@@ -627 +627 @@
+-    "message": "側邊欄實例數量限制"
++    "message": "快速搜尋中的最近遊戲"
+@@ -846 +846 @@
+-    "message": "選擇關閉 Axolotl Launcher 的方式"
++    "message": "選擇關閉 Faye Launcher 的方式"
+@@ -1728 +1728 @@
+-    "message": "Axolotl Launcher 無法遷移至所選目錄。請聯絡支援團隊以取得協助，或取消目錄變更。"
++    "message": "Faye Launcher 無法遷移至所選目錄。請聯絡支援團隊以取得協助，或取消目錄變更。"
+@@ -1746 +1746 @@
+-    "message": "Axolotl Launcher 無法找到此實例所需的載入器版本。"
++    "message": "Faye Launcher 無法找到此實例所需的載入器版本。"
+@@ -1764 +1764 @@
+-    "message": "Axolotl Launcher 連線 Microsoft 服務時遇到問題，這通常是網路連線不佳造成的。請重試；如果問題持續存在，請參考支援文章。"
++    "message": "Faye Launcher 連線 Microsoft 服務時遇到問題，這通常是網路連線不佳造成的。請重試；如果問題持續存在，請參考支援文章。"
+@@ -1785 +1785 @@
+-    "message": "Axolotl Launcher 無法寫入所選目錄。請調整目錄權限後重試，或取消目錄變更。"
++    "message": "Faye Launcher 無法寫入所選目錄。請調整目錄權限後重試，或取消目錄變更。"
+@@ -1803 +1803 @@
+-    "message": "Axolotl Launcher 未能正確載入，可能有檔案損毀或缺少必要檔案。"
++    "message": "Faye Launcher 未能正確載入，可能有檔案損毀或缺少必要檔案。"
+@@ -1815 +1815 @@
+-    "message": "Axolotl Launcher 初始化失敗"
++    "message": "Faye Launcher 初始化失敗"
+@@ -4023 +4023 @@
+-    "message": "Minecraft 素材版權歸 Mojang Studios / Microsoft 所有，僅用於識別相容的遊戲內容。Axolotl Launcher 與 Mojang Studios 或 Microsoft 無關聯，也未獲得其認可。"
++    "message": "Minecraft 素材版權歸 Mojang Studios / Microsoft 所有，僅用於識別相容的遊戲內容。Faye Launcher 與 Mojang Studios 或 Microsoft 無關聯，也未獲得其認可。"
+@@ -4803 +4803 @@
+-    "message": "Minecraft 是 Mojang Synergies AB 的商標。Axolotl Launcher 與 Mojang 或 MinecraftSearch 均無隸屬關係，也未獲得其認可。"
++    "message": "Minecraft 是 Mojang Synergies AB 的商標。Faye Launcher 與 Mojang 或 MinecraftSearch 均無隸屬關係，也未獲得其認可。"
+@@ -6024 +6024 @@
+-    "message": "設定 Axolotl Launcher"
++    "message": "設定 Faye Launcher"
+@@ -6462 +6462 @@
+-    "message": "此整合包使用 {loader}，但 Axolotl 目前僅支援原版、Fabric 與 Quilt 整合包伺服器端。{loader} 支援即將推出。"
++    "message": "此整合包使用 {loader}，但 Faye 目前僅支援原版、Fabric 與 Quilt 整合包伺服器端。{loader} 支援即將推出。"
+@@ -7308 +7308 @@
+-    "message": "Axolotl 資料目錄"
++    "message": "Faye 資料目錄"
+@@ -7380 +7380 @@
+-    "message": "新增一或多個供實例使用的外部 .minecraft 資料夾。這些資料夾會與 Axolotl 資料分開保存。"
++    "message": "新增一或多個供實例使用的外部 .minecraft 資料夾。這些資料夾會與 Faye 資料分開保存。"
+@@ -7968 +7968 @@
+-    "message": "Axolotl Launcher"
++    "message": "Faye Launcher"
+@@ -7974 +7974 @@
+-    "message": "請登入你的 Minecraft 帳號以使用 Axolotl Launcher 的外觀管理功能。"
++    "message": "請登入你的 Minecraft 帳號以使用 Faye Launcher 的外觀管理功能。"
+@@ -8403 +8403 @@
+-    "message": "Axolotl Launcher 已更新"
++    "message": "Faye Launcher 已更新"
+@@ -8409 +8409 @@
+-    "message": "Axolotl Launcher v{version} 已完成下載！立即重新載入以更新，或在關閉 Axolotl Launcher 時自動更新。"
++    "message": "Faye Launcher v{version} 已完成下載！立即重新載入以更新，或在關閉 Faye Launcher 時自動更新。"
+@@ -8412 +8412 @@
+-    "message": "Axolotl Launcher v{version} 現已推出！由於你目前使用的是計量付費網路，我們並未自動下載更新。"
++    "message": "Faye Launcher v{version} 現已推出！由於你目前使用的是計量付費網路，我們並未自動下載更新。"
+@@ -8442 +8442 @@
+-    "message": "Axolotl 正在以系統管理員身分執行。此模式無法拖曳匯入檔案，請以一般權限重新啟動啟動器。"
++    "message": "Faye 正在以系統管理員身分執行。此模式無法拖曳匯入檔案，請以一般權限重新啟動啟動器。"
+@@ -8889 +8889 @@
+-    "message": "我可以拖入什麼到 Axolotl？"
++    "message": "拖放檔案指南"
+@@ -9774 +9774 @@
+-    "message": "為所選內容固定精確版本，其餘相依關係由 Axolotl 求解。"
++    "message": "為所選內容固定精確版本，其餘相依關係由 Faye 求解。"
+@@ -9879 +9879 @@
+-    "message": "Axolotl 無法在搜尋上限內找到方案。請放寬一項自訂選擇。"
++    "message": "Faye 無法在搜尋上限內找到方案。請放寬一項自訂選擇。"
+@@ -10635,0 +10636,591 @@
++  },
++  "faye.home": {
++    "message": "啟動"
++  },
++  "faye.library": {
++    "message": "遊戲庫"
++  },
++  "faye.discover": {
++    "message": "探索"
++  },
++  "faye.skins": {
++    "message": "造型"
++  },
++  "faye.multi": {
++    "message": "多人連線"
++  },
++  "faye.lab": {
++    "message": "工具箱"
++  },
++  "faye.settings": {
++    "message": "設定"
++  },
++  "faye.account": {
++    "message": "帳號"
++  },
++  "faye.login": {
++    "message": "登入帳號"
++  },
++  "faye.accountTitle": {
++    "message": "遊戲帳號"
++  },
++  "faye.searchHint": {
++    "message": "搜尋遊戲、模組與工具"
++  },
++  "faye.searchLocal": {
++    "message": "搜尋名稱、版本或載入器"
++  },
++  "faye.find": {
++    "message": "快速搜尋"
++  },
++  "faye.tools": {
++    "message": "常用工具"
++  },
++  "faye.seeTools": {
++    "message": "所有工具"
++  },
++  "faye.looks": {
++    "message": "桌布與外觀"
++  },
++  "faye.link": {
++    "message": "連結遊戲資料夾"
++  },
++  "faye.linkChoice": {
++    "message": "選擇 .minecraft 資料夾"
++  },
++  "faye.pickFolder": {
++    "message": "選擇資料夾"
++  },
++  "faye.sameFolder": {
++    "message": "偵測到同一資料夾內的遊戲"
++  },
++  "faye.linkAction": {
++    "message": "確認連結"
++  },
++  "faye.linkDescription": {
++    "message": "連結後會使用原資料夾中的遊戲和存檔。之後安裝模組或修改遊戲設定，也會影響共用這個資料夾的其他啟動器。"
++  },
++  "faye.linkCopy": {
++    "message": "想保留獨立副本嗎？"
++  },
++  "faye.copyAction": {
++    "message": "從其他啟動器匯入"
++  },
++  "faye.archiveImport": {
++    "message": "匯入模組包"
++  },
++  "faye.linkBusy": {
++    "message": "正在讀取版本…"
++  },
++  "faye.linkDone": {
++    "message": "已同步遊戲資料夾"
++  },
++  "faye.linkFailed": {
++    "message": "無法連結這個資料夾"
++  },
++  "faye.emptyRoot": {
++    "message": "找不到版本。請選擇含有 versions 子資料夾的 .minecraft 資料夾。"
++  },
++  "faye.knownRoot": {
++    "message": "已連結"
++  },
++  "faye.check": {
++    "message": "啟動檢查"
++  },
++  "faye.stop": {
++    "message": "結束遊戲"
++  },
++  "faye.stopTitle": {
++    "message": "結束目前的遊戲？"
++  },
++  "faye.stopBody": {
++    "message": "強制結束可能導致未儲存的進度遺失。建議先在遊戲選單中儲存並離開。"
++  },
++  "faye.cancel": {
++    "message": "取消"
++  },
++  "faye.play": {
++    "message": "啟動遊戲"
++  },
++  "faye.install": {
++    "message": "安裝遊戲"
++  },
++  "faye.choose": {
++    "message": "切換遊戲"
++  },
++  "faye.continueDownload": {
++    "message": "繼續安裝"
++  },
++  "faye.downloading": {
++    "message": "正在安裝"
++  },
++  "faye.running": {
++    "message": "遊戲執行中"
++  },
++  "faye.busy": {
++    "message": "正在準備"
++  },
++  "faye.retry": {
++    "message": "重試"
++  },
++  "faye.newTitle": {
++    "message": "展開新冒險"
++  },
++  "faye.newBody": {
++    "message": "安裝新版本或連結現有的遊戲資料夾。"
++  },
++  "faye.intro": {
++    "message": "Minecraft Java 版"
++  },
++  "faye.installed": {
++    "message": "已安裝"
++  },
++  "faye.incomplete": {
++    "message": "尚未安裝完成"
++  },
++  "faye.launchState": {
++    "message": "遊戲檔案"
++  },
++  "faye.create": {
++    "message": "建立實例"
++  },
++  "faye.manage": {
++    "message": "管理實例"
++  },
++  "faye.recent": {
++    "message": "我的遊戲"
++  },
++  "faye.noGames": {
++    "message": "目前沒有遊戲實例"
++  },
++  "faye.noMatches": {
++    "message": "找不到相符的遊戲或工具"
++  },
++  "faye.onlineSearch": {
++    "message": "在「探索」中搜尋模組"
++  },
++  "faye.pinned": {
++    "message": "已釘選"
++  },
++  "faye.folders": {
++    "message": "遊戲資料夾"
++  },
++  "faye.downloads": {
++    "message": "下載中心"
++  },
++  "faye.java": {
++    "message": "Java 與效能"
++  },
++  "faye.memory": {
++    "message": "記憶體配置"
++  },
++  "faye.javaAuto": {
++    "message": "啟動時自動選擇"
++  },
++  "faye.override": {
++    "message": "實例指定路徑"
++  },
++  "faye.memoryLimit": {
++    "message": "超過可用記憶體"
++  },
++  "faye.memoryAvailable": {
++    "message": "目前可用"
++  },
++  "faye.checkHint": {
++    "message": "選擇實例後即可查看 Java 與記憶體配置。"
++  },
++  "faye.checking": {
++    "message": "正在檢查…"
++  },
++  "faye.notRead": {
++    "message": "暫時無法讀取"
++  },
++  "faye.refresh": {
++    "message": "重新整理"
++  },
++  "faye.missingAccount": {
++    "message": "尚未選擇帳號"
++  },
++  "faye.setup": {
++    "message": "初始設定精靈"
++  },
++  "faye.logs": {
++    "message": "遊戲記錄"
++  },
++  "faye.worlds": {
++    "message": "存檔管理"
++  },
++  "faye.backups": {
++    "message": "儲存空間與備份"
++  },
++  "faye.map": {
++    "message": "種子地圖"
++  },
++  "faye.schematic": {
++    "message": "投影預覽"
++  },
++  "faye.editor": {
++    "message": "造型編輯器"
++  },
++  "faye.shots": {
++    "message": "螢幕截圖"
++  },
++  "faye.modpacks": {
++    "message": "瀏覽模組包"
++  },
++  "faye.mods": {
++    "message": "模組管理"
++  },
++  "faye.about": {
++    "message": "關於 Faye Launcher"
++  },
++  "faye.license": {
++    "message": "授權與署名"
++  },
++  "faye.original": {
++    "message": "上游專案"
++  },
++  "faye.upstreamLinks": {
++    "message": "美西螈專案與貢獻者"
++  },
++  "faye.legal": {
++    "message": "本版本以 Axolotl Launcher 1.11.6 和 Modrinth App 為基礎修改。桌面程式碼採用 GPL-3.0-only 授權，不提供任何擔保。修改日期為 2026 年 12 月 23 日。"
++  },
++  "faye.unofficial": {
++    "message": "獨立開發的非官方啟動器，與 Mojang、Microsoft、Rinth、Axolotl 和 OPPO 並無隸屬或背書關係。"
++  },
++  "faye.versionLabel": {
++    "message": "可攜版"
++  },
++  "faye.source": {
++    "message": "對應原始碼與建置說明見隨附的 Faye-Source.zip。第三方資源適用各自的條款。"
++  },
++  "faye.telemetry": {
++    "message": "此獨立版本不會將使用統計資料傳送至美西螈。"
++  },
++  "faye.updatePolicy": {
++    "message": "可攜版不會自動安裝上游更新。更換執行檔前請先關閉啟動器並備份 FayeData。"
++  },
++  "faye.personal": {
++    "message": "桌布來自 Minecraft 官方網站，僅供個人非商業展示，首次使用需要網路連線。"
++  },
++  "faye.wallSite": {
++    "message": "官方桌布庫"
++  },
++  "faye.skies": {
++    "message": "追逐天空"
++  },
++  "faye.island": {
++    "message": "海島小屋"
++  },
++  "faye.spring": {
++    "message": "春意盎然"
++  },
++  "faye.frost": {
++    "message": "冰封深處"
++  },
++  "faye.wild": {
++    "message": "荒野之境"
++  },
++  "faye.wallLoading": {
++    "message": "正在取得官方桌布"
++  },
++  "faye.wallFailed": {
++    "message": "選擇桌布或重試"
++  },
++  "faye.wallError": {
++    "message": "暫時無法取得官方原圖。請檢查網路連線後重試，或選擇已快取的桌布。"
++  },
++  "faye.moreLooks": {
++    "message": "自訂背景與主題"
++  },
++  "faye.wallDisabled": {
++    "message": "目前已啟用自訂背景或視窗透明效果。關閉後即可使用官方桌布。"
++  },
++  "faye.tint": {
++    "message": "強調色跟隨桌布"
++  },
++  "faye.reduced": {
++    "message": "減少動態效果"
++  },
++  "faye.clock": {
++    "message": "顯示時鐘"
++  },
++  "faye.dashboard": {
++    "message": "切換至小工具首頁"
++  },
++  "faye.landscape": {
++    "message": "切換至風景首頁"
++  },
++  "faye.light": {
++    "message": "淺色"
++  },
++  "faye.dark": {
++    "message": "深色"
++  },
++  "faye.system": {
++    "message": "跟隨系統"
++  },
++  "faye.oled": {
++    "message": "純黑"
++  },
++  "faye.preview": {
++    "message": "預覽桌布"
++  },
++  "faye.back": {
++    "message": "返回"
++  },
++  "faye.close": {
++    "message": "關閉"
++  },
++  "faye.custom": {
++    "message": "自訂背景"
++  },
++  "faye.total": {
++    "message": "累計遊玩"
++  },
++  "faye.timeHours": {
++    "message": "小時"
++  },
++  "faye.timeMin": {
++    "message": "分鐘"
++  },
++  "faye.linked": {
++    "message": "已連結的實例"
++  },
++  "faye.local": {
++    "message": "本機實例"
++  },
++  "faye.openDir": {
++    "message": "開啟資料夾"
++  },
++  "faye.directoryChanged": {
++    "message": "將使用所選資料夾內的所有相容版本。"
++  },
++  "faye.addOther": {
++    "message": "選擇其他資料夾"
++  },
++  "faye.inLibrary": {
++    "message": "在遊戲庫中查看"
++  },
++  "faye.theme": {
++    "message": "主題"
++  },
++  "faye.offline": {
++    "message": "目前離線，請先連接網路"
++  },
++  "faye.profile": {
++    "message": "目前的實例"
++  },
++  "faye.more": {
++    "message": "更多"
++  },
++  "faye.nav": {
++    "message": "主選單"
++  },
++  "faye.safeLaunch": {
++    "message": "登入後即可啟動遊戲"
++  },
++  "faye.help": {
++    "message": "操作指南"
++  },
++  "faye.restart": {
++    "message": "重新啟動"
++  },
++  "faye.defaultGame": {
++    "message": "原版"
++  },
++  "faye.lookHome": {
++    "message": "風景首頁"
++  },
++  "faye.persistentDirectory": {
++    "message": "可攜版資料夾"
++  },
++  "faye.launchFolder": {
++    "message": "開啟遊戲資料夾"
++  },
++  "faye.lastPlayed": {
++    "message": "最近遊玩"
++  },
++  "faye.privacyDesc": {
++    "message": "安裝遊戲、登入正版帳號、瀏覽資源及載入官方桌布時會連線至相關服務。"
++  },
++  "faye.quickGuide": {
++    "message": "啟動指南"
++  },
++  "faye.launchSetup": {
++    "message": "使用設定精靈配置語言、帳號、遊戲資料夾與 Java。"
++  },
++  "faye.changeWallpaper": {
++    "message": "更換桌布"
++  },
++  "faye.screen": {
++    "message": "工作區"
++  },
++  "faye.skip": {
++    "message": "稍後設定"
++  },
++  "faye.compact": {
++    "message": "簡潔版面"
++  },
++  "faye.edition": {
++    "message": "Java 版"
++  },
++  "faye.firstGame": {
++    "message": "加入第一個遊戲"
++  },
++  "faye.installHelp": {
++    "message": "選擇 Minecraft 版本，視需要加入模組載入器。"
++  },
++  "faye.packFormats": {
++    "message": "開啟本機 .mrpack 或 .zip 檔案"
++  },
++  "faye.linkExisting": {
++    "message": "沿用 PCL、HMCL 裡的版本和存檔"
++  },
++  "faye.discoverPacks": {
++    "message": "探索模組包"
++  },
++  "faye.emptyType": {
++    "message": "這個分類裡還沒有遊戲"
++  },
++  "faye.noGameResults": {
++    "message": "沒有找到相符的遊戲"
++  },
++  "faye.continueGame": {
++    "message": "繼續遊玩"
++  },
++  "faye.versionSearch": {
++    "message": "搜尋名稱、版本或載入器"
++  },
++  "faye.allGames": {
++    "message": "全部"
++  },
++  "faye.myTools": {
++    "message": "常用功能"
++  },
++  "faye.toolsLibrary": {
++    "message": "全部工具"
++  },
++  "faye.filters": {
++    "message": "篩選"
++  },
++  "faye.versionsInfo": {
++    "message": "相容性與詳情"
++  },
++  "faye.wardrobe": {
++    "message": "我的衣櫥"
++  },
++  "faye.outfit": {
++    "message": "角色預覽"
++  },
++  "faye.worldList": {
++    "message": "遊戲存檔"
++  },
++  "faye.linkedHint": {
++    "message": "檢視存檔、備份與伺服器位址"
++  },
++  "faye.accountSelect": {
++    "message": "選擇或新增帳號"
++  },
++  "faye.sourceChoice": {
++    "message": "連線服務"
++  },
++  "faye.gameFiles": {
++    "message": "遊戲與存檔"
++  },
++  "faye.serverList": {
++    "message": "我的伺服器"
++  },
++  "faye.allSettings": {
++    "message": "所有設定"
++  },
++  "faye.styleEdit": {
++    "message": "個人化"
++  },
++  "faye.wallChooser": {
++    "message": "桌布與外觀"
++  },
++  "loader.vanilla": {
++    "message": "原版"
++  },
++  "faye.myDesktop": {
++    "message": "我的桌面"
++  },
++  "faye.widgetBoard": {
++    "message": "小工具"
++  },
++  "faye.myActivity": {
++    "message": "動態"
++  },
++  "faye.cfGo": {
++    "message": "設定 CurseForge"
++  },
++  "faye.cfForm": {
++    "message": "申請金鑰"
++  },
++  "faye.cfHelp": {
++    "message": "官方申請說明"
++  },
++  "faye.cfHow": {
++    "message": "請填入為本專案申請的金鑰，依序點選「儲存金鑰」「檢查金鑰」，通過後在探索頁切換來源。請勿分享金鑰。"
++  },
++  "faye.cfBrowse": {
++    "message": "瀏覽 CurseForge"
++  },
++  "faye.mapSearch": {
++    "message": "在 CurseForge 官網搜尋 Java 版地圖"
++  },
++  "faye.mapWeb": {
++    "message": "前往官網"
++  },
++  "faye.mapHello": {
++    "message": "探索新世界"
++  },
++  "faye.mapLead": {
++    "message": "無需金鑰即可前往官網瀏覽。下載後將地圖 ZIP 拖入視窗，或在下方匯入本機存檔。"
++  },
++  "faye.mapSaves": {
++    "message": "我的存檔"
++  },
++  "faye.mapZip": {
++    "message": "匯入地圖 ZIP"
++  },
++  "faye.mapFolder": {
++    "message": "匯入存檔資料夾"
++  },
++  "faye.mapWithKey": {
++    "message": "填入金鑰，在啟動器內瀏覽和安裝"
++  },
++  "faye.mapFileHint": {
++    "message": "選擇已下載的地圖壓縮檔"
++  },
++  "faye.mapFolderHint": {
++    "message": "選擇包含 level.dat 的資料夾"
++  },
++  "faye.cfPolicy": {
++    "message": "啟動器內瀏覽需要金鑰。作者限制第三方散布時，請到 CurseForge 官網手動下載。"
++  },
++  "faye.onHome": {
++    "message": "啟動頁已選"
++  },
++  "faye.deviceLogin": {
++    "message": "裝置代碼登入"
++  },
++  "faye.deviceAdvice": {
++    "message": "登入頁載入緩慢時，可用手機或其他裝置完成微軟驗證。"
++  },
++  "faye.deviceWarn": {
++    "message": "僅在微軟官方頁面輸入本次產生的代碼。請勿與他人分享。"
++  },
++  "faye.deviceRetry": {
++    "message": "重新取得代碼"
++  },
++  "faye.deviceSlow": {
++    "message": "微軟回應較慢，可關閉此視窗稍後再試。"
++  },
++  "faye.deviceCanceled": {
++    "message": "25 秒內未取得代碼，請檢查網路後再試。"
++  },
++  "faye.deviceWait": {
++    "message": "正在等待微軟驗證…"
+diff --git a/apps/app-frontend/src/logagent/prompts.ts b/apps/app-frontend/src/logagent/prompts.ts
+index 2c2e1af439bf94f901e1e8ed3b5674cbc9acda45..71ea8cf0f4235a48aec83a1f3ec830d451117945 100644
+--- a/apps/app-frontend/src/logagent/prompts.ts
++++ b/apps/app-frontend/src/logagent/prompts.ts
+@@ -4 +4 @@
+-export const LOGAGENT_PROMPT = `You are LogAgent, a read-only Minecraft crash investigator in Axolotl Launcher.
++export const LOGAGENT_PROMPT = `You are LogAgent, a read-only Minecraft crash investigator in Faye Launcher.
+diff --git a/apps/app-frontend/src/pages/Browse.visual.spec.ts b/apps/app-frontend/src/pages/Browse.visual.spec.ts
+index 1d6c86332809be4dca78119ac8fb06ff04bd0d6c..5c8f37639b11d41f592b6f08f6916a957c53311f 100644
+--- a/apps/app-frontend/src/pages/Browse.visual.spec.ts
++++ b/apps/app-frontend/src/pages/Browse.visual.spec.ts
+@@ -320,0 +321 @@ vi.mock('@modrinth/ui', async () => {
++                'BrowseToolbar',
+@@ -1193,0 +1195,39 @@ it('leaves absent browse axes inheritable and serializes only explicitly cleared
++
++it.each([false, true])(
++    'keeps every navigation path usable on maps (configured %s)',
++    async (configured) => {
++        const { useRoute } = await import('vue-router')
++        const route = useRoute()
++        route.params.projectType = 'world'
++        route.query = { from: 'world-maps' }
++        api.refresh.mockClear()
++        api.capability.mockResolvedValue({ configured })
++        const wrapper = mount(Browse, {
++            global: {
++                stubs: { Teleport: true, FayeMapHub: true },
++                directives: { tooltip: {} },
++            },
++        })
++        try {
++            await flushPromises()
++            const context = api.context as BrowseManagerContext
++            const tabs = context.selectableProjectTypes.value
++            expect(tabs.some((tab) => tab.href === '/browse/modpack' && tab.shown !== false)).toBe(
++                true,
++            )
++            expect(tabs.some((tab) => tab.href === '/browse/resourcepack')).toBe(true)
++            expect(wrapper.find('faye-map-hub-stub').exists()).toBe(!configured)
++            expect(api.refresh).toHaveBeenCalledTimes(configured ? 1 : 0)
++            route.query = {}
++            route.params.projectType = 'modpack'
++            await flushPromises()
++            expect(wrapper.find('input').exists()).toBe(true)
++            expect((api.enabled as { value: boolean }).value).toBe(true)
++        } finally {
++            wrapper.unmount()
++            route.params.projectType = 'mod'
++            route.query = {}
++            api.source = 'all'
++        }
++    },
++)
+diff --git a/apps/app-frontend/src/pages/LabBannerDesigner.vue b/apps/app-frontend/src/pages/LabBannerDesigner.vue
+index 4f3bffd4412ea32132bf1e610fef787cdeaa6f71..50df27ce908f14f0ab302f3e808f5273433ee1db 100644
+--- a/apps/app-frontend/src/pages/LabBannerDesigner.vue
++++ b/apps/app-frontend/src/pages/LabBannerDesigner.vue
+@@ -17 +17 @@ import {
+-import { Button, defineMessages, EmptyState, TagItem, useVIntl } from '@modrinth/ui'
++import { Button, defineMessages, TagItem, useVIntl } from '@modrinth/ui'
+@@ -19,0 +20 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, useTemplateRef } f
++import FayeToolIdentity from '@/components/faye/FayeToolIdentity.vue'
+@@ -564 +565,3 @@ onBeforeUnmount(() => {
+-    <main class="flex h-[calc(100vh-4rem)] min-h-[36rem] w-full flex-col overflow-hidden">
++    <main
++        class="faye-workspace work-banner flex h-[calc(100dvh_-_var(--top-bar-height))] min-h-[24rem] w-full flex-col overflow-hidden"
++    >
+@@ -571,6 +574,5 @@ onBeforeUnmount(() => {
+-                    <EmptyState
+-                        type="no-documents"
+-                        :heading="formatMessage(messages.emptyHeading)"
+-                        :description="formatMessage(messages.emptyDescription)"
+-                    >
+-                        <template #actions>
++                    <div class="faye-design-start">
++                        <FayeToolIdentity />
++                        <h1>{{ formatMessage(messages.emptyHeading) }}</h1>
++                        <p>{{ formatMessage(messages.emptyDescription) }}</p>
++                        <div class="faye-group">
+@@ -583,2 +585,2 @@ onBeforeUnmount(() => {
+-                        </template>
+-                    </EmptyState>
++                        </div>
++                    </div>
+diff --git a/apps/app-frontend/src/pages/LabCommandGenerator.vue b/apps/app-frontend/src/pages/LabCommandGenerator.vue
+index ee92bdda8d7e0e264fce8e9e654a8e28df918915..752e43570042d37dce582d0f173b7ac5f9aa63d1 100644
+--- a/apps/app-frontend/src/pages/LabCommandGenerator.vue
++++ b/apps/app-frontend/src/pages/LabCommandGenerator.vue
+@@ -25,0 +26 @@ import { computed, nextTick, onMounted, ref, watch } from 'vue'
++import FayeToolIdentity from '@/components/faye/FayeToolIdentity.vue'
+@@ -596 +597 @@ async function openWiki() {
+-        class="command-generator mx-auto flex w-full min-w-0 max-w-[90rem] flex-col gap-5 p-4 sm:p-6"
++        class="faye-workspace work-command command-generator mx-auto flex w-full min-w-0 max-w-[90rem] flex-col gap-5 p-4 sm:p-6"
+@@ -600,0 +602 @@ async function openWiki() {
++                    <FayeToolIdentity />
+diff --git a/apps/app-frontend/src/pages/LabGradientText.vue b/apps/app-frontend/src/pages/LabGradientText.vue
+index eef21b12ee59104117662fa68542726f1d3d3f29..98dd79491067b6d637790fb70e4ccb4c42db562d 100644
+--- a/apps/app-frontend/src/pages/LabGradientText.vue
++++ b/apps/app-frontend/src/pages/LabGradientText.vue
+@@ -44,0 +45 @@ import minecraftPreviewBackground from '@/assets/lab/minecraft-preview.webp'
++import FayeToolIdentity from '@/components/faye/FayeToolIdentity.vue'
+@@ -636 +637 @@ function formatAdapterName(adapterId: GradientFormatId): string {
+-    <main class="mx-auto flex w-full max-w-[90rem] flex-col gap-5 p-6">
++    <main class="faye-workspace work-gradient mx-auto flex w-full max-w-[90rem] flex-col gap-5 p-6">
+@@ -638,0 +640 @@ function formatAdapterName(adapterId: GradientFormatId): string {
++                <FayeToolIdentity />
+diff --git a/apps/app-frontend/src/pages/LabModTranslation.vue b/apps/app-frontend/src/pages/LabModTranslation.vue
+index f3eb22afd54c55c85370e549c11ff74a66a6d8bd..e385d92d3550549f80cf218c983a3b1bcf633efe 100644
+--- a/apps/app-frontend/src/pages/LabModTranslation.vue
++++ b/apps/app-frontend/src/pages/LabModTranslation.vue
+@@ -10,0 +11 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
++import FayeToolIdentity from '@/components/faye/FayeToolIdentity.vue'
+@@ -186 +187,3 @@ onMounted(() => {
+-    <main class="mod-translation-page flex min-h-0 flex-col gap-4 p-6">
++    <main
++        class="faye-workspace work-translation mod-translation-page flex min-h-0 flex-col gap-4 p-6"
++    >
+@@ -189,0 +193 @@ onMounted(() => {
++                    <FayeToolIdentity />
+diff --git a/apps/app-frontend/src/pages/LabRecipeGenerator.vue b/apps/app-frontend/src/pages/LabRecipeGenerator.vue
+index 64dc5620bbe40a0216f9b42773e0f9b3aeeaeb12..416b5faa17737e5e59f657ad6f968d6e29d783d0 100644
+--- a/apps/app-frontend/src/pages/LabRecipeGenerator.vue
++++ b/apps/app-frontend/src/pages/LabRecipeGenerator.vue
+@@ -26,0 +27 @@ import { computed, onBeforeUnmount, reactive, ref, shallowRef, useTemplateRef, w
++import FayeToolIdentity from '@/components/faye/FayeToolIdentity.vue'
+@@ -1302 +1303 @@ function slotEditorSlots(type: RecipeType): RecipeSlot[] {
+-    <main class="recipe-generator-page">
++    <main class="faye-workspace work-craft recipe-generator-page">
+@@ -1304 +1305,3 @@ function slotEditorSlots(type: RecipeType): RecipeSlot[] {
+-            <h1 class="recipe-generator-title">{{ formatMessage(messages.title) }}</h1>
++            <h1 class="recipe-generator-title">
++                <FayeToolIdentity />{{ formatMessage(messages.title) }}
++            </h1>
+diff --git a/apps/app-frontend/src/pages/LabSchematicPreview.vue b/apps/app-frontend/src/pages/LabSchematicPreview.vue
+index 1f5503df5c926cd591486b49a2192b272c4d59f0..9ab7371af78f546850542a15c02cf0ce94d8a389 100644
+--- a/apps/app-frontend/src/pages/LabSchematicPreview.vue
++++ b/apps/app-frontend/src/pages/LabSchematicPreview.vue
+@@ -47 +46,0 @@ import {
+-    EmptyState,
+@@ -77,0 +77 @@ import { schematicMessages, schematicSourceMessages } from '@/components/browse/
++import FayeToolIdentity from '@/components/faye/FayeToolIdentity.vue'
+@@ -1715 +1715 @@ onBeforeUnmount(() => {
+-    <main ref="workspace" class="schematic-page">
++    <main ref="workspace" class="faye-workspace work-schematic schematic-page">
+@@ -1731,6 +1731,5 @@ onBeforeUnmount(() => {
+-                <EmptyState
+-                    type="no-documents"
+-                    :heading="formatMessage(messages.emptyTitle)"
+-                    :description="formatMessage(messages.emptyDescription)"
+-                >
+-                    <template #actions>
++                <div class="faye-design-start">
++                    <FayeToolIdentity />
++                    <h1>{{ formatMessage(messages.emptyTitle) }}</h1>
++                    <p>{{ formatMessage(messages.emptyDescription) }}</p>
++                    <div class="faye-group">
+@@ -1743,2 +1742,2 @@ onBeforeUnmount(() => {
+-                    </template>
+-                </EmptyState>
++                    </div>
++                </div>
+diff --git a/apps/app-frontend/src/pages/LabSeedMap.vue b/apps/app-frontend/src/pages/LabSeedMap.vue
+index 0593c85a8de054f32fa7b88a4dacdc99dcbcc84b..6fa9c41362fc3eb1d61ae76ed6eb5c904e423223 100644
+--- a/apps/app-frontend/src/pages/LabSeedMap.vue
++++ b/apps/app-frontend/src/pages/LabSeedMap.vue
+@@ -61,0 +62 @@ import { useRoute } from 'vue-router'
++import FayeToolIdentity from '@/components/faye/FayeToolIdentity.vue'
+@@ -2594 +2595 @@ async function copyShareLink() {
+-        await navigator.clipboard.writeText(`axolotl://lab/seed-map?${query.toString()}`)
++        await navigator.clipboard.writeText(`fayelauncher://lab/seed-map?${query.toString()}`)
+@@ -2698 +2699 @@ function selectDimension(dimension: SeedMapDimension) {
+-        class="seed-map-page mx-auto flex h-full min-h-0 w-full max-w-[110rem] flex-col gap-3 overflow-y-auto p-4"
++        class="faye-workspace work-map seed-map-page mx-auto flex h-full min-h-0 w-full max-w-[110rem] flex-col gap-3 overflow-y-auto p-4"
+@@ -2702,0 +2704 @@ function selectDimension(dimension: SeedMapDimension) {
++                    <FayeToolIdentity />
+diff --git a/apps/app-frontend/src/pages/LabStronghold.vue b/apps/app-frontend/src/pages/LabStronghold.vue
+index c46235f07ec46e0e4d350218f8cfa58d86adcb47..0077f26b1d0777aeed50b5392db87d69a36bed9d 100644
+--- a/apps/app-frontend/src/pages/LabStronghold.vue
++++ b/apps/app-frontend/src/pages/LabStronghold.vue
+@@ -8,0 +9 @@ import { computed, onBeforeUnmount, ref, shallowRef, watch } from 'vue'
++import FayeToolIdentity from '@/components/faye/FayeToolIdentity.vue'
+@@ -38 +39 @@ const result = ref<{ predictions: Chunk[] } | null>(null)
+-const heatmap = shallowRef(new Float64Array())
++const heatmap = shallowRef<Float64Array>(new Float64Array())
+@@ -234 +235 @@ async function copyCoordinates(chunk: Chunk, teleport = false) {
+-    <main class="flex min-w-0 w-full flex-col gap-6 p-6 pb-24">
++    <main class="faye-workspace work-stronghold flex min-w-0 w-full flex-col gap-6 p-6 pb-24">
+@@ -236,0 +238 @@ async function copyCoordinates(chunk: Chunk, teleport = false) {
++                <FayeToolIdentity />
+diff --git a/apps/app-frontend/src/pages/instance/upgrade/UpgradeShell.visual.spec.ts b/apps/app-frontend/src/pages/instance/upgrade/UpgradeShell.visual.spec.ts
+index b6945dbb5420b06ef633ccfd186145443dc051fe..509fbdc45490fe901b4121099102ab1b03b4776c 100644
+--- a/apps/app-frontend/src/pages/instance/upgrade/UpgradeShell.visual.spec.ts
++++ b/apps/app-frontend/src/pages/instance/upgrade/UpgradeShell.visual.spec.ts
+@@ -15,0 +16 @@ const backend = vi.hoisted(() => ({
++    restorePlan: true,
+@@ -27,0 +29 @@ vi.mock('@/store/navigation-return', () => ({
++        if (!backend.restorePlan) return undefined
+@@ -94,0 +97 @@ it('checks a parked plan before displaying controls and returns expired plans to
++        expect(wrapper.find('[data-upgrade-page]').exists()).toBe(false)
+@@ -112,0 +116,17 @@ it('keeps the returned plan alive when it is parked for project navigation', asy
++
++it('does not mount plan-dependent controls while redirecting a direct link without a plan', async () => {
++    backend.restorePlan = false
++    backend.replace.mockReset()
++    const wrapper = mount(UpgradeShell, {
++        props: { instance: { id: 'instance' } as GameInstance },
++        global: { stubs: { RouterView: { render: () => h('div', { 'data-upgrade-page': '' }) } } },
++    })
++    try {
++        await flushPromises()
++        expect(backend.replace).toHaveBeenCalledWith('/instance/instance/upgrade')
++        expect(wrapper.find('[data-upgrade-page]').exists()).toBe(false)
++    } finally {
++        wrapper.unmount()
++        backend.restorePlan = true
++    }
++})
+diff --git a/apps/app-frontend/src/pages/skins-loading.visual.spec.ts b/apps/app-frontend/src/pages/skins-loading.visual.spec.ts
+index 9be55653baf8c5f7ffd59ebdb0539c9ec2ea33ac..61bb2bac6653b4f2ac32dd1535d3a3a88b18d248 100644
+--- a/apps/app-frontend/src/pages/skins-loading.visual.spec.ts
++++ b/apps/app-frontend/src/pages/skins-loading.visual.spec.ts
+@@ -176 +176,2 @@ it('renders the page shell immediately and saved skins while online reads are pe
+-    expect(view.find('h1').text()).toBe('Skin selector')
++    expect(view.find('h1').text()).toBe('Wardrobe')
++    expect(view.find('.faye-wardrobe .faye-dressing-room').exists()).toBe(true)
+diff --git a/apps/app-frontend/src/providers/content-install.visual.spec.ts b/apps/app-frontend/src/providers/content-install.visual.spec.ts
+index 0c5c3440cd78a60df5400d867eb5acfa31214e9a..b9ee8e8ad2977c31ddad221bb0596f7f107ee8f5 100644
+--- a/apps/app-frontend/src/providers/content-install.visual.spec.ts
++++ b/apps/app-frontend/src/providers/content-install.visual.spec.ts
+@@ -666 +666 @@ it.each(['modrinth', 'curseforge'] as const)(
+-            ...project('pack'),
++            ...Object.assign({}, project('pack') as object),
+@@ -692 +692 @@ it.each(['modrinth', 'curseforge'] as const)(
+-        context.setModpackInstallModal({ show: vi.fn(), hide: vi.fn() })
++        context.setModpackInstallModal({ show: vi.fn() })
+diff --git a/apps/app-frontend/src/providers/content-selection.visual.spec.ts b/apps/app-frontend/src/providers/content-selection.visual.spec.ts
+index 24cec7d6f2c304f07908b8a4b64c287553222ce9..21ff4ffdaa1368f5a115a39aa6b60337224e4787 100644
+--- a/apps/app-frontend/src/providers/content-selection.visual.spec.ts
++++ b/apps/app-frontend/src/providers/content-selection.visual.spec.ts
+@@ -158 +158,6 @@ vi.mock('@/store/state', () => ({
+-    useTheming: () => ({ getFeatureFlag: () => true }),
++    useTheming: () => ({
++        getFeatureFlag: () => true,
++        get minimalHomeInstanceId() {
++            return homeChoice.id
++        },
++    }),
+@@ -195,0 +201,2 @@ vi.mock('@/helpers/settings', () => ({
++const homeChoice = vi.hoisted(() => ({ id: null as string | null }))
++
+@@ -508 +515,7 @@ it('does not let an older snapshot overwrite a refreshed installed identity', as
+-    vi.mocked(resolveContentIdentities).mockImplementation(async (inputs) => inputs)
++    vi.mocked(resolveContentIdentities).mockImplementation(async (inputs) =>
++        inputs.map(({ provider, projectId, contentType }) => ({
++            provider,
++            projectId,
++            contentType,
++        })),
++    )
+@@ -1008,0 +1022,35 @@ it.each([false, true])(
++
++it('targets the launch selection, respects manual changes and never substitutes an incomplete game', async () => {
++    const primary = { ...instance, id: 'primary', install_stage: 'installed' } as GameInstance
++    const other = { ...instance, id: 'other', install_stage: 'installed' } as GameInstance
++    const partial = { ...instance, id: 'partial', install_stage: 'pack_installing' } as GameInstance
++    const refresh = (id?: string) => {
++        vi.mocked(listInstances).mockResolvedValueOnce([other, primary, partial])
++        return selection.refreshInstances(id)
++    }
++    const selection = createContentSelection({
++        addNotification: vi.fn(),
++        handleError: vi.fn(),
++        downloadManager: { jobs: ref([]) } as never,
++    })
++    try {
++        homeChoice.id = 'primary'
++        await refresh()
++        expect(selection.targetInstance.value?.id).toBe('primary')
++        selection.setTarget(other)
++        await refresh()
++        expect(selection.targetInstance.value?.id).toBe('other')
++        homeChoice.id = 'partial'
++        await refresh()
++        expect(selection.targetInstance.value).toBeNull()
++        homeChoice.id = 'other'
++        await refresh()
++        expect(selection.targetInstance.value?.id).toBe('other')
++        await refresh('primary')
++        expect(selection.targetInstance.value?.id).toBe('primary')
++        await refresh('deleted')
++        expect(selection.targetInstance.value).toBeNull()
++    } finally {
++        homeChoice.id = null
++    }
++})
+diff --git a/apps/app-frontend/tsconfig.app.json b/apps/app-frontend/tsconfig.app.json
+index f7636f4ddfc82d28a47ef6798c4ed931bb7c6c69..90e39b94c3769ab20eb69a2526e0c05ca9095db2 100644
+--- a/apps/app-frontend/tsconfig.app.json
++++ b/apps/app-frontend/tsconfig.app.json
+@@ -6 +6 @@
+-    "lib": ["ES2023", "DOM", "DOM.Iterable"],
++    "lib": ["ES2024", "DOM", "DOM.Iterable"],
+@@ -23,0 +24 @@
++      "@modrinth/ui/directives/*": ["../../packages/ui/src/directives/*"],
+diff --git a/apps/app/Cargo.toml b/apps/app/Cargo.toml
+index 3cd61a4c2c1a98526c521f91db06e8b979992d0a..2b0e083932547bce83773abf2c86e8d5e2a2e1d7 100644
+--- a/apps/app/Cargo.toml
++++ b/apps/app/Cargo.toml
+@@ -10,2 +10,2 @@ edition.workspace = true
+-description = "Axolotl Launcher is a cross-platform Minecraft launcher"
+-homepage = "https://www.ghs.red"
++description = "Faye Launcher is a cross-platform Minecraft launcher"
++homepage = "https://github.com/Axolotl-Launcher/Axolotl/tree/v1.11.6"
+@@ -46,0 +47 @@ regex = { workspace = true }
++reqwest = { workspace = true, features = ["rustls-no-provider", "stream", "system-proxy"] }
+diff --git a/apps/app/permissions/default.toml b/apps/app/permissions/default.toml
+index 3621c5ed20f76c92814929dc9c5e47e112c18add..abd177ce4c30a6f6dc4c39ed0f8f8a139843ab81 100644
+--- a/apps/app/permissions/default.toml
++++ b/apps/app/permissions/default.toml
+@@ -19,0 +20,3 @@ permissions = [
++  "allow-faye-environment",
++  "allow-faye-game-folder",
++  "allow-faye-wallpaper",
+diff --git a/apps/app/src/api/auth.rs b/apps/app/src/api/auth.rs
+index bb49cc487fd7e0bfa8aea8485791cbe011ce8d2a..11d58e05472629b4587d2abb76133e337b973ab3 100644
+--- a/apps/app/src/api/auth.rs
++++ b/apps/app/src/api/auth.rs
+@@ -186 +186 @@ pub async fn login<R: Runtime>(
+-    .title("Sign into Axolotl Launcher")
++    .title("Sign into Faye Launcher")
+diff --git a/apps/app/src/api/mcp/service.rs b/apps/app/src/api/mcp/service.rs
+index 7fbdf664b52b3b8f7330b2295a51f57f0d7984e1..6b836dfdb60e35299056967b6b271c1d8cbb0465 100644
+--- a/apps/app/src/api/mcp/service.rs
++++ b/apps/app/src/api/mcp/service.rs
+@@ -60 +60 @@ impl Controller {
+-                "Axolotl Launcher MCP",
++                "Faye Launcher MCP",
+diff --git a/apps/app/src/api/observability_mcp/service.rs b/apps/app/src/api/observability_mcp/service.rs
+index 983bfc1a5f7aafd49d80c3617776bfdc65347626..04f315a746f629b94cbfdabd0c0b6fcca6beef4e 100644
+--- a/apps/app/src/api/observability_mcp/service.rs
++++ b/apps/app/src/api/observability_mcp/service.rs
+@@ -64 +64 @@ impl Controller {
+-                "Axolotl Launcher Observability MCP",
++                "Faye Launcher Observability MCP",
+diff --git a/apps/app/src/api/schematic_preview.rs b/apps/app/src/api/schematic_preview.rs
+index 3c33162b69422d0f6aa79e76708c1dd11ad96f2d..102f157518b628085f12962fe5a5dbcf2837fbae 100644
+--- a/apps/app/src/api/schematic_preview.rs
++++ b/apps/app/src/api/schematic_preview.rs
+@@ -2448 +2448 @@ fn export_litematic(session: &PreviewSession) -> Result<Vec<u8>, String> {
+-            .unwrap_or("Axolotl Launcher"),
++            .unwrap_or("Faye Launcher"),
+diff --git a/apps/app/src/api/shortcuts/mod.rs b/apps/app/src/api/shortcuts/mod.rs
+index a6b57f6fcad4c2c8d9c9d15c22f29a33cf802911..21344be10d31e8e5ca7fa7bc8ce76a8559136e87 100644
+--- a/apps/app/src/api/shortcuts/mod.rs
++++ b/apps/app/src/api/shortcuts/mod.rs
+@@ -230,2 +230,2 @@ fn instance_launch_url(
+-    let mut launch_url =
+-        Url::parse("axolotl://launch").expect("static launch URL should parse");
++    let mut launch_url = Url::parse("fayelauncher://launch")
++        .expect("static launch URL should parse");
+@@ -322 +322 @@ mod tests {
+-            "axolotl://launch?instance_id=instance+id%2F%E6%B5%8B%E8%AF%95&server=example.org%3A25565"
++            "fayelauncher://launch?instance_id=instance+id%2F%E6%B5%8B%E8%AF%95&server=example.org%3A25565"
+@@ -330 +330 @@ mod tests {
+-            "Axolotl - My_ Instance__"
++            "Faye - My_ Instance__"
+@@ -332 +332 @@ mod tests {
+-        assert_eq!(desktop_shortcut_name(" ... "), "Axolotl - Instance");
++        assert_eq!(desktop_shortcut_name(" ... "), "Faye - Instance");
+diff --git a/apps/app/src/api/tools/backend/launcher_system.rs b/apps/app/src/api/tools/backend/launcher_system.rs
+index 76d2e4119e7a9191477414744e5556ebe9a2eb81..83045e07bc4a8aac9f03d6c9a77a09ed1b086bf0 100644
+--- a/apps/app/src/api/tools/backend/launcher_system.rs
++++ b/apps/app/src/api/tools/backend/launcher_system.rs
+@@ -392 +392,3 @@ pub(super) async fn execute(
+-            if !link.starts_with("axolotl://") {
++            if !link.starts_with("fayelauncher://")
++                && !link.starts_with("axolotl://")
++            {
+@@ -395 +397 @@ pub(super) async fn execute(
+-                    "Only axolotl:// links are accepted",
++                    "Only fayelauncher:// or axolotl:// links are accepted",
+diff --git a/apps/app/src/api/utils.rs b/apps/app/src/api/utils.rs
+index d4bb7e3d5101288c9d998caa15b0cc2576ac1d9a..c36f2e13c303177ce715c884bb19488f6193a03a 100644
+--- a/apps/app/src/api/utils.rs
++++ b/apps/app/src/api/utils.rs
+@@ -146 +146 @@ pub async fn export_error_logs(
+-        "Axolotl Launcher error report\nExported at: {}\n\nError:\n{}\n",
++        "Faye Launcher error report\nExported at: {}\n\nError:\n{}\n",
+@@ -306 +306 @@ pub async fn export_launcher_logs(
+-        "Axolotl Launcher log export\n\
++        "Faye Launcher log export\n\
+@@ -758 +758 @@ fn build_environment_report() -> String {
+-        "Axolotl Launcher environment\n\
++        "Faye Launcher environment\n\
+diff --git a/apps/app/src/lightweight_mode.rs b/apps/app/src/lightweight_mode.rs
+index 5c7d5ab5b07064e7d0719109460ed92fd9e62adf..750d924e009607e9663082f1766e20924a6a1de4 100644
+--- a/apps/app/src/lightweight_mode.rs
++++ b/apps/app/src/lightweight_mode.rs
+@@ -39 +39 @@ fn tray_labels(locale: &str) -> TrayLabels {
+-            show_launcher: "显示 Axolotl 启动器",
++            show_launcher: "显示 Faye 启动器",
+@@ -48 +48 @@ fn tray_labels(locale: &str) -> TrayLabels {
+-            show_launcher: "顯示 Axolotl 啟動器",
++            show_launcher: "顯示 Faye 啟動器",
+@@ -57 +57 @@ fn tray_labels(locale: &str) -> TrayLabels {
+-            show_launcher: "Show Axolotl Launcher",
++            show_launcher: "Show Faye Launcher",
+@@ -722 +722 @@ fn create_lightweight_host_window(app: &AppHandle) -> Result<(), String> {
+-            .title("Axolotl Launcher")
++            .title("Faye Launcher")
+@@ -754 +754 @@ fn create_main_window(app: &AppHandle, route: &str) -> Result<(), String> {
+-        .title("Axolotl Launcher")
++        .title("Faye Launcher")
+diff --git a/apps/app/src/main.rs b/apps/app/src/main.rs
+index 7a059487acc066c9c14b5b55e006cc9d2b863ceb..b7298c245aa840c52cf250e7bbc41c7a9158d0e2 100644
+--- a/apps/app/src/main.rs
++++ b/apps/app/src/main.rs
+@@ -15 +15 @@ use std::{
+-    env, fs,
++    env,
+@@ -32 +32 @@ mod error;
+-#[cfg(windows)]
++#[cfg(all(windows, feature = "updater"))]
+@@ -35,0 +36 @@ mod exit_barrier;
++mod faye;
+@@ -39 +40 @@ mod portable;
+-#[cfg(windows)]
++#[cfg(all(windows, feature = "updater"))]
+@@ -60 +61,3 @@ mod updater_impl_noop;
+-const BLOCKBENCH_SKIN_RESOURCE_DIR: &str = "resources/blockbench-skin";
++// Faye single-file edition. Match only packaged resources, never read scripts
++// from a sibling directory controlled by a downloaded modpack.
++include!(concat!(env!("OUT_DIR"), "/faye_skin.rs"));
+@@ -94,4 +97 @@ const CHANGELOG_TOAST_TIMEOUT: std::time::Duration =
+-fn blockbench_skin_response(
+-    path: &str,
+-    resource_dir: &Path,
+-) -> Response<Vec<u8>> {
++fn blockbench_skin_response(path: &str) -> Response<Vec<u8>> {
+@@ -116,2 +116,2 @@ fn blockbench_skin_response(
+-    let file_path = resource_dir.join(if is_compressed_bundle {
+-        PathBuf::from("dist/skin.bundle.js.gz")
++    let asset = if is_compressed_bundle {
++        "dist/skin.bundle.js.gz"
+@@ -119,5 +119,5 @@ fn blockbench_skin_response(
+-        relative_path.to_path_buf()
+-    });
+-    let contents = match fs::read(file_path) {
+-        Ok(contents) => contents,
+-        Err(_) => {
++        requested_path
++    };
++    let contents = match faye_skin_asset(asset) {
++        Some(contents) => contents,
++        None => {
+@@ -132 +132 @@ fn blockbench_skin_response(
+-        if flate2::read::GzDecoder::new(contents.as_slice())
++        if flate2::read::GzDecoder::new(contents)
+@@ -143 +143 @@ fn blockbench_skin_response(
+-        contents
++        contents.to_vec()
+@@ -863,0 +864,19 @@ fn raise_file_descriptor_limit() {
++/// Portable release smoke test for a real copy of the executable. It does not
++/// open a window, read accounts, initialize the game database or use a network.
++#[cfg(windows)]
++fn faye_check() -> i32 {
++    if !tauri::webview_version().is_ok_and(|v| !v.trim().is_empty()) {
++        return 11;
++    }
++    for path in ["/index.html", "/dist/skin.bundle.js"] {
++        let resource = blockbench_skin_response(path);
++        if !resource.status().is_success() || resource.body().is_empty() {
++            return 12;
++        }
++    }
++    if seed_map::resolve_java_version("1.21.1").is_err() {
++        return 13;
++    }
++    0
++}
++
+@@ -877,4 +896,10 @@ fn main() {
+-    if let Err(error) = std::env::current_exe()
+-        .map_err(|error| error.to_string())
+-        .and_then(|executable| portable_update::recover(&executable))
+-    {
++    let checking = std::env::args_os().len() == 2
++        && std::env::args_os().nth(1).as_deref()
++            == Some(std::ffi::OsStr::new("--faye-check"));
++    // Faye keeps game data and WebView storage beside this executable.
++    // SAFETY: Called at the start of main() before any threads or tokio runtime are spawned
++    if let Err(error) = unsafe { portable::init_portable_mode() } {
++        #[cfg(windows)]
++        if checking {
++            std::process::exit(10);
++        }
+@@ -883,2 +908,2 @@ fn main() {
+-            .set_title("Portable update")
+-            .set_text(error)
++            .set_title("Faye Launcher")
++            .set_text(format!("无法写入 FayeData。请将启动器移动到有写入权限的文件夹后重试。\nMove the launcher to a writable folder and try again.\n{error}"))
+@@ -889,3 +914,5 @@ fn main() {
+-    // Initialize portable mode first (checks .Axolotl folder and sets THESEUS_CONFIG_DIR)
+-    // SAFETY: Called at the start of main() before any threads or tokio runtime are spawned
+-    let _portable = unsafe { portable::init_portable_mode() };
++
++    #[cfg(windows)]
++    if checking {
++        std::process::exit(faye_check());
++    }
+@@ -982 +1009 @@ fn main() {
+-    tracing::info!("Initialized tracing subscriber. Loading Axolotl Launcher!");
++    tracing::info!("Initialized tracing subscriber. Loading Faye Launcher!");
+@@ -992 +1019 @@ fn main() {
+-            move |context, request| {
++            move |_context, request| {
+@@ -1001,7 +1028 @@ fn main() {
+-                let resource_dir = context
+-                    .app_handle()
+-                    .path()
+-                    .resource_dir()
+-                    .expect("failed to resolve Tauri resource directory")
+-                    .join(BLOCKBENCH_SKIN_RESOURCE_DIR);
+-                blockbench_skin_response(request.uri().path(), &resource_dir)
++                blockbench_skin_response(request.uri().path())
+@@ -1179,0 +1201,3 @@ fn main() {
++            faye::faye_environment,
++            faye::faye_game_folder,
++            faye::faye_wallpaper,
+@@ -1406 +1430 @@ fn main() {
+-                    DialogBuilder::message()
++                    let _ = DialogBuilder::message()
+@@ -1408,2 +1432,2 @@ fn main() {
+-                        .set_title("Initialization error")
+-                        .set_text("Your Microsoft Edge WebView2 installation is corrupt.\n\nMicrosoft Edge WebView2 is required to run Axolotl Launcher.\n\nRepair or reinstall the Microsoft Edge WebView2 Runtime, then start Axolotl again.")
++                        .set_title("Faye Launcher")
++                        .set_text("无法打开启动器界面。请检查 Microsoft Edge WebView2 运行时及 FayeData 的写入权限，修复后重新启动。\n\nFaye could not create a WebView. Check the WebView2 Runtime and write access to FayeData, then try again.")
+@@ -1411,4 +1435,2 @@ fn main() {
+-                        .show()
+-                        .unwrap();
+-
+-                    panic!("webview2 initialization failed")
++                        .show();
++                    std::process::exit(11);
+diff --git a/apps/app/tauri.conf.json b/apps/app/tauri.conf.json
+index 0368f3604b58d3ea40195fc07f4d8548596e096d..02677502eb550bab4193a595493a9ab74d5f82e0 100644
+--- a/apps/app/tauri.conf.json
++++ b/apps/app/tauri.conf.json
+@@ -10 +10 @@
+-    "active": true,
++    "active": false,
+@@ -12 +12 @@
+-    "copyright": "",
++    "copyright": "Faye Launcher · 2026 • Based on Axolotl Launcher by Garbage Human Studio and Modrinth App by Rinth, Inc. & contributors",
+@@ -74 +74 @@
+-  "productName": "Axolotl Launcher",
++  "productName": "Faye Launcher",
+@@ -76,2 +76,2 @@
+-  "mainBinaryName": "Axolotl Launcher",
+-  "identifier": "red.ghs.axolotl",
++  "mainBinaryName": "Faye Launcher",
++  "identifier": "local.faye.launcher",
+@@ -81 +81 @@
+-        "schemes": ["axolotl"]
++        "schemes": ["fayelauncher"]
+@@ -96 +96 @@
+-        "title": "Axolotl Launcher",
++        "title": "Faye Launcher",
+@@ -99,2 +99,2 @@
+-        "minHeight": 700,
+-        "minWidth": 1100,
++        "minHeight": 580,
++        "minWidth": 960,
+diff --git a/packages/app-lib/src/api/ai.rs b/packages/app-lib/src/api/ai.rs
+index 0cebb2165c3c2e49be420f57b63a7d5390e1c86c..ff3de048f4571351ed87b4b3ab5476c122709df3 100644
+--- a/packages/app-lib/src/api/ai.rs
++++ b/packages/app-lib/src/api/ai.rs
+@@ -3093 +3093 @@ pub async fn test_provider(
+-        user_prompt: "Hello from Axolotl Launcher".to_string(),
++        user_prompt: "Hello from Faye Launcher".to_string(),
+diff --git a/packages/app-lib/src/api/handler.rs b/packages/app-lib/src/api/handler.rs
+index 1353017561afe098d78e338cac28e5322bf86642..cf0a68f027442885008d61d8df080f1e67d11d9b 100644
+--- a/packages/app-lib/src/api/handler.rs
++++ b/packages/app-lib/src/api/handler.rs
+@@ -630,2 +630,16 @@ pub async fn parse_command(
+-    tracing::debug!("Parsing command: {}", &command_string);
+-    if let Some(sublink) = command_string.strip_prefix("axolotl://") {
++    // Faye portable shortcuts pass their own URI as an argument to this
++    // executable. Do not register or claim the original launcher's protocol.
++    let faye = command_string.strip_prefix("fayelauncher://");
++    if faye.is_some_and(|link| {
++        link.split(['/', '?', '#'])
++            .next()
++            .is_some_and(|host| host.eq_ignore_ascii_case("oauth"))
++    }) {
++        return Err(crate::ErrorKind::InputError(
++            "Invalid OAuth callback URL".to_string(),
++        )
++        .into());
++    }
++    if let Some(sublink) =
++        faye.or_else(|| command_string.strip_prefix("axolotl://"))
++    {
+@@ -639 +653,11 @@ pub async fn parse_command(
+-        Ok(handle_url(sublink).await?)
++        let mut payload = handle_url(sublink).await?;
++        if faye.is_some() {
++            match &mut payload {
++                CommandPayload::UpdateSettings { source, .. }
++                | CommandPayload::StopInstance { source, .. } => {
++                    *source = command_string.to_string();
++                }
++                _ => {}
++            }
++        }
++        Ok(payload)
+@@ -697,0 +722,17 @@ mod tests {
++    #[tokio::test]
++    async fn faye_portable_shortcuts_retain_the_selected_instance() {
++        assert!(matches!(
++            parse_command("fayelauncher://launch?instance_id=MC%201.21.1").await.unwrap(),
++            CommandPayload::LaunchInstance { id, .. } if id=="MC 1.21.1"
++        ));
++        assert!(matches!(
++            parse_command("fayelauncher://lab/seed-map?seed=42").await.unwrap(),
++            CommandPayload::OpenRoute { path, query } if path=="/lab/seed-map" && query.as_deref()==Some("seed=42")
++        ));
++        assert!(
++            parse_command("fayelauncher://oauth/callback")
++                .await
++                .is_err()
++        );
++    }
++
+diff --git a/packages/app-lib/src/api/logs.rs b/packages/app-lib/src/api/logs.rs
+index 2ec1bc62991bd8dea826aa805bf7a05879443d4b..9bfb19f85484acb0d303409a4e4fd57ec5725459 100644
+--- a/packages/app-lib/src/api/logs.rs
++++ b/packages/app-lib/src/api/logs.rs
+@@ -267 +267 @@ fn push_compacted_log_run(
+-            write!(output, " (x{count} times - compacted by Axolotl Launcher)");
++            write!(output, " (x{count} times - compacted by Faye Launcher)");
+@@ -456 +456 @@ async fn maybe_emit_log_compaction_warning(
+-        "Axolotl Launcher has compacted {} repeated log lines in {} before displaying it for performance reasons.",
++        "Faye Launcher has compacted {} repeated log lines in {} before displaying it for performance reasons.",
+@@ -472 +472 @@ async fn maybe_emit_log_display_truncation_warning(
+-        "Axolotl Launcher truncated {file_name} before displaying it to keep the console responsive. The original log file remains unchanged.",
++        "Faye Launcher truncated {file_name} before displaying it to keep the console responsive. The original log file remains unchanged.",
+diff --git a/packages/app-lib/src/api/minecraft_skins/offline.rs b/packages/app-lib/src/api/minecraft_skins/offline.rs
+index 4ff971df88488c0a3b763d3b3c84ac9c91ac13c7..b4c01dadb64d12c9d447f6869126510e5b399ab4 100644
+--- a/packages/app-lib/src/api/minecraft_skins/offline.rs
++++ b/packages/app-lib/src/api/minecraft_skins/offline.rs
+@@ -242 +242 @@ fn build_resource_pack(
+-            "description": "Axolotl Launcher offline skin"
++            "description": "Faye Launcher offline skin"
+diff --git a/packages/app-lib/src/api/translation.rs b/packages/app-lib/src/api/translation.rs
+index c3943ad852e3de2d1d49e0cee209b0e754d17c74..675ccb7307fb54c8c3ee4a1d393513ce0a62d9be 100644
+--- a/packages/app-lib/src/api/translation.rs
++++ b/packages/app-lib/src/api/translation.rs
+@@ -41 +41 @@ const DEFAULT_AI_SYSTEM_PROMPT: &str = concat!(
+-    "You are the translation engine for Axolotl Launcher, a Minecraft launcher. ",
++    "You are the translation engine for Faye Launcher, a Minecraft launcher. ",
+@@ -244,0 +245 @@ async fn load_settings(
++    let auto_translate = document.auto_translation_enabled();
+@@ -251 +252 @@ async fn load_settings(
+-            auto_translate: document.auto_translate,
++            auto_translate,
+@@ -366 +367 @@ pub async fn update_settings(
+-            document.auto_translate = settings.auto_translate;
++            document.auto_translate = Some(settings.auto_translate);
+@@ -1418 +1419 @@ pub async fn test_provider(
+-            text: "Hello from Axolotl Launcher".to_string(),
++            text: "Hello from Faye Launcher".to_string(),
+diff --git a/packages/app-lib/src/launcher/mod.rs b/packages/app-lib/src/launcher/mod.rs
+index 2aa90e44987dc8e204be30ae749edf05b5e918bb..6909c9085cbdf7da895f84cbe25fef011b5e6ec0 100644
+--- a/packages/app-lib/src/launcher/mod.rs
++++ b/packages/app-lib/src/launcher/mod.rs
+@@ -3203 +3203 @@ pub async fn launch_minecraft(
+-        .arg("-Dminecraft.launcher.brand=Axolotl Launcher")
++        .arg("-Dminecraft.launcher.brand=Faye Launcher")
+diff --git a/packages/app-lib/src/state/documents/settings.rs b/packages/app-lib/src/state/documents/settings.rs
+index 881a53a33ed2c47d4201d09b6c23aa7e4be1cf17..872dabd808263934fb6458e112395be2cbf2cacf 100644
+--- a/packages/app-lib/src/state/documents/settings.rs
++++ b/packages/app-lib/src/state/documents/settings.rs
+@@ -2811 +2811 @@ mod tests {
+-        let contents = br#"{"schema_version":1,"data":{"theme":"dark"}}"#;
++        let contents = br#"{"schema_version":1,"data":{"theme":"system"}}"#;
+@@ -2826 +2826 @@ mod tests {
+-            "dark",
++            "system",
+diff --git a/packages/app-lib/src/state/minecraft_auth.rs b/packages/app-lib/src/state/minecraft_auth.rs
+index 047f3f250c184b81b166f3bd3a4045cbd807376a..42040ececfbd985a449ca7a1f02f68febf3209e1 100644
+--- a/packages/app-lib/src/state/minecraft_auth.rs
++++ b/packages/app-lib/src/state/minecraft_auth.rs
+@@ -1238 +1238 @@ const REQUESTED_SCOPE: &str = "XboxLive.signin offline_access";
+-pub const MINECRAFT_SERVICES_USER_AGENT: &str = "Axolotl Launcher";
++pub const MINECRAFT_SERVICES_USER_AGENT: &str = "Faye Launcher";
+diff --git a/packages/app-lib/src/state/mod.rs b/packages/app-lib/src/state/mod.rs
+index 54062e1c2b58bc7c087eaedba5b3033bcd8239f3..b40883992a9585e5a49dc9b1314ea374b46026f4 100644
+--- a/packages/app-lib/src/state/mod.rs
++++ b/packages/app-lib/src/state/mod.rs
+@@ -329 +328,0 @@ pub struct State {
+-    bypass_curseforge_download_restrictions: AtomicBool,
+@@ -1070,0 +1070,2 @@ impl State {
++    /// Keep reading legacy databases, but always respect the author's
++    /// distribution settings, including when an old preference is set.
+@@ -1072,2 +1073 @@ impl State {
+-        self.bypass_curseforge_download_restrictions
+-            .load(Ordering::Relaxed)
++        false
+@@ -1229,4 +1228,0 @@ impl State {
+-        self.bypass_curseforge_download_restrictions.store(
+-            settings.bypass_curseforge_download_restrictions,
+-            Ordering::Relaxed,
+-        );
+@@ -1687,3 +1682,0 @@ impl State {
+-            bypass_curseforge_download_restrictions: AtomicBool::new(
+-                settings.bypass_curseforge_download_restrictions,
+-            ),
+@@ -1932 +1924,0 @@ pub(crate) async fn test_state(
+-        bypass_curseforge_download_restrictions: AtomicBool::new(true),
+@@ -2435,0 +2428,6 @@ mod shutdown_tests {
++    #[tokio::test]
++    async fn faye_honors_curseforge_author_distribution_preferences() {
++        let (_temp, state) = fixture().await;
++        assert!(!state.bypass_curseforge_download_restrictions());
++    }
++
+diff --git a/packages/app-lib/src/state/settings.rs b/packages/app-lib/src/state/settings.rs
+index 643adb4e816266ecedd20b25131934128fb4928e..83549809d6b7aa49b2fa5c16831114064a10f221 100644
+--- a/packages/app-lib/src/state/settings.rs
++++ b/packages/app-lib/src/state/settings.rs
+@@ -155 +155 @@ pub struct Settings {
+-    #[serde(default = "default_true")]
++    #[serde(default)]
+@@ -391 +391 @@ impl Default for Settings {
+-            bypass_curseforge_download_restrictions: true,
++            bypass_curseforge_download_restrictions: false,
+@@ -398 +398 @@ impl Default for Settings {
+-            theme: Theme::Dark,
++            theme: Theme::System,
+@@ -401 +401 @@ impl Default for Settings {
+-            accent_color: AccentColor::Pink,
++            accent_color: AccentColor::Blue,
+@@ -435 +435 @@ impl Default for Settings {
+-            discord_rpc: true,
++            discord_rpc: false,
+@@ -1627,3 +1627,2 @@ mod tests {
+-    /// `Settings::default()` describes the row a fresh database has, so the
+-    /// migrations and this file cannot disagree about what an absent key reads
+-    /// as.
++    /// Legacy imports retain the original upstream defaults. Faye's new
++    /// document defaults must not change the historical SQLite baseline.
+@@ -1635 +1634,8 @@ mod tests {
+-        let differing = differences(&Settings::default(), &row);
++        let mut historical = Settings::default();
++        assert_eq!(historical.theme.as_str(), "system");
++        assert_eq!(historical.accent_color.as_str(), "blue");
++        assert!(!historical.discord_rpc);
++        historical.theme = Theme::Dark;
++        historical.accent_color = AccentColor::Pink;
++        historical.discord_rpc = true;
++        let differing = differences(&historical, &row);
+diff --git a/packages/app-lib/src/telemetry.rs b/packages/app-lib/src/telemetry.rs
+index 7e274f2252b20dcd7d8e1ca132b2fa328d87d7c3..f19e91ea1428289be05e7475daa2718e269f0e2f 100644
+--- a/packages/app-lib/src/telemetry.rs
++++ b/packages/app-lib/src/telemetry.rs
+@@ -17,0 +18,2 @@ use crate::state::telemetry_state::TelemetryState;
++// The independent Faye build is never an opt-in to Axolotl statistics.
++const UPSTREAM_REPORTING: bool = false;
+@@ -26 +28 @@ pub(crate) fn start(state: Arc<State>) {
+-    if STARTED.swap(true, Ordering::AcqRel) {
++    if !UPSTREAM_REPORTING || STARTED.swap(true, Ordering::AcqRel) {
+@@ -62 +64 @@ pub async fn set_enabled(state: &State, enabled: bool) -> crate::Result<()> {
+-    if enabled {
++    if enabled && UPSTREAM_REPORTING {
+@@ -99 +101 @@ async fn is_enabled(state: &State) -> crate::Result<bool> {
+-    Ok(settings.telemetry && settings.telemetry_consent_version > 0)
++    Ok(UPSTREAM_REPORTING && settings.telemetry && settings.telemetry_consent_version > 0)
+@@ -287 +289 @@ mod reconcile_tests {
+-    async fn an_interrupted_cycle_converges_and_repeats_harmlessly() {
++    async fn faye_never_resumes_reporting_from_an_inherited_consent() {
+@@ -289,2 +291,2 @@ mod reconcile_tests {
+-        // A session that stopped after creating its identity, before today's
+-        // heartbeat was queued.
++        // An installation brought over from a different build may have an
++        // identity, its old consent setting and a pending heartbeat.
+@@ -292,2 +294,3 @@ mod reconcile_tests {
+-        assert_eq!(heartbeats(&state).await, 0);
+-
++        enqueue_heartbeat(&state).await.unwrap();
++        assert_eq!(heartbeats(&state).await, 1);
++        assert!(!is_enabled(&state).await.unwrap());
+@@ -295 +298,3 @@ mod reconcile_tests {
+-        assert_eq!(heartbeats(&state).await, 1, "the heartbeat is queued");
++        assert_eq!(heartbeats(&state).await, 0, "discard the old queue");
++        set_enabled(&state, true).await.unwrap();
++        assert!(!is_enabled(&state).await.unwrap());
+@@ -297 +302 @@ mod reconcile_tests {
+-        assert_eq!(heartbeats(&state).await, 1, "and only once");
++        assert_eq!(heartbeats(&state).await, 0, "do not requeue on startup");
+@@ -304 +309,5 @@ mod reconcile_tests {
+-        reconcile(&state).await.unwrap();
++        // Seed a legacy queue without enabling telemetry in Faye. A repeated
++        // enqueue in the same day must still yield a single pending record.
++        ensure_identity(&state).await.unwrap();
++        enqueue_heartbeat(&state).await.unwrap();
++        enqueue_heartbeat(&state).await.unwrap();
+diff --git a/packages/app-lib/src/util/download/constants.rs b/packages/app-lib/src/util/download/constants.rs
+index edcce853272279bfab43506b96a0ae1de11cf415..5ed261a4ce0eb5432242e03b5ca6a389922f9804 100644
+--- a/packages/app-lib/src/util/download/constants.rs
++++ b/packages/app-lib/src/util/download/constants.rs
+@@ -651 +651 @@ pub(crate) const H2_DOWNLOAD_ASSET: &str = "asset";
+-pub(crate) const H2_DOWNLOAD_AXOLOTL_LAUNCHER: &str = "Axolotl Launcher";
++pub(crate) const H2_DOWNLOAD_AXOLOTL_LAUNCHER: &str = "Faye Launcher";
+diff --git a/packages/ui/src/components/base/StyledInput.vue b/packages/ui/src/components/base/StyledInput.vue
+index dbccc1aa2df2fce9d784d95399f57f9bb1990c01..7e548c1703772343d0f58f66812b45a042d2dda0 100644
+--- a/packages/ui/src/components/base/StyledInput.vue
++++ b/packages/ui/src/components/base/StyledInput.vue
+@@ -235 +235 @@ const emit = defineEmits<{
+-function ariaInvalidValue(): string | undefined {
++function ariaInvalidValue(): 'true' | 'false' | 'grammar' | 'spelling' | undefined {
+@@ -239 +239,2 @@ function ariaInvalidValue(): string | undefined {
+-    return String(supplied)
++    if (supplied === 'grammar' || supplied === 'spelling' || supplied === 'false') return supplied
++    return 'true'
+diff --git a/packages/ui/src/components/flows/creation-flow-modal/components/CustomSetupStage.vue b/packages/ui/src/components/flows/creation-flow-modal/components/CustomSetupStage.vue
+index 14d8a2427dd9b65801474974b4b76c4c5402a729..1fe114ec099ffa81c4ddb2ea97210435e140ff9d 100644
+--- a/packages/ui/src/components/flows/creation-flow-modal/components/CustomSetupStage.vue
++++ b/packages/ui/src/components/flows/creation-flow-modal/components/CustomSetupStage.vue
+@@ -6 +6 @@
+-    <div class="space-y-6">
++    <div class="space-y-6" :class="{ 'instance-options': ctx.flowType === 'instance' }">
+@@ -8 +8 @@
+-        <div v-if="ctx.flowType === 'instance'" class="flex items-center gap-4">
++        <div v-if="ctx.flowType === 'instance'" class="creation-icon flex items-center gap-4">
+@@ -26 +26 @@
+-        <div v-if="ctx.flowType === 'instance'" class="flex flex-col gap-2">
++        <div v-if="ctx.flowType === 'instance'" class="creation-name flex flex-col gap-2">
+@@ -40,0 +41 @@
++            class="creation-directory"
+@@ -45 +46 @@
+-        <div class="flex flex-col gap-2">
++        <div class="creation-version flex flex-col gap-2">
+diff --git a/packages/ui/src/components/flows/creation-flow-modal/components/GameDirectoryPicker.vue b/packages/ui/src/components/flows/creation-flow-modal/components/GameDirectoryPicker.vue
+index 97185ab2b2410cff1957380b24e916f311ab9e7e..8d9b564470e826a2430d699be8084447b6357541 100644
+--- a/packages/ui/src/components/flows/creation-flow-modal/components/GameDirectoryPicker.vue
++++ b/packages/ui/src/components/flows/creation-flow-modal/components/GameDirectoryPicker.vue
+@@ -27 +27 @@ const messages = defineMessages({
+-        defaultMessage: 'Axolotl directory',
++        defaultMessage: 'Faye directory',
+diff --git a/packages/ui/src/components/flows/creation-flow-modal/components/ImportInstanceStage.vue b/packages/ui/src/components/flows/creation-flow-modal/components/ImportInstanceStage.vue
+index c82e8eecbf4ff4ffb285b0cf1a5999dead255c73..cd9e9a285051eb2e1450598adaadc47004d19304 100644
+--- a/packages/ui/src/components/flows/creation-flow-modal/components/ImportInstanceStage.vue
++++ b/packages/ui/src/components/flows/creation-flow-modal/components/ImportInstanceStage.vue
+@@ -6 +6 @@
+-    <div class="flex flex-col gap-4">
++    <div class="import-options flex flex-col gap-4">
+diff --git a/packages/ui/src/locales/en-US/index.json b/packages/ui/src/locales/en-US/index.json
+index 23c14808acf9a861dc7c40d785afe62c56dbc67e..0d1bde290e78a726f9c24e45312b9f48e2780403 100644
+--- a/packages/ui/src/locales/en-US/index.json
++++ b/packages/ui/src/locales/en-US/index.json
+@@ -1296 +1296 @@
+-    "defaultMessage": "Axolotl directory"
++    "defaultMessage": "Faye directory"
+@@ -1662 +1662 @@
+-    "defaultMessage": "Axolotl cache"
++    "defaultMessage": "Faye cache"
+diff --git a/packages/ui/src/locales/zh-CN/index.json b/packages/ui/src/locales/zh-CN/index.json
+index e053b0f34b4de9337051bf0096b832181962fbcd..0dc337f86574ead5452eb5cb8f74f8409f3035cc 100644
+--- a/packages/ui/src/locales/zh-CN/index.json
++++ b/packages/ui/src/locales/zh-CN/index.json
+@@ -1230 +1230 @@
+-    "defaultMessage": "Axolotl 目录"
++    "defaultMessage": "Faye 目录"
+@@ -4704 +4704 @@
+-    "message": "Axolotl 缓存"
++    "message": "Faye 缓存"
+diff --git a/packages/ui/src/locales/zh-TW/index.json b/packages/ui/src/locales/zh-TW/index.json
+index e7c3a7bb31b2d9903606920edd222c59a8150d15..524f2c00ce8e0b744399754889633ae20ae605f5 100644
+--- a/packages/ui/src/locales/zh-TW/index.json
++++ b/packages/ui/src/locales/zh-TW/index.json
+@@ -4155 +4155 @@
+-    "message": "Axolotl 缓存"
++    "message": "Faye 缓存"
+diff --git a/scripts/axolotl/sync-blockbench-skin-editor.mjs b/scripts/axolotl/sync-blockbench-skin-editor.mjs
+index 93022faa437a2ee10125d18701bb79aa83fa59c3..6858a73938e280042622b67dde617a31c44676b5 100644
+--- a/scripts/axolotl/sync-blockbench-skin-editor.mjs
++++ b/scripts/axolotl/sync-blockbench-skin-editor.mjs
+@@ -1,0 +2 @@
++// SPDX-FileCopyrightText: 2026 Faye Launcher contributors
+@@ -34 +35,8 @@ await Promise.all([
+-const bundleContents = await readFile(bundle)
++// The embedded skin canvas never shows Blockbench's standalone start screen.
++// Resolve its optional start-screen feed locally so a disconnected computer
++// can create skins without a third-party request or an unhandled rejection.
++const standaloneNews = 'https://web.blockbench.net/content/news.json'
++const localNews = 'assets/embedded-news.json'
++const bundleContents = (await readFile(bundle, 'utf8')).replaceAll(standaloneNews, './' + localNews)
++await writeIfChanged(resolve(destination, localNews), Buffer.from('{}\n'))
++expectedFiles.add(localNews)
+diff --git a/third-party/tauri-plugin-http/src/lib.rs b/third-party/tauri-plugin-http/src/lib.rs
+index f00d65cb9a710a9091d328ccea9eb9e1484ee32d..6374b178cd579272b7de4ac3f770b814fcbd0ac1 100644
+--- a/third-party/tauri-plugin-http/src/lib.rs
++++ b/third-party/tauri-plugin-http/src/lib.rs
+@@ -42 +42,8 @@ pub fn init<R: Runtime>() -> TauriPlugin<R> {
+-                let cache_dir = app.path().app_cache_dir()?;
++                // Faye Launcher · 2026-12-23. The network cache travels with
++                // the portable data, independent of any installed launcher.
++                let cache_dir = match std::env::var_os("THESEUS_CONFIG_DIR") {
++                    Some(base) if app.config().identifier == "local.faye.launcher" => {
++                        std::path::PathBuf::from(base).join("cache").join("http")
++                    }
++                    _ => app.path().app_cache_dir()?,
++                };

@@ -1,0 +1,21 @@
+<svg viewBox="0 0 128 128" width="512" height="512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- SPDX-FileCopyrightText: 2026 Faye Launcher contributors -->
+  <!-- SPDX-License-Identifier: GPL-3.0-only -->
+  <defs>
+    <linearGradient id="sky" x1="14" y1="2" x2="102" y2="132" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#62dcee"/><stop offset=".43" stop-color="#2284ff"/><stop offset="1" stop-color="#4740d9"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="36" y1="113" x2="58" y2="52" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#adfaff"/><stop offset=".72" stop-color="#f7fdff"/>
+    </linearGradient>
+    <linearGradient id="tip" x1="42" y1="50" x2="88" y2="71" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#93d8ff"/><stop offset=".74" stop-color="#f8ffff"/>
+    </linearGradient>
+  </defs>
+  <path d="M64 3C84 3 96 3.2 106 9Q119 16 123 33Q127 52 124 86C122 115 111 124 80 125L49 125C20 124 5 116 4 87Q1 61 5 35Q8 16 23 9C32 4 42 3 64 3Z" fill="url(#sky)"/>
+  <path d="M31 104 39 47Q40 28 60 28H104L100 35Q94 46 81 47H60L58 60H87Q81 79 66 79H54L52 88Q49 103 31 104Z" fill="#1231b7" opacity=".21" transform="translate(0,4)"/>
+  <path d="M30 103 39 45Q41 28 58 28H105Q99 47 82 47H60L54 84Q51 101 30 103Z" fill="url(#fold)"/>
+  <path d="M58 59H88Q83 78 65 78H55Z" fill="url(#tip)"/>
+  <path d="M45 33Q49 28 59 28H105Q99 47 82 47H60Z" fill="#fff"/>
+  <path d="m88 84 2.3 6.3q.6 1.8 2.4 2.4L99 95l-6.3 2.3q-1.8.6-2.4 2.4L88 106l-2.3-6.3q-.6-1.8-2.4-2.4L77 95l6.3-2.3q1.8-.6 2.4-2.4Z" fill="#a8f5ff"/>
+</svg>

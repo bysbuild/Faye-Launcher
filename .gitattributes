@@ -1,0 +1,7 @@
+* -text
+*.svg diff
+*.vue diff
+*.rs diff
+*.ts diff
+*.md diff
+*.patch diff

@@ -1,0 +1,431 @@
+/* SPDX-FileCopyrightText: 2026 Faye Launcher contributors */
+/* SPDX-License-Identifier: GPL-3.0-only */
+dialog.faye-panel {
+    --fp-text: #182336;
+    --fp-detail: #59677c;
+    --fp-pane: rgb(255 255 255 / 69%);
+    --fp-glass: rgb(244 247 251 / 94%);
+    --fp-accent: var(--faye-accent, #1764ed);
+    --fp-focus: color-mix(in srgb, var(--fp-accent) 10%, var(--fp-pane));
+    --fp-primary: var(--fp-accent);
+    --fp-warning: #a55600;
+    color: var(--fp-text);
+    background: var(--fp-glass);
+    border-radius: 32px;
+    border: solid 1px rgb(255 255 255 / 40%);
+    backdrop-filter: blur(36px) saturate(145%);
+    box-shadow:
+        0 24px 96px rgb(13 22 42 / 24%),
+        inset 0 1px 0 rgb(255 255 255 / 14%);
+    position: fixed;
+    padding: 24px;
+    inset: 0;
+    margin: auto;
+    width: min(502px, calc(100vw - 52px));
+    max-height: calc(100dvh - 80px);
+    overflow: auto;
+    font: inherit;
+    overscroll-behavior: contain;
+    animation: faye-open 230ms cubic-bezier(0.18, 0.86, 0.2, 1.13);
+}
+:is(html.dark-mode, html.oled-mode) dialog.faye-panel {
+    --fp-text: #f5f8fc;
+    --fp-detail: #c0cbde;
+    --fp-glass: rgb(28 34 46 / 94%);
+    --fp-pane: rgb(255 255 255 / 7.5%);
+    --fp-primary: color-mix(in srgb, var(--fp-accent) 40%, white);
+    --fp-warning: #ffc882;
+    --fp-focus: rgb(255 255 255 / 16%);
+    border-color: rgb(255 255 255 / 16%);
+}
+dialog.faye-panel::backdrop {
+    background: rgb(12 23 41 / 27%);
+    backdrop-filter: blur(5px);
+}
+dialog.faye-panel[open] {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+dialog.faye-find,
+dialog.faye-library {
+    width: min(552px, calc(100vw - 52px));
+}
+dialog.faye-tools {
+    width: min(590px, calc(100vw - 52px));
+}
+dialog.faye-panel > header,
+.faye-panel .faye-between,
+.faye-memory > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+.faye-panel > header h2 {
+    font-size: 22px;
+    font-weight: 710;
+    letter-spacing: -0.03em;
+    color: inherit;
+    margin: 0;
+}
+.faye-panel svg {
+    width: 18px;
+    height: 18px;
+    flex: none;
+}
+.faye-panel button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    color: inherit;
+    line-height: 1.4;
+    border-radius: 17px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 560;
+    border: 0;
+    padding: 0;
+    gap: 7px;
+    cursor: pointer;
+    transition:
+        transform 0.22s ease,
+        background-color 0.2s ease,
+        color 0.15s ease;
+}
+.faye-panel button:disabled {
+    cursor: wait;
+    opacity: 0.68;
+}
+.faye-panel button:not(:disabled):active {
+    transform: scale(0.97);
+}
+.faye-panel button:focus-visible,
+.faye-field:focus-within {
+    outline: 2px solid var(--fp-primary);
+    outline-offset: 1px;
+}
+.faye-panel header > button {
+    border-radius: 50%;
+    background: var(--fp-pane);
+    height: 33px;
+    width: 33px;
+}
+.faye-panel .faye-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.faye-panel .faye-buttons {
+    display: flex;
+    gap: 10px;
+    padding-top: 3px;
+}
+.faye-panel .faye-buttons button {
+    flex: 1;
+    border-radius: 999px;
+    padding: 12px 10px;
+    min-height: 45px;
+    background: var(--fp-pane);
+}
+.faye-panel .faye-buttons button.blue {
+    color: white;
+    background: var(--fp-accent);
+}
+.faye-panel .faye-buttons button.danger {
+    color: white;
+    background: #d03f41;
+}
+.faye-panel .faye-buttons :is(.danger, .blue):hover {
+    filter: brightness(1.12);
+}
+.faye-panel button.faye-inline {
+    color: var(--fp-primary);
+    padding: 3px;
+    font-size: 13px;
+}
+.faye-panel .faye-inline:hover {
+    text-decoration: underline;
+}
+.faye-panel .faye-inline svg {
+    width: 15px;
+    height: 15px;
+}
+.faye-panel .faye-note {
+    font-size: 14px;
+    color: var(--fp-detail);
+    line-height: 1.7;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+.faye-panel .faye-row,
+.faye-panel .faye-memory {
+    display: flex;
+    border-radius: 18px;
+    background: var(--fp-pane);
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    padding: 13px 15px;
+    text-align: left;
+}
+.faye-panel .faye-memory {
+    flex-direction: column;
+    align-items: stretch;
+    font-size: 14px;
+}
+.faye-memory progress {
+    width: 100%;
+    height: 8px;
+    accent-color: var(--fp-accent);
+}
+.faye-memory progress.warning {
+    accent-color: var(--fp-warning);
+}
+.faye-memory svg {
+    color: var(--fp-primary);
+}
+.faye-panel .faye-row > span:not(.size-9) {
+    min-width: 0;
+    flex-grow: 1;
+}
+.faye-panel .faye-row :is(small, strong) {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.faye-panel .faye-row > svg:first-child {
+    color: var(--fp-primary);
+    width: 21px;
+    height: 21px;
+}
+.faye-panel .faye-row strong,
+.faye-panel strong {
+    font-weight: 620;
+    line-height: 1.4;
+}
+.faye-panel .faye-row b,
+.faye-panel .faye-memory b {
+    color: var(--fp-primary);
+    font-size: 13px;
+    font-weight: 600;
+    flex: none;
+}
+.faye-panel .faye-row small,
+.faye-panel .faye-memory small {
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 2px;
+    font-weight: 450;
+    color: var(--fp-detail);
+}
+.faye-panel .faye-row small.folder-path {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+.faye-panel .warning {
+    color: var(--fp-warning) !important;
+}
+.faye-field {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+    background: var(--fp-pane);
+    height: 44px;
+    flex: none;
+    padding: 0 15px;
+    border-radius: 24px;
+}
+.faye-panel .faye-field input {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--fp-text);
+    padding: 0;
+    flex: 1;
+    font: inherit;
+    font-size: 15px;
+    outline: none !important;
+    box-shadow: none !important;
+}
+.faye-panel .faye-field input::placeholder {
+    color: var(--fp-detail);
+}
+.faye-panel .faye-results {
+    max-height: min(47vh, 430px);
+    min-height: min(21vh, 132px);
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+    overscroll-behavior: contain;
+    margin: 0 -9px -5px -4px;
+    padding: 3px 3px 5px;
+}
+.faye-panel .faye-result {
+    background: transparent;
+    padding: 11px 13px;
+}
+.faye-panel .faye-tool-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+}
+.faye-tool-grid button {
+    background: var(--fp-pane);
+    padding: 13px 4px;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 13px;
+}
+.faye-tool-grid button svg {
+    color: var(--fp-primary);
+    width: 23px;
+    height: 23px;
+}
+.faye-panel .faye-result.focused,
+.faye-panel
+    :is(
+        button.faye-row,
+        .faye-tool-grid button,
+        header button,
+        .faye-buttons button:not(.danger, .blue)
+    ):hover {
+    background: var(--fp-focus);
+}
+.faye-panel .faye-scene-list {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 9px;
+}
+.faye-scene-list button {
+    flex-direction: column;
+    min-width: 0;
+    gap: 8px;
+    font-size: 12px;
+}
+.faye-scene-list button span {
+    width: 100%;
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.faye-scene-list i {
+    width: 100%;
+    aspect-ratio: 1.18;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    background-position: center;
+    background-size: cover;
+    box-shadow: inset 0 0 0 1px rgb(22 40 60 / 6%);
+}
+.faye-scene-list i svg {
+    stroke-width: 3;
+    color: white;
+    filter: drop-shadow(0 2px 3px rgb(0 0 0 / 58%));
+}
+.faye-scene-list .current i {
+    outline: 2px solid var(--fp-primary);
+    outline-offset: 2px;
+}
+.faye-scene-list .current {
+    color: var(--fp-primary);
+}
+.faye-scene-list button:hover {
+    transform: translateY(-2px);
+}
+.landscape-skies {
+    background-image: linear-gradient(148deg, #ff8558, #ffe2a0 40%, #83d8f2 60%, #0f89c5);
+}
+.landscape-spring {
+    background-image: linear-gradient(138deg, #9dd5ef, #e4f498 42%, #5cba3c 60%, #155744);
+}
+.landscape-island {
+    background-image: linear-gradient(
+        162deg,
+        #3b90f8,
+        #c8eeff 40%,
+        #f9d478 45%,
+        #0ab5ca 68%,
+        #1260ad
+    );
+}
+.landscape-frost {
+    background-image: linear-gradient(143deg, #efffff, #8dbaff 46%, #655bd4 76%, #343889);
+}
+.landscape-wild {
+    background-image: linear-gradient(153deg, #ffe196, #f18d41 44%, #974234 65%, #301e3d);
+}
+.faye-panel .faye-segment {
+    display: flex;
+    padding: 4px;
+    border-radius: 24px;
+    background: var(--fp-pane);
+}
+.faye-segment button {
+    flex: 1;
+    font-size: 13px;
+    min-height: 34px;
+    text-align: center;
+    color: var(--fp-detail);
+}
+.faye-segment button[aria-pressed='true'] {
+    background: var(--fp-accent);
+    color: white;
+}
+.faye-switches {
+    padding: 4px 16px;
+    background: var(--fp-pane);
+    border-radius: 21px;
+}
+.faye-switches button {
+    width: 100%;
+    border-radius: 0;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 11px 0;
+}
+.faye-switches button + button {
+    border-top: 1px solid color-mix(in srgb, var(--fp-detail) 10%, transparent);
+}
+.faye-switches i {
+    width: 43px;
+    height: 25px;
+    padding: 3px;
+    border-radius: 999px;
+    background: rgb(136 148 165 / 52%);
+    transition: background-color 0.2s;
+}
+.faye-switches i::before {
+    content: '';
+    display: block;
+    background: white;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 18%);
+    transition: transform 250ms cubic-bezier(0.19, 0.66, 0.2, 1.18);
+}
+.faye-switches button[aria-checked='true'] i {
+    background: var(--fp-accent);
+}
+.faye-switches button[aria-checked='true'] i::before {
+    transform: translateX(18px);
+}
+@media (max-height: 690px) {
+    dialog.faye-panel {
+        padding: 18px;
+        max-height: calc(100dvh - 42px);
+    }
+    .faye-tool-grid button {
+        padding: 10px 4px;
+        gap: 5px;
+    }
+    .faye-panel .faye-stack {
+        gap: 9px;
+    }
+}

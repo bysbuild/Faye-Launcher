@@ -1,0 +1,502 @@
+/* SPDX-FileCopyrightText: 2026 Faye Launcher contributors */
+/* SPDX-License-Identifier: GPL-3.0-only */
+.faye-homepage {
+    --dock-size: clamp(62px, 9.5vh, 86px);
+    --dock-floor: clamp(18px, 3.9vh, 66px);
+    --crystal: rgb(250 252 255 / 79%);
+    --faye-copy: #122035;
+    --faye-muted: #45526a;
+    --faye-edge: rgb(255 255 255 / 66%);
+    --faye-soft: rgb(26 52 81 / 8%);
+    --faye-filter: blur(36px) saturate(148%);
+    position: absolute;
+    inset: 0;
+    color: var(--faye-copy);
+    pointer-events: none;
+    user-select: none;
+}
+.faye-homepage > * {
+    pointer-events: auto;
+}
+:global(html:is(.dark-mode, .oled-mode) .faye-homepage) {
+    --crystal: rgb(22 28 41 / 76%);
+    --faye-copy: #fff;
+    --faye-muted: #e1e5f1;
+    --faye-edge: rgb(255 255 255 / 21%);
+    --faye-soft: rgb(235 249 255 / 13%);
+}
+.faye-homepage button,
+.faye-homepage a {
+    cursor: pointer;
+    color: inherit;
+    border: 0;
+    text-decoration: none;
+    background: transparent;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: inherit;
+    line-height: 1.35;
+    transition:
+        transform 0.28s var(--faye-spring),
+        background-color 0.2s ease,
+        filter 0.2s ease;
+}
+.faye-homepage button:disabled {
+    opacity: 0.7;
+    cursor: progress;
+}
+.faye-homepage :is(button:not(:disabled), a):active {
+    transform: scale(0.953);
+    transition-duration: 80ms;
+}
+.faye-clock {
+    position: absolute;
+    left: var(--faye-inset);
+    top: clamp(22px, 5.6vh, 88px);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    width: fit-content;
+    font-variant-numeric: tabular-nums;
+    text-shadow:
+        0 2px 28px rgb(5 15 40 / 20%),
+        0 1px 4px rgb(5 15 40 / 10%);
+    animation: faye-arrive 0.54s var(--faye-spring) both;
+}
+.faye-clock time {
+    line-height: 1.02;
+    font-size: clamp(62px, min(8.4vw, 12vh), 164px);
+    font-weight: 330;
+    font-family: 'Segoe UI Variable Display', 'Segoe UI Light', 'Segoe UI', sans-serif;
+    letter-spacing: -0.052em;
+    margin-left: -0.055em;
+}
+.faye-clock span {
+    margin: 6px 0 0 3px;
+    font-size: clamp(16px, 2.25vh, 23px);
+    line-height: 1.38;
+    font-weight: 520;
+    letter-spacing: 0.045em;
+}
+.launch-glass,
+.faye-dock {
+    position: absolute;
+    background: var(--crystal);
+    box-shadow:
+        inset 0 1px 1px rgb(255 255 255 / 22%),
+        0 9px 35px rgb(14 32 58 / 12%),
+        0 1px 4px rgb(20 40 57 / 7%);
+    backdrop-filter: var(--faye-filter);
+    border: 1px solid var(--faye-edge);
+    animation: faye-arrive 0.5s var(--faye-spring) both;
+}
+.launch-glass {
+    --pad: clamp(20px, 2.07vw, 32px);
+    left: var(--faye-inset);
+    bottom: calc(var(--dock-floor) + var(--dock-size) + clamp(24px, 5.3vh, 92px));
+    width: clamp(318px, 29vw, 425px);
+    border-radius: clamp(29px, 2.65vw, 40px);
+    padding: calc(var(--pad) - 3px) var(--pad) calc(var(--pad) - 12px);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(14px, 2.5vh, 30px);
+    animation-delay: 0.03s;
+}
+.launch-head,
+.edition {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 7px;
+}
+.edition {
+    color: var(--faye-muted);
+    font-size: 14px;
+    font-weight: 640;
+    letter-spacing: -0.02em;
+}
+.edition svg {
+    width: 19px;
+    height: 19px;
+}
+.launch-head .launch-small {
+    border-radius: 50%;
+    background: var(--faye-soft);
+    width: 30px;
+    height: 30px;
+    margin: -5px -3px;
+}
+.launch-glass .launch-game {
+    gap: 12px;
+    text-align: left;
+    justify-content: flex-start;
+    border-radius: 16px;
+}
+.launch-glass .launch-game > svg:last-child {
+    margin-left: auto;
+    flex: none;
+}
+.launch-glass .launch-game > :first-child {
+    flex: none;
+    height: 50px;
+    width: 50px;
+}
+.launch-name {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+.launch-name h1,
+.launch-name strong {
+    margin: 0;
+    font-size: clamp(26px, 2.3vw, 36px);
+    line-height: 1.25;
+    letter-spacing: -0.035em;
+    font-weight: 720;
+    color: inherit;
+}
+.launch-name strong,
+.launch-name span {
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+}
+.launch-name strong {
+    font-size: clamp(21px, 1.72vw, 28px);
+}
+.launch-name span {
+    color: var(--faye-muted);
+    line-height: 1.5;
+    font-size: clamp(13px, 1vw, 15px);
+    font-weight: 470;
+}
+.launch-glass .launch-primary {
+    background: var(--faye-accent);
+    color: #fff;
+    font-size: clamp(17px, 1.4vw, 21px);
+    margin-top: 2px;
+    height: clamp(48px, 6.9vh, 62px);
+    border-radius: 999px;
+    font-weight: 650;
+    gap: 9px;
+    box-shadow:
+        inset 0 1px 1px rgb(255 255 255 / 17%),
+        0 5px 16px color-mix(in srgb, var(--faye-accent) 25%, transparent);
+}
+.launch-glass .launch-primary.stopping {
+    background: #c33642;
+}
+.launch-primary svg {
+    width: 21px;
+    height: 21px;
+    stroke-width: 2.2;
+}
+.launch-primary .play-symbol {
+    fill: currentColor;
+}
+.launch-glass .launch-primary:not(:disabled):hover {
+    filter: brightness(1.1);
+    transform: scale(1.015);
+}
+.launch-links {
+    margin: -9px -8px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.launch-links button {
+    gap: 7px;
+    flex: 1;
+    padding: 9px 2px;
+    border-radius: 16px;
+    font-weight: 560;
+    font-size: clamp(13px, 1.035vw, 15px);
+}
+.launch-links button svg {
+    width: 17px;
+    height: 17px;
+    flex: none;
+}
+.launch-links i {
+    width: 1px;
+    height: 15px;
+    background: currentColor;
+    opacity: 0.18;
+}
+.launch-links button:hover,
+.launch-head .launch-small:hover {
+    background: var(--faye-soft);
+}
+.launch-game:hover {
+    opacity: 0.75;
+}
+.faye-dock {
+    height: var(--dock-size);
+    left: 50%;
+    translate: -50% 0;
+    bottom: var(--dock-floor);
+    border-radius: 999px;
+    display: flex;
+    padding: 6px;
+    gap: clamp(3px, 0.45vw, 10px);
+    animation-delay: 0.07s;
+}
+.faye-dock a,
+.faye-dock button {
+    flex-direction: column;
+    width: clamp(62px, 5.7vw, 94px);
+    gap: 3px;
+    font-weight: 600;
+    font-size: clamp(11px, 1.46vh, 14px);
+    line-height: 1.35;
+    border-radius: 999px;
+}
+.faye-dock a.router-link-exact-active {
+    background: var(--faye-accent);
+    box-shadow:
+        inset 0 1px 1px rgb(255 255 255 / 20%),
+        0 4px 14px color-mix(in srgb, var(--faye-accent) 24%, transparent);
+    color: #fff;
+}
+.faye-dock :is(button, a:not(.router-link-exact-active)):hover {
+    background: var(--faye-soft);
+    transform: translateY(-2px);
+}
+.faye-dock svg {
+    width: clamp(21px, 2.84vh, 28px);
+    height: clamp(21px, 2.84vh, 28px);
+    transition: transform 0.34s var(--faye-spring);
+}
+.faye-dock :is(button, a):hover svg {
+    transform: scale(1.11);
+}
+.scenery-tools {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    bottom: calc(var(--dock-floor) + var(--dock-size) / 2);
+    translate: 0 50%;
+    right: clamp(20px, 2.6vw, 54px);
+    gap: 7px;
+    color: white;
+}
+.scenery-tools button {
+    background: var(--faye-bar);
+    border: 1px solid var(--faye-line);
+    backdrop-filter: blur(24px) saturate(150%);
+    font-size: 13px;
+    font-weight: 540;
+    height: 38px;
+    border-radius: 22px;
+    gap: 7px;
+    min-width: 38px;
+}
+.scenery-tools button:has(span) {
+    padding: 0 14px;
+}
+.scenery-tools button:hover {
+    background: rgb(12 27 48 / 51%);
+}
+.scenery-tools button svg {
+    width: 17px;
+    height: 17px;
+}
+.faye-homepage .faye-restore {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: zoom-out;
+}
+@media (max-width: 900px), (max-height: 585px) {
+    .launch-glass {
+        --pad: 18px;
+        width: 306px;
+        gap: 13px;
+    }
+    .scenery-tools span {
+        display: none;
+    }
+    .scenery-tools button:has(span) {
+        padding: 0;
+    }
+    .faye-clock {
+        top: 18px;
+    }
+    .launch-glass .launch-primary {
+        height: 44px;
+    }
+    .faye-dock {
+        gap: 2px;
+    }
+    .faye-dock a,
+    .faye-dock button {
+        width: 54px;
+    }
+}
+@media (max-height: 520px) {
+    .faye-clock {
+        flex-direction: row;
+        align-items: baseline;
+        gap: 12px;
+        top: 12px;
+    }
+    .faye-clock time {
+        font-size: 40px;
+    }
+    .launch-glass {
+        bottom: calc(var(--dock-floor) + var(--dock-size) + 14px);
+    }
+}
+@media (max-height: 434px) {
+    .faye-clock {
+        display: none;
+    }
+}
+@media (max-width: 610px) {
+    .scenery-tools {
+        top: 0;
+        bottom: auto;
+        translate: none;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .faye-homepage * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+@keyframes faye-arrive {
+    from {
+        opacity: 0;
+        transform: translateY(13px) scale(0.975);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.launch-column {
+    display: contents;
+}
+.launch-start {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+.launch-start .launch-name {
+    gap: 2px;
+}
+.launch-start .launch-name h1 {
+    font-size: clamp(22px, 1.8vw, 28px);
+    letter-spacing: -0.045em;
+}
+.launch-start .launch-name span {
+    font-size: 14px;
+    font-weight: 510;
+}
+.faye-box {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    flex: none;
+    border-radius: 17px;
+    background: linear-gradient(
+        148deg,
+        color-mix(in srgb, var(--faye-accent) 56%, white),
+        var(--faye-accent)
+    );
+    color: white;
+    box-shadow:
+        0 4px 14px color-mix(in srgb, var(--faye-accent) 20%, transparent),
+        inset 0 1px 1px rgb(255 255 255 / 52%);
+}
+.faye-box svg {
+    width: 29px;
+    height: 29px;
+}
+.faye-homepage.compact .launch-column {
+    position: absolute;
+    left: var(--faye-inset);
+    top: 43%;
+    translate: 0 -50%;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(32px, 6.3vh, 84px);
+    pointer-events: none;
+}
+.compact .launch-column > * {
+    position: static;
+    pointer-events: auto;
+}
+.compact .launch-glass {
+    --pad: clamp(20px, 1.82vw, 28px);
+    width: clamp(308px, 27.3vw, 398px);
+    gap: clamp(15px, 2.6vh, 25px);
+    border-radius: clamp(28px, 2.6vw, 36px);
+    padding: var(--pad) var(--pad) calc(var(--pad) - 11px);
+}
+.compact .launch-links {
+    margin-top: -10px;
+}
+.compact .launch-glass .launch-primary {
+    margin-top: 0;
+}
+.compact .faye-clock {
+    margin-left: 3px;
+}
+.compact .faye-clock time {
+    font-size: clamp(58px, min(8.5vw, 12.3vh), 138px);
+}
+.compact .faye-clock span {
+    font-size: clamp(16px, 2.35vh, 22px);
+    letter-spacing: 0.035em;
+}
+.compact .scenery-tools button {
+    width: 42px;
+    height: 42px;
+}
+.compact .scenery-tools button:has(span) {
+    width: auto;
+}
+.compact .scenery-tools button svg {
+    width: 20px;
+    height: 20px;
+}
+.compact .faye-dock {
+    height: clamp(65px, 9.2vh, 80px);
+    padding: 6px;
+    gap: clamp(2px, 0.45vw, 8px);
+}
+.compact .faye-dock a,
+.compact .faye-dock button {
+    width: clamp(58px, 5.4vw, 88px);
+}
+@media (max-height: 630px) {
+    .faye-homepage.compact .launch-column {
+        top: 41%;
+        gap: 25px;
+    }
+    .compact .launch-glass {
+        gap: 12px;
+    }
+    .compact .launch-glass .launch-primary {
+        height: 44px;
+    }
+    .compact .faye-clock time {
+        font-size: 64px;
+    }
+}
+@media (max-height: 510px) {
+    .compact .faye-clock time {
+        font-size: 40px;
+    }
+    .faye-homepage.compact .launch-column {
+        gap: 14px;
+    }
+}
