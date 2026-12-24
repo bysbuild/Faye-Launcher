@@ -167,6 +167,7 @@
             <div class="flex max-w-md flex-col gap-1.5">
                 <StyledInput
                     v-model="form.seed"
+                    :aria-label="formatMessage(messages.seedSection)"
                     autocomplete="off"
                     :spellcheck="false"
                     input-class="font-mono"

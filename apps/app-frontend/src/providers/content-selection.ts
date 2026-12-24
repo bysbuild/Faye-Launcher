@@ -113,6 +113,8 @@ export function createContentSelection({
     const progress = ref({ completed: 0, total: 0 })
     const errorKeys = ref<Set<string>>(new Set())
     const jobIdsByKey = ref<Map<string, string>>(new Map())
+    const releaseByJob = ref(new Map<string, string>())
+    const presentReleases = ref(new Map<string, string>())
     const installedIdentityCache = new Map<string, ContentIdentity[]>()
     const installedIdentityKeys = ref<Set<string>>(new Set())
     const installedIdentitySlugs = ref<Set<string>>(new Set())
@@ -196,6 +198,7 @@ export function createContentSelection({
             installedIdentityRequests.clear()
             staleInstalledIdentities.clear()
             installedContentKeys.clear()
+            presentReleases.value.clear()
             installedIdentityKeys.value = new Set()
             installedIdentitySlugs.value = new Set()
         }
@@ -213,6 +216,7 @@ export function createContentSelection({
             installedIdentityRequests.clear()
             staleInstalledIdentities.clear()
             installedContentKeys.clear()
+            presentReleases.value.clear()
             installedIdentityKeys.value = new Set()
             installedIdentitySlugs.value = new Set()
         }
@@ -267,6 +271,21 @@ export function createContentSelection({
             if (!canCommit()) return latestInstalledIdentities(instance)
             // Keep the last successful evidence and retry on the next lookup.
             return installedIdentityCache.get(instance.id) ?? []
+        }
+        if (canCommit()) {
+            // Only confirm an installed row from the current, materialized local file.
+            const releases = new Map<string, string>()
+            for (const item of snapshot.items) {
+                if (item.materializationState !== 'present') continue
+                const origin = item.artifactRef?.release
+                if (origin?.releaseId && origin.project?.source && origin.project.projectId) {
+                    releases.set(
+                        selectedItemKey(origin.project.source, origin.project.projectId),
+                        origin.releaseId,
+                    )
+                }
+            }
+            presentReleases.value = releases
         }
         const unresolvedInputs = contentIdentityInputsFromSnapshot(snapshot.items)
         const modrinthIds = unresolvedInputs
@@ -349,6 +368,7 @@ export function createContentSelection({
 
     async function refreshInstalledIdentities() {
         if (!targetInstance.value) {
+            presentReleases.value.clear()
             installedIdentityKeys.value = new Set()
             installedIdentitySlugs.value = new Set()
             return
@@ -544,6 +564,25 @@ export function createContentSelection({
         return items.value.has(key)
     }
 
+    function recordFileJob(instanceId: string, key: string, releaseId: string, jobId: string) {
+        const job = downloadManager.jobs.value.find((candidate) => candidate.job_id === jobId)
+        if (job && !activeJobStatuses.has(job.status)) {
+            if (instanceId === targetInstance.value?.id)
+                void refreshInstalledIdentities().catch(handleError)
+            return
+        }
+        releaseByJob.value.set(jobId, releaseId)
+        jobIdsByKey.value.set(installJobKey(instanceId, key), jobId)
+    }
+    function queuedFile(instanceId: string, key: string) {
+        const jobId = jobIdsByKey.value.get(installJobKey(instanceId, key))
+        return jobId ? (releaseByJob.value.get(jobId) ?? null) : null
+    }
+    function installedFile(instanceId: string, key: string) {
+        return instanceId === targetInstance.value?.id
+            ? (presentReleases.value.get(key) ?? null)
+            : null
+    }
     function isInstalling(key: string) {
         const instanceId = targetInstance.value?.id
         if (!instanceId) return false
@@ -714,7 +753,12 @@ export function createContentSelection({
             const terminalJobIds = new Set(
                 jobs.filter((job) => !activeJobStatuses.has(job.status)).map((job) => job.job_id),
             )
+            for (const job of previousJobs ?? []) {
+                if (!jobs.some((current) => current.job_id === job.job_id))
+                    terminalJobIds.add(job.job_id)
+            }
             if (!terminalJobIds.size) return
+            for (const id of terminalJobIds) releaseByJob.value.delete(id)
             let next: Map<string, string> | undefined
             for (const [key, jobId] of jobIdsByKey.value) {
                 if (!terminalJobIds.has(jobId)) continue
@@ -749,6 +793,9 @@ export function createContentSelection({
             )
         },
         isInstalling,
+        recordFileJob,
+        queuedFile,
+        installedFile,
         installSelected,
         setResourceInstallPreview(modal) {
             resourcePreview = modal

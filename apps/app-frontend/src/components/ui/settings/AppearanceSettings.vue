@@ -1273,6 +1273,7 @@ watch(
                         <Slider
                             id="home-widget-background-opacity"
                             v-model="settings.home_widget_background_opacity"
+                            :aria-label="formatMessage(messages.homeWidgetBackgroundOpacityTitle)"
                             :min="0"
                             :max="100"
                             :step="5"
@@ -1339,6 +1340,7 @@ watch(
                         <Slider
                             id="sidebar-instance-count"
                             v-model="settings.sidebar_instance_count"
+                            :aria-label="formatMessage(messages.sidebarInstanceCountTitle)"
                             :min="0"
                             :max="50"
                             :step="1"
@@ -1637,6 +1639,7 @@ watch(
                 <template #control>
                     <Toggle
                         id="auto-install-dependencies"
+                        :aria-label="formatMessage(messages.autoInstallDependenciesTitle)"
                         :model-value="themeStore.getFeatureFlag(autoInstallDependenciesFlag)"
                         @update:model-value="
                             (value) => {
@@ -1659,6 +1662,7 @@ watch(
                 }}</template>
                 <template #control>
                     <Toggle
+                        :aria-label="formatMessage(messages.unknownPackWarningTitle)"
                         :model-value="!themeStore.getFeatureFlag(skipUnknownPackWarningFlag)"
                         @update:model-value="
                             (e) => {
@@ -1684,6 +1688,7 @@ watch(
                 </template>
                 <template #control>
                     <Toggle
+                        :aria-label="formatMessage(messages.skipNonEssentialWarningsTitle)"
                         :model-value="themeStore.getFeatureFlag(skipNonEssentialWarningsFlag)"
                         @update:model-value="
                             () => {

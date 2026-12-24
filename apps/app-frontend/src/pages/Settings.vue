@@ -608,6 +608,8 @@ const pageTitle: MessageDescriptor = settingsPageTitle
                                     ? 'text-brand'
                                     : 'text-[var(--color-text-tertiary)]'
                             "
+                            :aria-label="ft('developerSwitch')"
+                            :aria-pressed="themeStore.devMode"
                             @click="toggleDeveloperMode"
                         >
                             <img

@@ -273,6 +273,7 @@
                             </Button>
                             <Button
                                 v-tooltip="formatMessage(messages.instanceSettings)"
+                                :aria-label="formatMessage(messages.instanceSettings)"
                                 size="xl"
                                 circular
                                 icon-only

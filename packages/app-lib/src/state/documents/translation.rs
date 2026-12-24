@@ -487,7 +487,18 @@ mod tests {
             .map(String::as_str)
             .collect::<Vec<_>>();
         keys.sort_unstable();
-        assert_eq!(keys, ["deepl_api_key", "provider", "target_language"]);
+        // Legacy settings must keep an explicit opt-out even though a new
+        // installation now enables the public translation provider by default.
+        assert_eq!(
+            keys,
+            [
+                "auto_translate",
+                "deepl_api_key",
+                "provider",
+                "target_language"
+            ]
+        );
+        assert_eq!(stored["data"]["auto_translate"], false);
         assert_eq!(stored["data"]["provider"], "google");
 
         let document = read(&documents).await.unwrap();

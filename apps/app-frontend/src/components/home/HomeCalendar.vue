@@ -642,6 +642,7 @@ watch(instanceRevision, async () => {
             <div
                 class="home-heat-week"
                 role="grid"
+                data-tooltip-group
                 :aria-label="formatMessage(messages.calendar)"
                 @keydown="moveFocus"
             >
@@ -692,6 +693,7 @@ watch(instanceRevision, async () => {
                     class="home-heat-month home-heat-fade"
                     :style="{ '--home-heat-cell': `${monthCell}px` }"
                     role="grid"
+                    data-tooltip-group
                     :aria-label="formatMessage(messages.calendar)"
                     @keydown="moveFocus"
                 >
@@ -883,6 +885,7 @@ watch(instanceRevision, async () => {
                             :key="rangeEndKey"
                             class="home-heat-band home-heat-fade"
                             role="grid"
+                            data-tooltip-group
                             :aria-label="formatMessage(messages.calendar)"
                             :style="{
                                 gridTemplateColumns: `repeat(${bandWeeks.length}, var(--home-heat-cell))`,

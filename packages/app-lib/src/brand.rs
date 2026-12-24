@@ -3,7 +3,7 @@
 
 pub const PRODUCT_NAME: &str = "Faye Launcher";
 pub const SHORT_PRODUCT_NAME: &str = "Faye";
-pub const WEBSITE: &str = "https://github.com/Axolotl-Launcher/Axolotl/tree/v1.11.6";
+pub const WEBSITE: &str = "https://bysbuild.github.io/Faye-Launcher/";
 pub const BUNDLE_IDENTIFIER: &str = "local.faye.launcher";
 pub const DEEP_LINK_SCHEME: &str = "fayelauncher";
 
@@ -196,7 +196,10 @@ mod tests {
 
         assert_eq!(
             identifier,
-            format!("local.faye.launcher-{}", "a".repeat(MAX_DATA_DIR_SUFFIX_LEN))
+            format!(
+                "local.faye.launcher-{}",
+                "a".repeat(MAX_DATA_DIR_SUFFIX_LEN)
+            )
         );
     }
 }

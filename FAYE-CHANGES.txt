@@ -1,11 +1,11 @@
-Faye Launcher / Windows x64 portable / 2026-12-23
+Faye Launcher / Windows x64 portable / 2026-12-24
 Modified from Axolotl Launcher v1.11.6 at 896117e2e92e22a807bd809aa15a8e2e14c5ae7e.
 Original desktop work by Rinth, Inc. and Modrinth contributors.
 Axolotl modifications (c) 2026 Garbage Human Studio, developed by Mystic Stars.
 Faye modifications (c) 2026 Faye Launcher contributors. GPL-3.0-only.
 Preserve upstream notices. See FAYE.md, COPYING.md and apps/app/LICENSE.
 
-All entries below are modified (M) or added (A) on 2026-12-23.
+All entries below are modified (M) or added (A) on 2026-12-23 or 2026-12-24.
 
 M	Cargo.lock
 A	FAYE-CHANGES.txt
@@ -24,6 +24,7 @@ A	apps/app-frontend/src/components/faye/FayeAbout.vue
 A	apps/app-frontend/src/components/faye/FayeBackdrop.vue
 A	apps/app-frontend/src/components/faye/FayeCheck.vue
 A	apps/app-frontend/src/components/faye/FayeContextHeading.vue
+A	apps/app-frontend/src/components/faye/FayeFileHeader.vue
 A	apps/app-frontend/src/components/faye/FayeHome.vue
 A	apps/app-frontend/src/components/faye/FayeLibraryHero.vue
 A	apps/app-frontend/src/components/faye/FayeLink.vue
@@ -31,12 +32,15 @@ A	apps/app-frontend/src/components/faye/FayeLooks.vue
 A	apps/app-frontend/src/components/faye/FayeMapHub.vue
 A	apps/app-frontend/src/components/faye/FayeNavigation.vue
 A	apps/app-frontend/src/components/faye/FayePanel.vue
+A	apps/app-frontend/src/components/faye/FayeProjectFiles.vue
 A	apps/app-frontend/src/components/faye/FayeToolIdentity.vue
 A	apps/app-frontend/src/components/faye/FayeUpdates.vue
 A	apps/app-frontend/src/components/faye/FayeWorldList.vue
 A	apps/app-frontend/src/components/faye/curseforge.ts
 A	apps/app-frontend/src/components/faye/discovery.test.ts
 A	apps/app-frontend/src/components/faye/discovery.ts
+A	apps/app-frontend/src/components/faye/discoveryRequests.test.ts
+A	apps/app-frontend/src/components/faye/discoveryRequests.ts
 A	apps/app-frontend/src/components/faye/experience.test.ts
 A	apps/app-frontend/src/components/faye/experience.ts
 A	apps/app-frontend/src/components/faye/home.css
@@ -46,9 +50,14 @@ A	apps/app-frontend/src/components/faye/model.test.ts
 A	apps/app-frontend/src/components/faye/model.ts
 A	apps/app-frontend/src/components/faye/pages.css
 A	apps/app-frontend/src/components/faye/panel.css
+A	apps/app-frontend/src/components/faye/projectFiles.test.ts
+A	apps/app-frontend/src/components/faye/projectFiles.ts
+A	apps/app-frontend/src/components/faye/quickFile.test.ts
+A	apps/app-frontend/src/components/faye/quickFile.ts
 A	apps/app-frontend/src/components/faye/shell.css
 A	apps/app-frontend/src/components/faye/tool-layout.ts
 A	apps/app-frontend/src/components/faye/use-creation.ts
+M	apps/app-frontend/src/components/home/HomeCalendar.visual.spec.ts
 M	apps/app-frontend/src/components/home/HomeCalendar.vue
 M	apps/app-frontend/src/components/lab/recipe-generator/RecipeGeneratorCopyrightModal.vue
 M	apps/app-frontend/src/components/lab/seed-map/SeedMapCopyrightModal.vue
@@ -61,15 +70,19 @@ M	apps/app-frontend/src/components/ui/AccountsCard.vue
 M	apps/app-frontend/src/components/ui/AppActionBar.vue
 M	apps/app-frontend/src/components/ui/AppTitlebar.vue
 M	apps/app-frontend/src/components/ui/AxolotlLogo.vue
+M	apps/app-frontend/src/components/ui/DownloadCenterButton.vue
 M	apps/app-frontend/src/components/ui/ErrorModal.vue
+M	apps/app-frontend/src/components/ui/Instance.vue
 M	apps/app-frontend/src/components/ui/JavaSelector.visual.spec.ts
 M	apps/app-frontend/src/components/ui/MinecraftLoginModal.vue
 M	apps/app-frontend/src/components/ui/NavRail.visual.spec.ts
+M	apps/app-frontend/src/components/ui/ResourceOperationPreviewModal.vue
 M	apps/app-frontend/src/components/ui/SplashScreen.visual.spec.ts
 M	apps/app-frontend/src/components/ui/SplashScreen.vue
 M	apps/app-frontend/src/components/ui/announcement/UpdateAnnouncementContent.vue
 M	apps/app-frontend/src/components/ui/instance/InstancePickerList.vue
 M	apps/app-frontend/src/components/ui/instance_settings/GeneralSettings.vue
+M	apps/app-frontend/src/components/ui/library/InstanceGroup.vue
 M	apps/app-frontend/src/components/ui/minecraft-auth-error-modal/minecraft-auth-errors-zh.ts
 M	apps/app-frontend/src/components/ui/minecraft-auth-error-modal/minecraft-auth-errors.ts
 M	apps/app-frontend/src/components/ui/modal/ModpackInstallModal.visual.spec.ts
@@ -82,7 +95,10 @@ M	apps/app-frontend/src/components/ui/screenshots-page/toolbar.vue
 M	apps/app-frontend/src/components/ui/settings/AboutSettings.vue
 M	apps/app-frontend/src/components/ui/settings/AppearanceSettings.vue
 M	apps/app-frontend/src/components/ui/settings/BackupRepositorySettings.vue
+M	apps/app-frontend/src/components/ui/settings/DefaultInstanceSettings.vue
 M	apps/app-frontend/src/components/ui/settings/FeatureFlagSettings.vue
+M	apps/app-frontend/src/components/ui/settings/KeybindSettings.vue
+M	apps/app-frontend/src/components/ui/settings/LogsSettings.vue
 M	apps/app-frontend/src/components/ui/settings/PrivacySettings.vue
 M	apps/app-frontend/src/components/ui/settings/ResourceManagementSettings.vue
 M	apps/app-frontend/src/components/ui/settings/SettingsExportSection.vue
@@ -91,11 +107,17 @@ M	apps/app-frontend/src/components/ui/settings/settings-registry.ts
 M	apps/app-frontend/src/components/ui/settings/settings-search-index.ts
 M	apps/app-frontend/src/components/ui/settings/settings-search.test.ts
 M	apps/app-frontend/src/components/ui/settings/storage/storageMessages.ts
+M	apps/app-frontend/src/components/ui/world/WorldItem.visual.spec.ts
+M	apps/app-frontend/src/components/ui/world/WorldItem.vue
 M	apps/app-frontend/src/composables/browse/use-search-result-translation.ts
 M	apps/app-frontend/src/composables/browse/use-search-result-translation.visual.spec.ts
 M	apps/app-frontend/src/config.ts
+M	apps/app-frontend/src/helpers/install-progress.test.ts
+M	apps/app-frontend/src/helpers/install-progress.ts
 M	apps/app-frontend/src/helpers/logs.js
 M	apps/app-frontend/src/helpers/project-install-filters.ts
+M	apps/app-frontend/src/helpers/resource-search-pages.ts
+M	apps/app-frontend/src/helpers/resources.ts
 M	apps/app-frontend/src/helpers/settings.ts
 M	apps/app-frontend/src/helpers/translation.ts
 M	apps/app-frontend/src/helpers/utils.js
@@ -163,12 +185,20 @@ M	apps/app-frontend/src/pages/instance/upgrade/UpgradeShell.vue
 M	apps/app-frontend/src/pages/library/Index.vue
 M	apps/app-frontend/src/pages/library/Modpacks.vue
 M	apps/app-frontend/src/pages/library/Servers.vue
+M	apps/app-frontend/src/pages/project/CurseForge.visual.spec.ts
 M	apps/app-frontend/src/pages/project/CurseForge.vue
+M	apps/app-frontend/src/pages/project/Index.visual.spec.ts
 M	apps/app-frontend/src/pages/project/Index.vue
+M	apps/app-frontend/src/pages/project/Version.vue
+M	apps/app-frontend/src/pages/project/Versions.vue
 M	apps/app-frontend/src/pages/skins-loading.visual.spec.ts
+M	apps/app-frontend/src/providers/content-install-types.ts
+M	apps/app-frontend/src/providers/content-install.ts
 M	apps/app-frontend/src/providers/content-install.visual.spec.ts
+M	apps/app-frontend/src/providers/content-selection-types.ts
 M	apps/app-frontend/src/providers/content-selection.ts
 M	apps/app-frontend/src/providers/content-selection.visual.spec.ts
+M	apps/app-frontend/src/routes/discover.ts
 M	apps/app-frontend/tsconfig.app.json
 M	apps/app/Cargo.toml
 M	apps/app/build.rs
@@ -183,6 +213,7 @@ M	apps/app/permissions/default.toml
 M	apps/app/src/api/auth.rs
 M	apps/app/src/api/mcp/service.rs
 M	apps/app/src/api/observability_mcp/service.rs
+M	apps/app/src/api/resources.rs
 M	apps/app/src/api/schematic_preview.rs
 M	apps/app/src/api/shortcuts/mod.rs
 M	apps/app/src/api/tools/backend/launcher_system.rs
@@ -194,26 +225,48 @@ M	apps/app/src/portable.rs
 M	apps/app/src/seed_map/bridge.rs
 M	apps/app/tauri.conf.json
 M	packages/app-lib/src/api/ai.rs
+M	packages/app-lib/src/api/curseforge/selection/downloads.rs
+M	packages/app-lib/src/api/curseforge/verify/download.rs
 M	packages/app-lib/src/api/handler.rs
 M	packages/app-lib/src/api/logs.rs
 M	packages/app-lib/src/api/minecraft_skins/offline.rs
 M	packages/app-lib/src/api/translation.rs
 M	packages/app-lib/src/brand.rs
 M	packages/app-lib/src/launcher/mod.rs
+M	packages/app-lib/src/resources/cache/mod.rs
+M	packages/app-lib/src/resources/execution.rs
+M	packages/app-lib/src/resources/execution_tests.rs
+M	packages/app-lib/src/resources/plans/artifact_metadata.rs
+M	packages/app-lib/src/resources/search.rs
+M	packages/app-lib/src/resources/service.rs
+M	packages/app-lib/src/resources/tests.rs
+M	packages/app-lib/src/scheduler/reconcile.rs
 M	packages/app-lib/src/state/documents/settings.rs
 M	packages/app-lib/src/state/documents/translation.rs
 M	packages/app-lib/src/state/minecraft_auth.rs
 M	packages/app-lib/src/state/mod.rs
 M	packages/app-lib/src/state/settings.rs
+M	packages/app-lib/src/state/store/recovery_mode.rs
 M	packages/app-lib/src/telemetry.rs
 M	packages/app-lib/src/util/download/constants.rs
+M	packages/app-lib/src/util/download/native_request.rs
+M	packages/app-lib/src/util/fetch/native.rs
+M	packages/app-lib/src/util/fetch/segmented.rs
+M	packages/app-lib/src/util/fetch/tail.rs
+M	packages/ui/src/components/base/Slider.vue
 M	packages/ui/src/components/base/StyledInput.vue
 M	packages/ui/src/components/flows/creation-flow-modal/components/CustomSetupStage.vue
 M	packages/ui/src/components/flows/creation-flow-modal/components/GameDirectoryPicker.vue
 M	packages/ui/src/components/flows/creation-flow-modal/components/ImportInstanceStage.vue
+M	packages/ui/src/components/search/SearchFilterOption.vue
+M	packages/ui/src/components/skin/SkinLikeTextButton.vue
+M	packages/ui/src/layouts/shared/browse-tab/composables/use-browse-search.ts
+M	packages/ui/src/layouts/shared/files-tab/components/FileTableHeader.vue
+M	packages/ui/src/layouts/shared/files-tab/components/FileTableRow.vue
 M	packages/ui/src/locales/en-US/index.json
 M	packages/ui/src/locales/zh-CN/index.json
 M	packages/ui/src/locales/zh-TW/index.json
+M	packages/ui/src/utils/search.ts
 M	scripts/axolotl/sync-blockbench-skin-editor.mjs
 A	scripts/faye/brand.mjs
 A	scripts/faye/build-portable.ps1

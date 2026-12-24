@@ -197,6 +197,7 @@ async function updateDiscordRpc(value: boolean) {
                 <template #control>
                     <Toggle
                         id="privacy-discord-rpc"
+                        aria-labelledby="settings-target-privacy-discord-rpc"
                         :model-value="privacy.discord_rpc"
                         :disabled="discordSaving"
                         @update:model-value="(value) => updateDiscordRpc(!!value)"
@@ -230,6 +231,7 @@ async function updateDiscordRpc(value: boolean) {
                 <template #control>
                     <Toggle
                         id="privacy-external-scheme"
+                        aria-labelledby="settings-target-privacy-external-scheme"
                         :model-value="allowExternalScheme"
                         :disabled="schemeSaving"
                         @update:model-value="(value) => updateExternalScheme(!!value)"
@@ -254,6 +256,7 @@ async function updateDiscordRpc(value: boolean) {
                 <template #control>
                     <Toggle
                         id="privacy-privileged-scheme"
+                        aria-labelledby="settings-target-privacy-privileged-scheme"
                         :model-value="allowPrivilegedScheme"
                         :disabled="privilegedSaving"
                         @update:model-value="(value) => updatePrivilegedScheme(!!value)"

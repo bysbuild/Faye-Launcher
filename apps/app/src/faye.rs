@@ -182,7 +182,10 @@ impl Picture {
             .https_only(true)
             .redirect(reqwest::redirect::Policy::limited(3))
             .connect_timeout(Duration::from_secs(10))
-            .timeout(Duration::from_secs(60))
+            // The official spring archive is 19 MB. Allow a slow but active
+            // transfer, while releasing a stalled download slot promptly.
+            .read_timeout(Duration::from_secs(20))
+            .timeout(Duration::from_secs(300))
             .build()
             .map_err(|_| "network")?;
         let mut response = client

@@ -1,6 +1,6 @@
 # Faye Launcher · ColorOS 17 全界面版 · Windows x64 便携版
 
-**2026 年 12 月 23 日修改** · GPL-3.0-only · 独立、非官方桌面分支 · 不附带担保
+**2026 年 12 月 23–24 日修改** · GPL-3.0-only · 独立、非官方桌面分支 · 不附带担保
 
 以 [Axolotl Launcher v1.11.6](https://github.com/Axolotl-Launcher/Axolotl/tree/v1.11.6) 为基准，保留上游许可、署名与历史 README。程序的版本字段继承 1.11.6。项目标识为 `local.faye.launcher`。文件变更逐项列在 [FAYE-CHANGES.txt](FAYE-CHANGES.txt)。
 
@@ -21,13 +21,20 @@
 - 对应改动主要在 `apps/app-frontend/src/App.vue`、`components/ui/AppTitlebar.vue`、`components/faye`、各页面与共享组件、`packages/ui` 和 `scripts/axolotl/sync-blockbench-skin-editor.mjs`。前端相对路径以 `apps/app-frontend/src` 为起点。
 - 实例管理按当前语言显示游玩时间。升级方案缺失或失效时，等待路由回到可用步骤后再显示对应控件，避免在页面切换期间读取空方案。保留从下载记录查看进度和结果的路径。
 - 发现页按资源类型与实例保留当前会话的搜索内容。资源包默认跟随启动页的完整实例，手动改选、安装清单以及明确指定的目标优先。未指定资源包版本时由安装器匹配游戏版本。
+- 发现页把筛选资料与首屏结果分开加载。Modrinth 的无筛选热门整合包、资源包优先走轻量搜索。会话内复用近期查询和筛选项，匹配的首屏本地缓存可先展示再刷新。手动刷新绕过近期结果。
+- 默认先列出可下载文件。保留版本说明、截图与作者信息，依照启动目标筛选文件，同一版本号下的不同发布项分别显示。只有安装计划能确认来源、实例、文件、完整性和兼容性，且没有依赖、冲突、覆盖或授权提示的单项安装才直接排队。其他项目保留依赖与变更确认步骤。
+- 安装时优先复用已校验的本地对象。对 Modrinth 官方公开下载提供大小和 SHA-512 的资源包、光影包，若本地对象未命中，按原始 ZIP 文件名在已登记的实例中查找。支持 PCL 版本隔离和共用的游戏目录。复制到独立暂存文件后核对大小与来源提供的全部摘要，再交给原安装流程。只读候选文件，不建立跨实例硬链接。受限文件仍遵守平台和作者设置。
+- 这个思路参考了 [PCL 下载前检查本地副本的行为](https://github.com/Meloong-Git/PCL/blob/7076393d4d9b1181e6f0fc17b53dd076d308192d/Plain%20Craft%20Launcher%202/Modules/Base/ModNet.vb#L1434-L1557)。Faye 使用自己的 Rust 安装流程和实例记录，未复制 PCL 下载代码。每个安装方案共用一次目录查询，最多检查 128 条已登记记录。查找超时或校验失败时，可以继续联网下载。
+- 公开下载按资源大小和可用并发调度分段。下载单个带 SHA-512 的 Modrinth 官方文件时，将重叠请求限制在不超过 512 KiB 的尾段。较长分段在停滞后从已确认的位置恢复，回退到单连接时仍校验完整性。下载面板在总量和速度可用时显示完成比例及剩余时间。
+- 调整切换游戏、文件多选、分类排除、存档编辑和设置控件的辅助功能名称。滑块保留窄轨道，扩大可拖动区域。日历的每个日期网格共用一个提示框，避免键盘切换日期时多个提示重叠。
 - 地图缺少 CurseForge 密钥时保留全部分类和返回路径，提供官方搜索、申请与本地导入入口。旧的受限下载推测选项不再生效。请勿使用其他应用的密钥。访问与分发受 [CurseForge API 条款](https://support.curseforge.com/support/solutions/articles/9000207405-curse-forge-3rd-party-api-terms-and-conditions) 和作者设置约束。
+- 依据 [CurseForge 的文件下载认证说明](https://blog.curseforge.com/introducing-api-key-authentication-for-curseforge-file-downloads/)，官方 Edge 文件下载在发起首个 HTTPS 请求时才读取并附加密钥。该下载密钥不写入链接或断点记录，不随跳转传给其他主机。认证返回 401 时停止该文件的下载并提示检查设置。密钥需获平台授权，不包含在本仓库和便携程序中。
 - 内置公共资源简介翻译默认打开。关闭开关后保留用户选择。第三方翻译可能处理公开项目标识或简介文本，超时或失败时保留原文。自配服务需自行配置，可在「设置 → 语言与翻译」管理。
 - 新增设备代码登录快捷入口、等待提示、超时重试和取消保护。设备代码仅在本人发起的微软官方流程使用。启动器无法加速微软服务端或本地网络。
 - 种子地图测试在 WebGL 绘制后读取画布，验证从线框切到方块再返回时视角不变。该调整只涉及自动测试的取样时机。
 - 首页可手动关联现有 `.minecraft`。先检查目录与版本清单，确认后交由上游同步逻辑处理。关联实例引用原文件。修改其模组或设置会影响共用此目录的启动器。
 - 用单个 EXE 分发。启动时检查同级 `FayeData` 可写，配置、WebView 数据、HTTP 缓存和官方壁纸缓存使用便携目录。内嵌皮肤编辑器和种子地图本机组件，后者按需写入本地缓存。启动器需要系统 WebView2。
-- 五款壁纸使用 [Minecraft 官方壁纸库](https://www.minecraft.net/en-us/collectibles) 的桌面文件。按选择获取，检查格式、长度和 SHA-256，缓存原图。程序和源码中未打包这五张壁纸。无网络或校验失败时提供缓存、渐变背景或重试入口。
+- 五款壁纸使用 [Minecraft 官方壁纸库](https://www.minecraft.net/en-us/collectibles) 的桌面文件。按选择获取，检查格式、长度和 SHA-256，缓存原图。下载使用独立的读取超时与总时限。程序和源码中未打包这五张壁纸。无网络或校验失败时提供缓存、渐变背景或重试入口。
 - 桌面代码主要位于 `apps/app-frontend/src/components/faye`、`apps/app/src/faye.rs`、`apps/app/src/portable.rs`、`apps/app/build.rs` 和 `packages/app-lib`。图标源文件在 `apps/app-frontend/src/assets/faye/mark.svg`。
 
 ## 构建

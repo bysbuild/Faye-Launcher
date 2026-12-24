@@ -267,6 +267,7 @@ watch(
                     </Button>
                     <Toggle
                         :id="`feature-flag-${option}`"
+                        :aria-label="formatMessage(messages[featureFlagLabels[option]])"
                         :model-value="themeStore.getFeatureFlag(option)"
                         @update:model-value="
                             () => setFeatureFlag(option, !themeStore.getFeatureFlag(option))

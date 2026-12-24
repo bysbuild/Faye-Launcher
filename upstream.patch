@@ -24,6 +24,30 @@ index 0d08ca14e3f1cb19becd9d15e0a415c35bd66461..87f908f9171be42816e98563cb26a34b
 @@ -17 +17 @@ function mountCard(layout: 'grid' | 'list', handleError = vi.fn()) {
 -            provideNotificationManager({ handleError } as Parameters<
 +            provideNotificationManager({ handleError } as unknown as Parameters<
+diff --git a/apps/app-frontend/src/components/home/HomeCalendar.visual.spec.ts b/apps/app-frontend/src/components/home/HomeCalendar.visual.spec.ts
+index 568b5809ec11513fcae4b6075ec63aee32b4080d..80280da0019da6b762268e34902e3661e560560b 100644
+--- a/apps/app-frontend/src/components/home/HomeCalendar.visual.spec.ts
++++ b/apps/app-frontend/src/components/home/HomeCalendar.visual.spec.ts
+@@ -9,0 +10 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
++import { userEvent } from 'vitest/browser'
+@@ -88,0 +90,3 @@ async function calendar() {
++    // Park the shared browser pointer outside the grid before testing keyboard focus.
++    // Otherwise a prior test can hover a different date when this widget mounts.
++    await userEvent.hover(host, { position: { x: 2, y: 2 } })
+@@ -150 +154,3 @@ it('switches tooltip ownership between dates and cleans up on period change and
+-    const oldId = tip()!.id
++    // A stationary cursor must not keep the old day open during keyboard navigation.
++    await userEvent.hover(trigger)
++    const oldDay = tip()!.textContent
+@@ -153 +159,3 @@ it('switches tooltip ownership between dates and cleans up on period change and
+-    await waitFor(() => !!tip() && tip()!.id !== oldId)
++    await waitFor(() => !!tip() && tip()!.textContent !== oldDay)
++    expect(document.querySelectorAll('[role="tooltip"]')).toHaveLength(1)
++    expect(tip()!.textContent).toContain('January 2')
+@@ -173,0 +182,3 @@ async function heatmap(size: string, width: number, height: number) {
++    // Park the shared browser pointer outside the grid before testing keyboard focus.
++    // Otherwise a prior test can hover a different date when this widget mounts.
++    await userEvent.hover(host, { position: { x: 2, y: 2 } })
 diff --git a/apps/app-frontend/src/components/lab/recipe-generator/RecipeGeneratorCopyrightModal.vue b/apps/app-frontend/src/components/lab/recipe-generator/RecipeGeneratorCopyrightModal.vue
 index 724bbe41f7e5e617c0bfbced82857cb0dd634eaf..e7a4870d6beaa9fb9772fc48ebf4dbef68a40856 100644
 --- a/apps/app-frontend/src/components/lab/recipe-generator/RecipeGeneratorCopyrightModal.vue
@@ -194,6 +218,12 @@ index 147dcc18095959d005b9f5afafc4236cd1f82ffd..cfd3af5180fc312dd4caacb0e235e862
 @@ -50 +50 @@ const settingsComponentFiles = {
 -    about: ['./AboutSettings.vue'],
 +    about: ['../../faye/FayeAbout.vue'],
+diff --git a/apps/app-frontend/src/components/ui/world/WorldItem.visual.spec.ts b/apps/app-frontend/src/components/ui/world/WorldItem.visual.spec.ts
+index 740a9d972784f370d9656f66a2f11856d9c064cd..9f9c34aa6f1abd058e50fb9c885581a7ac27cf97 100644
+--- a/apps/app-frontend/src/components/ui/world/WorldItem.visual.spec.ts
++++ b/apps/app-frontend/src/components/ui/world/WorldItem.visual.spec.ts
+@@ -29,0 +30 @@ vi.mock('@modrinth/ui', async () => {
++            actionsLabel: { defaultMessage: 'Actions' },
 diff --git a/apps/app-frontend/src/composables/browse/use-search-result-translation.visual.spec.ts b/apps/app-frontend/src/composables/browse/use-search-result-translation.visual.spec.ts
 index fc09c4d82aab1249af2c4c6ae5e1f67c698d1c7f..434ea51526fc2ad18d95231f18f5a7fca012cfee 100644
 --- a/apps/app-frontend/src/composables/browse/use-search-result-translation.visual.spec.ts
@@ -250,6 +280,47 @@ index 60c3b5528ab16a7072e2927ad915edee925e8bc7..818397415fa92b5b253949bf3ee0b0a4
 +    bundleIdentifier: 'local.faye.launcher',
 +    deepLinkScheme: 'fayelauncher',
 +    userAgent: (version: string, os: string) => `Faye-Launcher/${version} (${os})`,
+diff --git a/apps/app-frontend/src/helpers/install-progress.test.ts b/apps/app-frontend/src/helpers/install-progress.test.ts
+index 1d776f978d9622f0b6855b9494adb6b202aa8112..0abd8edd2c53b4550008c4d9bca761d7d62a6ffa 100644
+--- a/apps/app-frontend/src/helpers/install-progress.test.ts
++++ b/apps/app-frontend/src/helpers/install-progress.test.ts
+@@ -356,0 +357,36 @@ it('content download without secondary uses current file counter', () => {
++it('shows byte progress for new file installs as well as replacements without completing early', () => {
++    const job = {
++        ...progressJob(),
++        kind: 'install_content',
++        provider: 'application',
++        phase: 'downloading_content',
++        progress: { current: 0, total: 1 },
++        summary: {
++            files_completed: 0,
++            files_total: 1,
++            bytes_downloaded: 4045990,
++            bytes_total: 16183959,
++        },
++    }
++    expect(installProgressFraction(job)).toBeCloseTo(0.25)
++    expect(installProgressTextSource(job)).toEqual({
++        type: 'bytes',
++        current: 4045990,
++        total: 16183959,
++    })
++    const retry = preserveMonotonicProgress(job, {
++        ...job,
++        summary: { ...job.summary, bytes_downloaded: 0 },
++    })
++    expect(installProgressFraction(retry)).toBeCloseTo(0.25)
++    expect(
++        isInstallMainTrackComplete({
++            ...job,
++            summary: { ...job.summary, bytes_downloaded: 16183959 },
++        }),
++    ).toBe(false)
++    expect(
++        installProgressFraction({ ...job, summary: { ...job.summary, bytes_total: null } }),
++    ).toBe(0)
++})
++
 diff --git a/apps/app-frontend/src/helpers/logs.js b/apps/app-frontend/src/helpers/logs.js
 index f48e68e6a0e997166e478dc93cee961726b19cd5..9e7c0a8b10fbbfa8707c069ca706702262e2335e 100644
 --- a/apps/app-frontend/src/helpers/logs.js
@@ -366,7 +437,7 @@ index 9f9be04c7838d02fe740fd4e17da996434eccee2..ede6aea4ed5b369daf2428eb0e8d6aed
 -    "message": "Axolotl Launcher v{version} ist jetzt verfügbar! Da du ein getaktetes Netzwerk nutzt, haben wir den Download nicht automatisch gestartet."
 +    "message": "Faye Launcher v{version} ist jetzt verfügbar! Da du ein getaktetes Netzwerk nutzt, haben wir den Download nicht automatisch gestartet."
 diff --git a/apps/app-frontend/src/locales/en-US/index.json b/apps/app-frontend/src/locales/en-US/index.json
-index a4227511da005f6d561872407276f1ef733f5306..5bdce8230ddbe369d9d817e376520caa58c2a57c 100644
+index a4227511da005f6d561872407276f1ef733f5306..86dbfb585c834a4dad647e3da48507ece59cadd1 100644
 --- a/apps/app-frontend/src/locales/en-US/index.json
 +++ b/apps/app-frontend/src/locales/en-US/index.json
 @@ -555 +555 @@
@@ -465,7 +536,7 @@ index a4227511da005f6d561872407276f1ef733f5306..5bdce8230ddbe369d9d817e376520caa
 @@ -21219 +21219 @@
 -    "message": "Axolotl couldn't find a solution within the search limit. Try relaxing one of your custom choices."
 +    "message": "Faye couldn't find a solution within the search limit. Try relaxing one of your custom choices."
-@@ -22068,0 +22069,591 @@
+@@ -22068,0 +22069,684 @@
 +  },
 +  "faye.home": {
 +    "message": "Play"
@@ -1057,6 +1128,99 @@ index a4227511da005f6d561872407276f1ef733f5306..5bdce8230ddbe369d9d817e376520caa
 +  },
 +  "faye.deviceWait": {
 +    "message": "Waiting for your confirmation on Microsoft…"
++  },
++  "faye.timeRemaining": {
++    "message": "About"
++  },
++  "faye.filesTab": {
++    "message": "Downloads"
++  },
++  "faye.fileFit": {
++    "message": "Compatible"
++  },
++  "faye.fileAll": {
++    "message": "All files"
++  },
++  "faye.filePick": {
++    "message": "Choose a game"
++  },
++  "faye.fileTarget": {
++    "message": "Install to"
++  },
++  "faye.fileNew": {
++    "message": "Create a new game"
++  },
++  "faye.fileSearch": {
++    "message": "File name, version or loader"
++  },
++  "faye.fileInstall": {
++    "message": "Download & install"
++  },
++  "faye.fileInstalled": {
++    "message": "Installed"
++  },
++  "faye.fileDetails": {
++    "message": "Release details"
++  },
++  "faye.fileBlocked": {
++    "message": "Unavailable"
++  },
++  "faye.fileEmpty": {
++    "message": "No files match this filter"
++  },
++  "faye.fileNone": {
++    "message": "No downloadable releases here yet"
++  },
++  "faye.fileDifferent": {
++    "message": "Check compatibility"
++  },
++  "faye.fileOther": {
++    "message": "No match for this game. Check the version before installing."
++  },
++  "faye.fileMore": {
++    "message": "Show more files"
++  },
++  "faye.fileHistory": {
++    "message": "Load earlier releases"
++  },
++  "faye.fileLoading": {
++    "message": "Loading files…"
++  },
++  "faye.fileClear": {
++    "message": "Clear filter"
++  },
++  "faye.fileRelease": {
++    "message": "Release"
++  },
++  "faye.fileBeta": {
++    "message": "Beta"
++  },
++  "faye.fileAlpha": {
++    "message": "Alpha"
++  },
++  "faye.fileLoadingTarget": {
++    "message": "Checking the installation target…"
++  },
++  "faye.fileResolve": {
++    "message": "Checking project details…"
++  },
++  "faye.fileRunning": {
++    "message": "Preparing"
++  },
++  "faye.fileUnavailable": {
++    "message": "Download unavailable for this file"
++  },
++  "faye.fileFixedTarget": {
++    "message": "This game is selected in the game library"
++  },
++  "faye.fileUnspecified": {
++    "message": "Version not specified"
++  },
++  "faye.developerSwitch": {
++    "message": "Toggle developer mode"
++  },
++  "faye.fileInQueue": {
++    "message": "Installing"
 diff --git a/apps/app-frontend/src/locales/es-419/index.json b/apps/app-frontend/src/locales/es-419/index.json
 index 1015f2775f58cb1422f9aafd7dafc96368f22d63..2e31f3574c5fade9c45e930f3988c181eedf2e6e 100644
 --- a/apps/app-frontend/src/locales/es-419/index.json
@@ -1456,7 +1620,7 @@ index 7da03909ee0da0ca3f375acb434f3936f627fe18..127b8ebe8e4c2e02488a165bf07bda44
 -    "message": "Phiên bản v{version} của Axolotl Launcherhiện đang khả dụng ngay bây giờ! Vì bạn đang sử dụng mạng có tính phí theo dung lượng nên chúng tôi không tự động tải xuống."
 +    "message": "Phiên bản v{version} của Faye Launcherhiện đang khả dụng ngay bây giờ! Vì bạn đang sử dụng mạng có tính phí theo dung lượng nên chúng tôi không tự động tải xuống."
 diff --git a/apps/app-frontend/src/locales/zh-CN/index.json b/apps/app-frontend/src/locales/zh-CN/index.json
-index 02a724c01cc1b7e98226fa215037d2086fbabec7..40b621d3e454f0d5e9ea7d85d57a8e8fd17ad556 100644
+index 02a724c01cc1b7e98226fa215037d2086fbabec7..8e8fd2f1aa89919d036b94caf233542b91388acb 100644
 --- a/apps/app-frontend/src/locales/zh-CN/index.json
 +++ b/apps/app-frontend/src/locales/zh-CN/index.json
 @@ -555 +555 @@
@@ -1570,7 +1734,7 @@ index 02a724c01cc1b7e98226fa215037d2086fbabec7..40b621d3e454f0d5e9ea7d85d57a8e8f
 @@ -20973 +20973 @@
 -    "message": "Axolotl 未能在搜索上限内找到方案。请放宽一项自定义选择。"
 +    "message": "Faye 未能在搜索上限内找到方案。请放宽一项自定义选择。"
-@@ -22068,0 +22069,591 @@
+@@ -22068,0 +22069,684 @@
 +  },
 +  "faye.home": {
 +    "message": "启动"
@@ -2162,8 +2326,101 @@ index 02a724c01cc1b7e98226fa215037d2086fbabec7..40b621d3e454f0d5e9ea7d85d57a8e8f
 +  },
 +  "faye.deviceWait": {
 +    "message": "正在等待微软验证…"
++  },
++  "faye.timeRemaining": {
++    "message": "预计剩余"
++  },
++  "faye.filesTab": {
++    "message": "文件下载"
++  },
++  "faye.fileFit": {
++    "message": "适配当前"
++  },
++  "faye.fileAll": {
++    "message": "全部文件"
++  },
++  "faye.filePick": {
++    "message": "选择游戏"
++  },
++  "faye.fileTarget": {
++    "message": "安装到"
++  },
++  "faye.fileNew": {
++    "message": "创建新实例"
++  },
++  "faye.fileSearch": {
++    "message": "筛选文件名、版本或加载器"
++  },
++  "faye.fileInstall": {
++    "message": "下载安装"
++  },
++  "faye.fileInstalled": {
++    "message": "已安装"
++  },
++  "faye.fileDetails": {
++    "message": "版本详情"
++  },
++  "faye.fileBlocked": {
++    "message": "暂不可用"
++  },
++  "faye.fileEmpty": {
++    "message": "没有符合筛选条件的文件"
++  },
++  "faye.fileNone": {
++    "message": "此项目暂未提供可下载的版本"
++  },
++  "faye.fileDifferent": {
++    "message": "请核对兼容性"
++  },
++  "faye.fileOther": {
++    "message": "未找到适配当前游戏的文件，请在安装前核对版本。"
++  },
++  "faye.fileMore": {
++    "message": "显示更多文件"
++  },
++  "faye.fileHistory": {
++    "message": "加载历史版本"
++  },
++  "faye.fileLoading": {
++    "message": "正在获取文件…"
++  },
++  "faye.fileClear": {
++    "message": "清除筛选"
++  },
++  "faye.fileRelease": {
++    "message": "正式版"
++  },
++  "faye.fileBeta": {
++    "message": "测试版"
++  },
++  "faye.fileAlpha": {
++    "message": "预览版"
++  },
++  "faye.fileLoadingTarget": {
++    "message": "正在检查安装位置…"
++  },
++  "faye.fileResolve": {
++    "message": "正在核对项目信息…"
++  },
++  "faye.fileRunning": {
++    "message": "准备中"
++  },
++  "faye.fileUnavailable": {
++    "message": "此文件当前无法通过启动器下载"
++  },
++  "faye.fileFixedTarget": {
++    "message": "已从游戏库指定安装位置"
++  },
++  "faye.fileUnspecified": {
++    "message": "未标明版本"
++  },
++  "faye.developerSwitch": {
++    "message": "切换开发者模式"
++  },
++  "faye.fileInQueue": {
++    "message": "安装中"
 diff --git a/apps/app-frontend/src/locales/zh-TW/index.json b/apps/app-frontend/src/locales/zh-TW/index.json
-index f065f63a67af773ddbbfa622df2b15be7e5b433a..303c5601200200121df96c908c297d0f0f872e96 100644
+index f065f63a67af773ddbbfa622df2b15be7e5b433a..f4233ba320272c6f5e3d4d550127cce8b2be89bf 100644
 --- a/apps/app-frontend/src/locales/zh-TW/index.json
 +++ b/apps/app-frontend/src/locales/zh-TW/index.json
 @@ -459 +459 @@
@@ -2244,7 +2501,7 @@ index f065f63a67af773ddbbfa622df2b15be7e5b433a..303c5601200200121df96c908c297d0f
 @@ -9879 +9879 @@
 -    "message": "Axolotl 無法在搜尋上限內找到方案。請放寬一項自訂選擇。"
 +    "message": "Faye 無法在搜尋上限內找到方案。請放寬一項自訂選擇。"
-@@ -10635,0 +10636,591 @@
+@@ -10635,0 +10636,684 @@
 +  },
 +  "faye.home": {
 +    "message": "啟動"
@@ -2836,6 +3093,99 @@ index f065f63a67af773ddbbfa622df2b15be7e5b433a..303c5601200200121df96c908c297d0f
 +  },
 +  "faye.deviceWait": {
 +    "message": "正在等待微軟驗證…"
++  },
++  "faye.timeRemaining": {
++    "message": "預計剩餘"
++  },
++  "faye.filesTab": {
++    "message": "檔案下載"
++  },
++  "faye.fileFit": {
++    "message": "適用目前版本"
++  },
++  "faye.fileAll": {
++    "message": "全部檔案"
++  },
++  "faye.filePick": {
++    "message": "選擇遊戲"
++  },
++  "faye.fileTarget": {
++    "message": "安裝至"
++  },
++  "faye.fileNew": {
++    "message": "建立新實例"
++  },
++  "faye.fileSearch": {
++    "message": "篩選檔名、版本或載入器"
++  },
++  "faye.fileInstall": {
++    "message": "下載安裝"
++  },
++  "faye.fileInstalled": {
++    "message": "已安裝"
++  },
++  "faye.fileDetails": {
++    "message": "版本詳情"
++  },
++  "faye.fileBlocked": {
++    "message": "暫時不可用"
++  },
++  "faye.fileEmpty": {
++    "message": "沒有符合篩選條件的檔案"
++  },
++  "faye.fileNone": {
++    "message": "此專案暫未提供可下載的版本"
++  },
++  "faye.fileDifferent": {
++    "message": "請核對相容性"
++  },
++  "faye.fileOther": {
++    "message": "找不到適用目前遊戲的檔案，請在安裝前核對版本。"
++  },
++  "faye.fileMore": {
++    "message": "顯示更多檔案"
++  },
++  "faye.fileHistory": {
++    "message": "載入歷史版本"
++  },
++  "faye.fileLoading": {
++    "message": "正在取得檔案…"
++  },
++  "faye.fileClear": {
++    "message": "清除篩選"
++  },
++  "faye.fileRelease": {
++    "message": "正式版"
++  },
++  "faye.fileBeta": {
++    "message": "測試版"
++  },
++  "faye.fileAlpha": {
++    "message": "預覽版"
++  },
++  "faye.fileLoadingTarget": {
++    "message": "正在檢查安裝位置…"
++  },
++  "faye.fileResolve": {
++    "message": "正在核對專案資訊…"
++  },
++  "faye.fileRunning": {
++    "message": "準備中"
++  },
++  "faye.fileUnavailable": {
++    "message": "此檔案目前無法透過啟動器下載"
++  },
++  "faye.fileFixedTarget": {
++    "message": "已從遊戲庫指定安裝位置"
++  },
++  "faye.fileUnspecified": {
++    "message": "未標示版本"
++  },
++  "faye.developerSwitch": {
++    "message": "切換開發者模式"
++  },
++  "faye.fileInQueue": {
++    "message": "安裝中"
 diff --git a/apps/app-frontend/src/logagent/prompts.ts b/apps/app-frontend/src/logagent/prompts.ts
 index 2c2e1af439bf94f901e1e8ed3b5674cbc9acda45..71ea8cf0f4235a48aec83a1f3ec830d451117945 100644
 --- a/apps/app-frontend/src/logagent/prompts.ts
@@ -2844,12 +3194,67 @@ index 2c2e1af439bf94f901e1e8ed3b5674cbc9acda45..71ea8cf0f4235a48aec83a1f3ec830d4
 -export const LOGAGENT_PROMPT = `You are LogAgent, a read-only Minecraft crash investigator in Axolotl Launcher.
 +export const LOGAGENT_PROMPT = `You are LogAgent, a read-only Minecraft crash investigator in Faye Launcher.
 diff --git a/apps/app-frontend/src/pages/Browse.visual.spec.ts b/apps/app-frontend/src/pages/Browse.visual.spec.ts
-index 1d6c86332809be4dca78119ac8fb06ff04bd0d6c..5c8f37639b11d41f592b6f08f6916a957c53311f 100644
+index 1d6c86332809be4dca78119ac8fb06ff04bd0d6c..f5d0c53375009602cd6b4bc615dcf60aac6e0391 100644
 --- a/apps/app-frontend/src/pages/Browse.visual.spec.ts
 +++ b/apps/app-frontend/src/pages/Browse.visual.spec.ts
-@@ -320,0 +321 @@ vi.mock('@modrinth/ui', async () => {
+@@ -7 +7 @@ import { IntlMessageFormat } from 'intl-messageformat'
+-import { expect, it, vi } from 'vitest'
++import { beforeEach, expect, it, vi } from 'vitest'
+@@ -9,0 +10 @@ import { computed, defineComponent, h, reactive, ref } from 'vue'
++import { forgetFilterOptions } from '@/components/faye/discoveryRequests'
+@@ -320,0 +322 @@ vi.mock('@modrinth/ui', async () => {
 +                'BrowseToolbar',
-@@ -1193,0 +1195,39 @@ it('leaves absent browse axes inheritable and serializes only explicitly cleared
+@@ -416 +418 @@ vi.mock('@modrinth/ui', async () => {
+-        usesTargetGameVersion: () => true,
++        usesTargetGameVersion: (kind: string) => kind !== 'modpack' && kind !== 'resourcepack',
+@@ -454,0 +457,46 @@ vi.mock('@modrinth/ui', async () => {
++// The mocks represent separate launcher windows, with different endpoints
++// and failure scenarios. Do not reuse a different test's resolved options.
++beforeEach(() => forgetFilterOptions(api.gameVersions))
++
++it('renders default resource packs for the selected game while version tags are still loading', async () => {
++    const { useRoute } = await import('vue-router')
++    const route = useRoute()
++    route.params.projectType = 'resourcepack'
++    route.query = { source: 'modrinth' }
++    api.capability.mockResolvedValue({ configured: false })
++    api.refresh.mockClear()
++    let finish!: (value: unknown[]) => void
++    api.gameVersions.mockReturnValueOnce(
++        new Promise((resolve) => {
++            finish = resolve
++        }),
++    )
++    const wrapper = mount(Browse, {
++        global: { stubs: { Teleport: true }, directives: { tooltip: {} } },
++    })
++    try {
++        const selection = reactive(api.selection as { targetInstance: unknown })
++        selection.targetInstance = {
++            id: 'target',
++            game_version: '1.21.1',
++            name: 'Target',
++            loader: 'neoforge',
++            install_stage: 'installed',
++        }
++        await flushPromises()
++        const context = api.context as BrowseManagerContext
++        expect(context.filtersReady?.value).toBe(false)
++        expect(api.refresh).toHaveBeenCalledTimes(1)
++        finish([{ version: '1.21.1', version_type: 'release' }])
++        await flushPromises()
++        expect(context.filtersReady?.value).toBe(true)
++        expect(api.refresh).toHaveBeenCalledTimes(1)
++    } finally {
++        wrapper.unmount()
++        route.params.projectType = 'mod'
++        route.query = {}
++        api.selection = null
++        api.refresh.mockClear()
++    }
++})
++
+@@ -1193,0 +1242,39 @@ it('leaves absent browse axes inheritable and serializes only explicitly cleared
 +
 +it.each([false, true])(
 +    'keeps every navigation path usable on maps (configured %s)',
@@ -2998,7 +3403,7 @@ index 1f5503df5c926cd591486b49a2192b272c4d59f0..9ab7371af78f546850542a15c02cf0ce
 +                    </div>
 +                </div>
 diff --git a/apps/app-frontend/src/pages/LabSeedMap.vue b/apps/app-frontend/src/pages/LabSeedMap.vue
-index 0593c85a8de054f32fa7b88a4dacdc99dcbcc84b..6fa9c41362fc3eb1d61ae76ed6eb5c904e423223 100644
+index 0593c85a8de054f32fa7b88a4dacdc99dcbcc84b..d53bf2bb4d11d10d30763131ee365a117867c0f0 100644
 --- a/apps/app-frontend/src/pages/LabSeedMap.vue
 +++ b/apps/app-frontend/src/pages/LabSeedMap.vue
 @@ -61,0 +62 @@ import { useRoute } from 'vue-router'
@@ -3011,6 +3416,12 @@ index 0593c85a8de054f32fa7b88a4dacdc99dcbcc84b..6fa9c41362fc3eb1d61ae76ed6eb5c90
 +        class="faye-workspace work-map seed-map-page mx-auto flex h-full min-h-0 w-full max-w-[110rem] flex-col gap-3 overflow-y-auto p-4"
 @@ -2702,0 +2704 @@ function selectDimension(dimension: SeedMapDimension) {
 +                    <FayeToolIdentity />
+@@ -3067,0 +3070 @@ function selectDimension(dimension: SeedMapDimension) {
++                            :aria-label="featureLabel(feature.kind)"
+@@ -3100,0 +3104 @@ function selectDimension(dimension: SeedMapDimension) {
++                            :aria-label="oreLabel(ore.kind)"
+@@ -3122,0 +3127 @@ function selectDimension(dimension: SeedMapDimension) {
++                        :aria-label="formatMessage(messages.spawnPoint)"
 diff --git a/apps/app-frontend/src/pages/LabStronghold.vue b/apps/app-frontend/src/pages/LabStronghold.vue
 index c46235f07ec46e0e4d350218f8cfa58d86adcb47..0077f26b1d0777aeed50b5392db87d69a36bed9d 100644
 --- a/apps/app-frontend/src/pages/LabStronghold.vue
@@ -3053,6 +3464,27 @@ index b6945dbb5420b06ef633ccfd186145443dc051fe..509fbdc45490fe901b4121099102ab1b
 +        backend.restorePlan = true
 +    }
 +})
+diff --git a/apps/app-frontend/src/pages/project/CurseForge.visual.spec.ts b/apps/app-frontend/src/pages/project/CurseForge.visual.spec.ts
+index f60db3f8486b0fe2428c9489e86d21028fb6e980..5ef6b844ceaa9a33ad4f45f7bf3eb1e8aa71c02f 100644
+--- a/apps/app-frontend/src/pages/project/CurseForge.visual.spec.ts
++++ b/apps/app-frontend/src/pages/project/CurseForge.visual.spec.ts
+@@ -92,0 +93 @@ vi.mock('@/providers/content-selection', () => ({
++            refreshInstalledIdentities: vi.fn().mockResolvedValue(undefined),
+@@ -120,0 +122 @@ vi.mock('@modrinth/ui', () => ({
++    useFormatBytes: () => (bytes: number) => `${bytes} B`,
+diff --git a/apps/app-frontend/src/pages/project/Index.visual.spec.ts b/apps/app-frontend/src/pages/project/Index.visual.spec.ts
+index 1e1481c30d32eede81576989f8fa910eb2032cdd..d3998edb6b18195be2f39dca6ba2e2bfc3fc6604 100644
+--- a/apps/app-frontend/src/pages/project/Index.visual.spec.ts
++++ b/apps/app-frontend/src/pages/project/Index.visual.spec.ts
+@@ -143 +143 @@ vi.mock('@/providers/content-selection', async () => {
+-                refreshInstalledIdentities: vi.fn(),
++                refreshInstalledIdentities: vi.fn().mockResolvedValue(undefined),
+@@ -145,0 +146,3 @@ vi.mock('@/providers/content-selection', async () => {
++                installedFile: () => null,
++                queuedFile: () => null,
++                recordFileJob: vi.fn(),
+@@ -237,0 +241 @@ vi.mock('@modrinth/ui', async () => {
++        useFormatBytes: () => (size: number) => String(size),
 diff --git a/apps/app-frontend/src/pages/skins-loading.visual.spec.ts b/apps/app-frontend/src/pages/skins-loading.visual.spec.ts
 index 9be55653baf8c5f7ffd59ebdb0539c9ec2ea33ac..61bb2bac6653b4f2ac32dd1535d3a3a88b18d248 100644
 --- a/apps/app-frontend/src/pages/skins-loading.visual.spec.ts
@@ -3062,7 +3494,7 @@ index 9be55653baf8c5f7ffd59ebdb0539c9ec2ea33ac..61bb2bac6653b4f2ac32dd1535d3a3a8
 +    expect(view.find('h1').text()).toBe('Wardrobe')
 +    expect(view.find('.faye-wardrobe .faye-dressing-room').exists()).toBe(true)
 diff --git a/apps/app-frontend/src/providers/content-install.visual.spec.ts b/apps/app-frontend/src/providers/content-install.visual.spec.ts
-index 0c5c3440cd78a60df5400d867eb5acfa31214e9a..b9ee8e8ad2977c31ddad221bb0596f7f107ee8f5 100644
+index 0c5c3440cd78a60df5400d867eb5acfa31214e9a..f0a2634038b01aba9b11ad230b6fa8ed2f29b1c8 100644
 --- a/apps/app-frontend/src/providers/content-install.visual.spec.ts
 +++ b/apps/app-frontend/src/providers/content-install.visual.spec.ts
 @@ -666 +666 @@ it.each(['modrinth', 'curseforge'] as const)(
@@ -3071,8 +3503,27 @@ index 0c5c3440cd78a60df5400d867eb5acfa31214e9a..b9ee8e8ad2977c31ddad221bb0596f7f
 @@ -692 +692 @@ it.each(['modrinth', 'curseforge'] as const)(
 -        context.setModpackInstallModal({ show: vi.fn(), hide: vi.fn() })
 +        context.setModpackInstallModal({ show: vi.fn() })
+@@ -715,0 +716,18 @@ it.each(['modrinth', 'curseforge'] as const)(
++
++it.each(['absent', 'replaced', 'unrelated'])(
++    'rejects an %s fixed release before queueing',
++    async (scenario) => {
++        const { show, showInstallSelection, install } = setupVersionSwitch('modrinth')
++        vi.mocked(get_content_snapshot).mockResolvedValue({ items: [] } as never)
++        vi.mocked(get_version_many).mockResolvedValueOnce(
++            scenario === 'absent'
++                ? []
++                : scenario === 'replaced'
++                  ? [release('new')]
++                  : [Object.assign({}, release('example'), { project_id: 'other' }) as never],
++        )
++        await expect(install()).rejects.toThrow()
++        expect(show).not.toHaveBeenCalled()
++        expect(showInstallSelection).not.toHaveBeenCalled()
++    },
++)
 diff --git a/apps/app-frontend/src/providers/content-selection.visual.spec.ts b/apps/app-frontend/src/providers/content-selection.visual.spec.ts
-index 24cec7d6f2c304f07908b8a4b64c287553222ce9..21ff4ffdaa1368f5a115a39aa6b60337224e4787 100644
+index 24cec7d6f2c304f07908b8a4b64c287553222ce9..ee1892ad7a1a5f2c465ad2c50981dee6ed40e6e4 100644
 --- a/apps/app-frontend/src/providers/content-selection.visual.spec.ts
 +++ b/apps/app-frontend/src/providers/content-selection.visual.spec.ts
 @@ -158 +158,6 @@ vi.mock('@/store/state', () => ({
@@ -3095,7 +3546,7 @@ index 24cec7d6f2c304f07908b8a4b64c287553222ce9..21ff4ffdaa1368f5a115a39aa6b60337
 +            contentType,
 +        })),
 +    )
-@@ -1008,0 +1022,35 @@ it.each([false, true])(
+@@ -1008,0 +1022,98 @@ it.each([false, true])(
 +
 +it('targets the launch selection, respects manual changes and never substitutes an incomplete game', async () => {
 +    const primary = { ...instance, id: 'primary', install_stage: 'installed' } as GameInstance
@@ -3129,6 +3580,69 @@ index 24cec7d6f2c304f07908b8a4b64c287553222ce9..21ff4ffdaa1368f5a115a39aa6b60337
 +        expect(selection.targetInstance.value).toBeNull()
 +    } finally {
 +        homeChoice.id = null
++    }
++})
++
++it('tracks the exact file until its local snapshot is present and keeps other games independent', async () => {
++    const scope = effectScope()
++    const jobs = ref([{ job_id: 'one', status: 'running', instance_id: instance.id }])
++    const selection = scope.run(() =>
++        createContentSelection({
++            addNotification: vi.fn(),
++            handleError: vi.fn(),
++            downloadManager: { jobs } as never,
++        }),
++    )!
++    try {
++        selection.setTarget(instance)
++        selection.recordFileJob(instance.id, 'modrinth:x', 'v1', 'one')
++        expect(selection.isInstalling('modrinth:x')).toBe(true)
++        expect(selection.queuedFile(instance.id, 'modrinth:x')).toBe('v1')
++        expect(selection.queuedFile('other', 'modrinth:x')).toBeNull()
++        expect(selection.installedFile(instance.id, 'modrinth:x')).toBeNull()
++        jobs.value = [{ ...jobs.value[0], status: 'succeeded' }]
++        await nextTick()
++        expect(selection.queuedFile(instance.id, 'modrinth:x')).toBeNull()
++        expect(selection.isInstalling('modrinth:x')).toBe(false)
++        const artifactRef = {
++            release: { project: { source: 'modrinth', projectId: 'x' }, releaseId: 'v1' },
++        }
++        vi.mocked(get_content_snapshot).mockResolvedValueOnce({
++            items: [{ materializationState: 'missing', artifactRef }],
++        } as never)
++        await selection.refreshInstalledIdentities()
++        expect(selection.installedFile(instance.id, 'modrinth:x')).toBeNull()
++        vi.mocked(get_content_snapshot).mockResolvedValueOnce({
++            items: [{ materializationState: 'present', artifactRef }],
++        } as never)
++        await selection.refreshInstalledIdentities()
++        expect(selection.installedFile(instance.id, 'modrinth:x')).toBe('v1')
++        selection.setTarget({ ...instance, id: 'other' })
++        expect(selection.installedFile('other', 'modrinth:x')).toBeNull()
++    } finally {
++        scope.stop()
++    }
++})
++
++it('unlocks a direct file after the user dismisses its job', async () => {
++    const scope = effectScope()
++    const jobs = ref([{ job_id: 'pending', status: 'running', instance_id: instance.id }])
++    try {
++        const selection = scope.run(() =>
++            createContentSelection({
++                addNotification: vi.fn(),
++                handleError: vi.fn(),
++                downloadManager: { jobs } as never,
++            }),
++        )!
++        selection.setTarget(instance)
++        selection.recordFileJob(instance.id, 'curseforge:42', '1', 'pending')
++        jobs.value = []
++        await nextTick()
++        expect(selection.isInstalling('curseforge:42')).toBe(false)
++        expect(selection.queuedFile(instance.id, 'curseforge:42')).toBeNull()
++    } finally {
++        scope.stop()
 +    }
 +})
 diff --git a/apps/app-frontend/tsconfig.app.json b/apps/app-frontend/tsconfig.app.json
@@ -3180,6 +3694,23 @@ index 983bfc1a5f7aafd49d80c3617776bfdc65347626..04f315a746f629b94cbfdabd0c0b6fcc
 @@ -64 +64 @@ impl Controller {
 -                "Axolotl Launcher Observability MCP",
 +                "Faye Launcher Observability MCP",
+diff --git a/apps/app/src/api/resources.rs b/apps/app/src/api/resources.rs
+index a016001542ad3f445db8954711601d1a8b21510e..f7826e3e1ed18118ffedf15c2aedf52c5f667c83 100644
+--- a/apps/app/src/api/resources.rs
++++ b/apps/app/src/api/resources.rs
+@@ -1,0 +2 @@
++// SPDX-FileCopyrightText: 2026 Faye Launcher contributors
+@@ -903,0 +905 @@ pub async fn resource_search(
++    allow_recent: Option<bool>,
+@@ -910 +912,7 @@ pub async fn resource_search(
+-        .search(query, cursor, request_id, &cancel)
++        .search_with_recent_rankings(
++            query,
++            cursor,
++            request_id,
++            &cancel,
++            allow_recent,
++        )
 diff --git a/apps/app/src/api/schematic_preview.rs b/apps/app/src/api/schematic_preview.rs
 index 3c33162b69422d0f6aa79e76708c1dd11ad96f2d..102f157518b628085f12962fe5a5dbcf2837fbae 100644
 --- a/apps/app/src/api/schematic_preview.rs
@@ -3416,6 +3947,14 @@ index 0cebb2165c3c2e49be420f57b63a7d5390e1c86c..ff3de048f4571351ed87b4b3ab5476c1
 @@ -3093 +3093 @@ pub async fn test_provider(
 -        user_prompt: "Hello from Axolotl Launcher".to_string(),
 +        user_prompt: "Hello from Faye Launcher".to_string(),
+diff --git a/packages/app-lib/src/api/curseforge/selection/downloads.rs b/packages/app-lib/src/api/curseforge/selection/downloads.rs
+index 6086006527dc165a4d7ccf3a7db2c33b61d5ae18..d6892a88fbc083b4c3497751eb0e3fe62b528da8 100644
+--- a/packages/app-lib/src/api/curseforge/selection/downloads.rs
++++ b/packages/app-lib/src/api/curseforge/selection/downloads.rs
+@@ -119 +119,2 @@ pub(crate) fn validate_cdn_url(url: &reqwest::Url) -> crate::Result<()> {
+-    #[cfg(debug_assertions)]
++    // Release-mode unit tests also use an isolated loopback fixture server.
++    #[cfg(any(test, debug_assertions))]
 diff --git a/packages/app-lib/src/api/handler.rs b/packages/app-lib/src/api/handler.rs
 index 1353017561afe098d78e338cac28e5322bf86642..cf0a68f027442885008d61d8df080f1e67d11d9b 100644
 --- a/packages/app-lib/src/api/handler.rs
@@ -3515,6 +4054,550 @@ index 2aa90e44987dc8e204be30ae749edf05b5e918bb..6909c9085cbdf7da895f84cbe25fef01
 @@ -3203 +3203 @@ pub async fn launch_minecraft(
 -        .arg("-Dminecraft.launcher.brand=Axolotl Launcher")
 +        .arg("-Dminecraft.launcher.brand=Faye Launcher")
+diff --git a/packages/app-lib/src/resources/cache/mod.rs b/packages/app-lib/src/resources/cache/mod.rs
+index e518261a1997dff0080234a5d75502f5a9e02ebb..34f69b7fbe3bbbd70f5ba40763c0f240b99db4fa 100644
+--- a/packages/app-lib/src/resources/cache/mod.rs
++++ b/packages/app-lib/src/resources/cache/mod.rs
+@@ -1,0 +2 @@
++// SPDX-FileCopyrightText: 2026 Faye Launcher contributors
+@@ -285,0 +287,12 @@ impl ResourceCache {
++    /// The standard freshness window remains one minute. The UI may show an
++    /// older public list while a refresh runs, at most six hours after fetch.
++    pub(crate) async fn recent_search(
++        &self,
++        key: &CacheKey,
++    ) -> Option<(ProviderValue, bool)> {
++        let since = Utc::now().timestamp_micros() - 6 * 3_600 * 1_000_000;
++        self.get_cached(key, false, Some(since)).await.filter(|(value,_)| {
++            matches!(value,ProviderValue::Search(page) if !page.entries.is_empty())
++        })
++    }
++
+diff --git a/packages/app-lib/src/resources/execution_tests.rs b/packages/app-lib/src/resources/execution_tests.rs
+index 8e8f35e42a6b6d4d4c9604eced1040e8266966a5..720c5dae25aff8af6bcdbde68f29d73e585c28d9 100644
+--- a/packages/app-lib/src/resources/execution_tests.rs
++++ b/packages/app-lib/src/resources/execution_tests.rs
+@@ -1,0 +2 @@
++// SPDX-FileCopyrightText: 2026 Faye Launcher contributors
+@@ -12,0 +14,210 @@ use crate::state::instances::adapters::sqlite::{
++#[tokio::test]
++async fn faye_preview_and_install_share_verified_bytes_with_independent_copies()
++{
++    use sha2::{Digest, Sha512};
++    let dir = tempfile::tempdir().unwrap();
++    let roots = DirectoryInfo {
++        config_dir: dir.path().into(),
++        settings_dir: dir.path().into(),
++        app_identifier: "test".into(),
++    };
++    let payload = b"verified public resource";
++    let hash = format!("{:x}", Sha512::digest(payload));
++    let src = dir.path().join("source");
++    tokio::fs::write(&src, payload).await.unwrap();
++    let cached =
++        crate::state::content_store::publish_verified(&src, &roots, &hash)
++            .await
++            .unwrap();
++    let mut req = DownloadRequest::new(
++        "https://cdn.modrinth.com/data/test/versions/local/sample.zip",
++        ResourceClass::Modrinth,
++    )
++    .with_integrity(Integrity {
++        size: Some(payload.len() as u64),
++        sha512: Some(hash.clone()),
++        ..Default::default()
++    });
++    let dst = dir.path().join("staged");
++    let semaphore = fetch::FetchSemaphore(tokio::sync::Semaphore::new(0));
++    tokio::time::timeout(
++        std::time::Duration::from_secs(3),
++        stage_public_download(req.clone(), &dst, &roots, &semaphore),
++    )
++    .await
++    .unwrap()
++    .unwrap();
++    assert_eq!(tokio::fs::read(&dst).await.unwrap(), payload);
++    tokio::fs::write(&dst, b"modified in game").await.unwrap();
++    assert_eq!(tokio::fs::read(cached).await.unwrap(), payload);
++    let stop = CancellationToken::new();
++    stop.cancel();
++    req.cancellation = Some(stop);
++    assert!(
++        stage_public_download(req.clone(), &dst, &roots, &semaphore)
++            .await
++            .is_err()
++    );
++    req.integrity.size = Some(2_097_152);
++    assert_eq!(
++        tune_public_download(req.clone()).range_connection_floor,
++        Some(4)
++    );
++    req.integrity.size = Some(16_183_959);
++    assert!(
++        tune_public_download(req.clone())
++            .range_connection_floor
++            .is_none()
++    );
++    req.integrity.sha512 = Some("../outside".into());
++    assert!(content_digest(&req).is_none());
++    req.integrity.sha512 = Some(hash);
++    req.resource = ResourceClass::CurseForge;
++    assert!(content_digest(&req).is_none());
++}
++
++#[test]
++fn faye_pack_candidate_paths_are_single_archive_names_only() {
++    for (path, file, expected) in [
++        (
++            "resourcepacks/pack.zip",
++            None,
++            Some("resourcepacks/pack.zip"),
++        ),
++        (
++            "shaderpacks/old.zip.disabled",
++            Some("New+.ZIP"),
++            Some("shaderpacks/New+.ZIP"),
++        ),
++        ("resourcepacks/old.zip", Some("../private.zip"), None),
++        ("resourcepacks/old.zip", Some("bad\\name.zip"), None),
++        ("resourcepacks/old.zip", Some("aux.zip"), None),
++        ("resourcepacks/old.zip", Some("nest/file.zip"), None),
++        ("resourcepacks/old.zip", Some("thing.zip:meta"), None),
++        ("mods/old.zip", Some("other.zip"), None),
++        ("resourcepacks/nested/old.zip", Some("other.zip"), None),
++        ("resourcepacks/old.jar", Some("other.zip"), None),
++        ("resourcepacks/old.zip", Some("other.jar"), None),
++    ] {
++        assert_eq!(pack_candidate_path(path, file).as_deref(), expected);
++    }
++}
++
++#[tokio::test]
++async fn faye_pack_lookup_follows_only_registered_pcl_game_roots() {
++    assert!(!pack_local_path(r"\\offline\games\.minecraft"));
++    assert!(!pack_local_path("//offline/games"));
++    assert!(pack_local_path("normal-instance"));
++    let (temp, state, _, _, _) = fixture().await;
++    let dot = temp.path().join(".minecraft");
++    let version = dot.join("versions/1.21.1-pcl");
++    std::fs::create_dir_all(version.join("PCL")).unwrap();
++    std::fs::write(
++        version.join("PCL/Setup.ini"),
++        "VersionArgumentIndieV2: true\n",
++    )
++    .unwrap();
++    std::fs::write(
++        version.join("1.21.1-pcl.json"),
++        r#"{"id":"1.21.1-pcl","mainClass":"net.minecraft.client.main.Main"}"#,
++    )
++    .unwrap();
++    let relative = "resourcepacks/Example+_no-fonts.zip";
++    for root in [&version, &dot, &dot.join("versions/unlinked")] {
++        std::fs::create_dir_all(root.join("resourcepacks")).unwrap();
++        std::fs::write(root.join(relative), b"candidate").unwrap();
++    }
++    let registered = PackLibrary::new(&state.pool);
++    assert!(
++        registered
++            .candidates(&state.directories, relative)
++            .await
++            .is_empty()
++    );
++    sqlx::query("UPDATE instances SET linked_launcher='pcl2', linked_dot_minecraft=?, linked_version_id='1.21.1-pcl', linked_game_dir_mode='automatic' WHERE id='instance'")
++        .bind(dot.to_str().unwrap()).execute(&state.pool).await.unwrap();
++    let registered = PackLibrary::new(&state.pool);
++    let candidates = registered.candidates(&state.directories, relative).await;
++    assert_eq!(candidates.len(), 2);
++    assert_eq!(
++        candidates[0].canonicalize().unwrap(),
++        version.join(relative).canonicalize().unwrap()
++    );
++    assert_eq!(
++        candidates[1].canonicalize().unwrap(),
++        dot.join(relative).canonicalize().unwrap()
++    );
++    assert!(
++        registered
++            .candidates(&state.directories, "../resourcepacks/escape.zip")
++            .await
++            .is_empty()
++    );
++    state.pool.close().await;
++}
++
++#[tokio::test]
++async fn faye_registered_pack_is_verified_and_never_shared_for_writing() {
++    use sha2::{Digest, Sha512};
++    let (temp, state, _, _, root) = fixture().await;
++    let relative = "resourcepacks/Example+_no-fonts.zip";
++    let src = root.join(relative);
++    let dst = temp.path().join("candidate");
++    let payload = b"same public bytes";
++    let hash = format!("{:x}", Sha512::digest(payload));
++    let req = DownloadRequest::new(
++        "https://cdn.modrinth.com/data/test/versions/local/Example%2B_no-fonts.zip",
++        ResourceClass::Modrinth,
++    ).with_integrity(Integrity {
++        size: Some(payload.len() as u64),
++        sha1: Some(sha1_smol::Sha1::from(payload).hexdigest()),
++        sha512: Some(hash.clone()),
++        ..Default::default()
++    });
++    assert!(
++        !crate::state::content_store::object_path(&state.directories, &hash)
++            .exists()
++    );
++    let library = PackLibrary::new(&state.pool);
++    let semaphore = fetch::FetchSemaphore(tokio::sync::Semaphore::new(0));
++    // A matching name, a matching size or even just one matching digest
++    // must not authorize an install.
++    tokio::fs::write(&src, b"short").await.unwrap();
++    assert!(!try_local_copy(&req, &src, &dst).await.unwrap());
++    tokio::fs::write(&src, vec![0; payload.len()])
++        .await
++        .unwrap();
++    assert!(!try_local_copy(&req, &src, &dst).await.unwrap());
++    assert!(!dst.exists());
++    tokio::fs::write(&src, payload).await.unwrap();
++    let mut bad = req.clone();
++    bad.integrity.sha1 = Some("0".repeat(40));
++    assert!(!try_local_copy(&bad, &src, &dst).await.unwrap());
++    assert!(!dst.exists());
++    let stop = CancellationToken::new();
++    stop.cancel();
++    let mut stopped = req.clone();
++    stopped.cancellation = Some(stop);
++    assert!(try_local_copy(&stopped, &src, &dst).await.is_err());
++    assert!(!dst.exists());
++    tokio::time::timeout(
++        std::time::Duration::from_secs(3),
++        stage_from_library(
++            req,
++            &dst,
++            &state.directories,
++            &semaphore,
++            Some((&library, relative)),
++        ),
++    )
++    .await
++    .unwrap()
++    .unwrap();
++    assert_eq!(tokio::fs::read(&dst).await.unwrap(), payload);
++    tokio::fs::write(&dst, b"edits in destination instance")
++        .await
++        .unwrap();
++    assert_eq!(tokio::fs::read(&src).await.unwrap(), payload);
++    state.pool.close().await;
++}
++
+diff --git a/packages/app-lib/src/resources/plans/artifact_metadata.rs b/packages/app-lib/src/resources/plans/artifact_metadata.rs
+index 1c31ed6d475aee87042c3f20418a46b737422380..14629255854f64f5c205a9ad0f39bfb64215af3a 100644
+--- a/packages/app-lib/src/resources/plans/artifact_metadata.rs
++++ b/packages/app-lib/src/resources/plans/artifact_metadata.rs
+@@ -1,0 +2 @@
++// SPDX-FileCopyrightText: 2026 Faye Launcher contributors
+@@ -80 +81,3 @@ impl ArtifactMetadataReader for RuntimeArtifactMetadataReader {
+-        crate::util::fetch::download_to_path(
++        let publish = super::super::execution::content_digest(&request)
++            .map(str::to_owned);
++        super::super::execution::stage_public_download(
+@@ -82,0 +86 @@ impl ArtifactMetadataReader for RuntimeArtifactMetadataReader {
++            &state.directories,
+@@ -84 +87,0 @@ impl ArtifactMetadataReader for RuntimeArtifactMetadataReader {
+-            None,
+@@ -86,0 +90,16 @@ impl ArtifactMetadataReader for RuntimeArtifactMetadataReader {
++        if cancel.is_cancelled() {
++            return Err(ResourceError::Canceled);
++        }
++        if let Some(hash) = publish {
++            // Retain a verified, disposable local cache entry. Publishing is
++            // optional; a cache write failure must not break a valid plan.
++            if let Err(err) = crate::state::content_store::publish_verified(
++                &path,
++                &state.directories,
++                &hash,
++            )
++            .await
++            {
++                tracing::debug!(error=%err,"Could not cache preview archive");
++            }
++        }
+diff --git a/packages/app-lib/src/resources/search.rs b/packages/app-lib/src/resources/search.rs
+index a4d7011a0f17d11d2d97e55adf77d10c4267b8d8..3f5a5fa41537c7073825c76c3391023d9d75acc2 100644
+--- a/packages/app-lib/src/resources/search.rs
++++ b/packages/app-lib/src/resources/search.rs
+@@ -1,0 +2 @@
++// SPDX-FileCopyrightText: 2026 Faye Launcher contributors
+@@ -82,0 +84,31 @@ fn wiki_pair(
++// Only the first page of the two public rankings may use a recent disk
++// snapshot. Never relax freshness for filters, mixed sources, searches,
++// following a cursor, releases or files selected for installation.
++fn ranking_policy(
++    query: &ResourceSearchQuery,
++    first: bool,
++    allow_recent: Option<bool>,
++) -> CachePolicy {
++    if !first
++        || !query.text.is_empty()
++        || query.filter.is_some()
++        || query.sort != ResourceSearchSort::Downloads
++        || !query.categories.is_empty()
++        || !query.target.game_versions.is_empty()
++        || !query.target.loaders.is_empty()
++        || !query.target.channels.is_empty()
++        || !matches!(
++            query.types.as_slice(),
++            [ResourceType::ModPack | ResourceType::ResourcePack]
++        )
++        || query.sources.as_slice() != [SourceId::modrinth()]
++    {
++        return CachePolicy::UseFresh;
++    }
++    match allow_recent {
++        Some(true) => CachePolicy::StaleWhileRevalidate,
++        Some(false) => CachePolicy::ForceRefresh,
++        None => CachePolicy::UseFresh,
++    }
++}
++
+@@ -90,0 +123,15 @@ impl ResourceService {
++        self.search_with_recent_rankings(
++            query, cursor, request_id, cancel, None,
++        )
++        .await
++    }
++
++    pub async fn search_with_recent_rankings(
++        self: &Arc<Self>,
++        query: ResourceSearchQuery,
++        cursor: Option<String>,
++        request_id: RequestId,
++        cancel: &CancellationToken,
++        allow_recent: Option<bool>,
++    ) -> ResourceResult<ResourcePage<ResourceSearchResult>> {
++        let ranking = ranking_policy(&query, cursor.is_none(), allow_recent);
+@@ -261,0 +309,5 @@ impl ResourceService {
++                    let policy = if source.cursor.is_none() && !source.started {
++                        ranking
++                    } else {
++                        CachePolicy::UseFresh
++                    };
+@@ -268,10 +320 @@ impl ResourceService {
+-                        (
+-                            index,
+-                            self.query(
+-                                &id,
+-                                query,
+-                                CachePolicy::UseFresh,
+-                                cancel,
+-                            )
+-                            .await,
+-                        )
++                        (index, self.query(&id, query, policy, cancel).await)
+diff --git a/packages/app-lib/src/resources/service.rs b/packages/app-lib/src/resources/service.rs
+index 9978238ea59b3fddb63a75444a95e05eb9d843c6..8738d71c082530d4e87fe258f5ce1e0a3b08edf1 100644
+--- a/packages/app-lib/src/resources/service.rs
++++ b/packages/app-lib/src/resources/service.rs
+@@ -1,0 +2 @@
++// SPDX-FileCopyrightText: 2026 Faye Launcher contributors
+@@ -439,14 +440,22 @@ impl ResourceService {
+-                let (value, expired) =
+-                    if policy == CachePolicy::StaleWhileRevalidate {
+-                        self.cache
+-                            .get_with_freshness(&cache_key)
+-                            .await
+-                            .map(|(value, fresh)| (Some(value), !fresh))
+-                            .unwrap_or((None, false))
+-                    } else if let CachePolicy::RefreshSince(since) = policy {
+-                        (self.cache.get_since(&cache_key, since).await, false)
+-                    } else if policy == CachePolicy::OnlyCached {
+-                        (self.cache.get_any(&cache_key).await, false)
+-                    } else {
+-                        (self.cache.get(&cache_key).await, false)
+-                    };
++                let (value, expired) = if policy
++                    == CachePolicy::StaleWhileRevalidate
++                    && matches!(&query, ProviderQuery::Search { .. })
++                {
++                    self.cache
++                        .recent_search(&cache_key)
++                        .await
++                        .map(|(value, fresh)| (Some(value), !fresh))
++                        .unwrap_or((None, false))
++                } else if policy == CachePolicy::StaleWhileRevalidate {
++                    self.cache
++                        .get_with_freshness(&cache_key)
++                        .await
++                        .map(|(value, fresh)| (Some(value), !fresh))
++                        .unwrap_or((None, false))
++                } else if let CachePolicy::RefreshSince(since) = policy {
++                    (self.cache.get_since(&cache_key, since).await, false)
++                } else if policy == CachePolicy::OnlyCached {
++                    (self.cache.get_any(&cache_key).await, false)
++                } else {
++                    (self.cache.get(&cache_key).await, false)
++                };
+diff --git a/packages/app-lib/src/resources/tests.rs b/packages/app-lib/src/resources/tests.rs
+index d670153b8b06e3ff3891ce0c02de7fb73eda70b3..f8abc35e24342e899548eae5427ae1cf1f6922fe 100644
+--- a/packages/app-lib/src/resources/tests.rs
++++ b/packages/app-lib/src/resources/tests.rs
+@@ -1,0 +2 @@
++// SPDX-FileCopyrightText: 2026 Faye Launcher contributors
+@@ -2548,0 +2550,107 @@ async fn curseforge_manual_links_use_project_urls_and_unavailable_files_remain_u
++#[tokio::test]
++async fn faye_rankings_bound_disk_age_and_revalidate_without_blocking() {
++    let (_temp, cache) = cache().await;
++    let transport = FixtureTransport::new(|_, request| {
++        assert_eq!(request.path, "/search");
++        Ok(json!({
++            "hits":[{"project_id":"A1234567","title":"Resource Pack", "project_type":"resourcepack",
++            "slug":"sample-pack", "environment":["client_only"], "categories":["16x"], "versions":["1.21.1"]}],
++            "total_hits":1
++        }))
++    });
++    let service = ResourceService::new(
++        cache.clone(),
++        vec![Arc::new(ModrinthProvider::new(transport.clone()))],
++    )
++    .unwrap();
++    let probe = sqlx::SqlitePool::connect_with(
++        sqlx::sqlite::SqliteConnectOptions::new().filename(cache.path()),
++    )
++    .await
++    .unwrap();
++    let base = ipc::ResourceSearchQuery {
++        text: String::new(),
++        filter: None,
++        sources: vec![SourceId::modrinth()],
++        types: vec![ResourceType::ResourcePack],
++        categories: vec![],
++        target: target(),
++        sort: ipc::ResourceSearchSort::Downloads,
++        page_size: 20,
++    };
++    let read = |query, allow| {
++        let service = service.clone();
++        async move {
++            let page = service
++                .search_with_recent_rankings(
++                    query,
++                    None,
++                    RequestId::new("browse").unwrap(),
++                    &CancellationToken::new(),
++                    Some(allow),
++                )
++                .await
++                .unwrap();
++            assert!(
++                page.source_failures.is_empty(),
++                "{:?}",
++                page.source_failures
++            );
++            assert_eq!(page.entries.len(), 1);
++            assert_eq!(
++                page.entries[0].projects[0].game_versions,
++                vec!["1.21.1"]
++            );
++        }
++    };
++    let count = || transport.requests.lock().unwrap().len();
++    read(base.clone(), true).await;
++    read(base.clone(), true).await;
++    assert_eq!(count(), 1);
++    read(base.clone(), false).await;
++    assert_eq!(count(), 2);
++    // Age the persisted response and give it a recognizable title. A foreground
++    // network fetch must never be mistaken for reading the disk value.
++    let age = |hours: i64| {
++        let probe = probe.clone();
++        async move {
++            sqlx::query("UPDATE resource_cache_entries SET retrieved_at=?,expires_at=0,payload=replace(payload,'Resource Pack','Previous Pack')")
++                .bind(chrono::Utc::now().timestamp_micros() - hours * 3_600_000_000).execute(&probe).await.unwrap();
++        }
++    };
++    age(2).await;
++    let token = CancellationToken::new();
++    let timed = || {
++        service.search_with_recent_rankings(
++            base.clone(),
++            None,
++            RequestId::new("timed").unwrap(),
++            &token,
++            Some(true),
++        )
++    };
++    let stale = timed().await.unwrap();
++    assert_eq!(stale.entries[0].projects[0].title, "Previous Pack");
++    tokio::time::timeout(std::time::Duration::from_secs(8),async{
++        loop{
++            let replaced:i64=sqlx::query_scalar("SELECT COUNT(*) FROM resource_cache_entries WHERE payload LIKE '%Resource Pack%' AND expires_at>0").fetch_one(&probe).await.unwrap();
++            if replaced>0 {break}
++            tokio::time::sleep(std::time::Duration::from_millis(10)).await;
++        }
++    }).await.unwrap();
++    assert_eq!(count(), 3);
++    age(7).await;
++    assert_eq!(
++        timed().await.unwrap().entries[0].projects[0].title,
++        "Resource Pack"
++    );
++    assert_eq!(count(), 4);
++    // A keyword result always respects normal freshness even for an opted-in caller.
++    let mut keyword = base.clone();
++    keyword.text = "pack".into();
++    read(keyword.clone(), true).await;
++    age(1).await;
++    read(keyword, true).await;
++    assert_eq!(count(), 6);
++}
++
+diff --git a/packages/app-lib/src/scheduler/reconcile.rs b/packages/app-lib/src/scheduler/reconcile.rs
+index f626e5956b9e4142ae78d963999eedffed8ca1a2..6954f7a3da0a526e35d341e48bcff521850c5ed2 100644
+--- a/packages/app-lib/src/scheduler/reconcile.rs
++++ b/packages/app-lib/src/scheduler/reconcile.rs
+@@ -1,0 +2 @@
++// SPDX-FileCopyrightText: 2026 Faye Launcher contributors
+@@ -144,0 +146,16 @@ mod tests {
++    async fn seed_legacy_heartbeat(state: &State) {
++        let id = uuid::Uuid::new_v4().to_string();
++        let legacy = crate::state::telemetry_state::TelemetryState::new(
++            &state.persistence,
++        );
++        legacy
++            .heartbeat(
++                "2025-04-01".into(),
++                id.clone(),
++                serde_json::json!({"type":"heartbeat","event_id":id}),
++            )
++            .await
++            .unwrap();
++        assert_eq!(heartbeats(state).await, [id]);
++    }
++
+@@ -146 +163,2 @@ mod tests {
+-    async fn a_startup_reconciliation_runs_the_telemetry_cycle() {
++    async fn faye_startup_clears_legacy_telemetry_even_with_inherited_consent()
++    {
+@@ -148 +166 @@ mod tests {
+-        assert!(heartbeats(&state).await.is_empty());
++        seed_legacy_heartbeat(&state).await;
+@@ -150,4 +168,3 @@ mod tests {
+-        assert_eq!(
+-            heartbeats(&state).await.len(),
+-            1,
+-            "the startup entry reached the telemetry cycle"
++        assert!(
++            heartbeats(&state).await.is_empty(),
++            "discard the inherited event"
+@@ -154,0 +172,2 @@ mod tests {
++        at_startup(&state).await;
++        assert!(heartbeats(&state).await.is_empty(), "never requeue it");
+@@ -300 +319 @@ mod tests {
+-        assert!(heartbeats(&state).await.is_empty());
++        seed_legacy_heartbeat(&state).await;
+@@ -302 +321 @@ mod tests {
+-        assert_eq!(heartbeats(&state).await.len(), 1);
++        assert!(heartbeats(&state).await.is_empty());
 diff --git a/packages/app-lib/src/state/documents/settings.rs b/packages/app-lib/src/state/documents/settings.rs
 index 881a53a33ed2c47d4201d09b6c23aa7e4be1cf17..872dabd808263934fb6458e112395be2cbf2cacf 100644
 --- a/packages/app-lib/src/state/documents/settings.rs
@@ -3564,32 +4647,44 @@ index 54062e1c2b58bc7c087eaedba5b3033bcd8239f3..b40883992a9585e5a49dc9b1314ea374
 +    }
 +
 diff --git a/packages/app-lib/src/state/settings.rs b/packages/app-lib/src/state/settings.rs
-index 643adb4e816266ecedd20b25131934128fb4928e..83549809d6b7aa49b2fa5c16831114064a10f221 100644
+index 643adb4e816266ecedd20b25131934128fb4928e..6fc7457e5eefb81295666b91f9c59356148a94ee 100644
 --- a/packages/app-lib/src/state/settings.rs
 +++ b/packages/app-lib/src/state/settings.rs
-@@ -155 +155 @@ pub struct Settings {
+@@ -2,0 +3 @@
++// SPDX-FileCopyrightText: 2026 Faye Launcher contributors
+@@ -155 +156,2 @@ pub struct Settings {
 -    #[serde(default = "default_true")]
-+    #[serde(default)]
-@@ -391 +391 @@ impl Default for Settings {
++    // Legacy compatibility field only. Never opt a user into bypassing an author restriction.
++    #[serde(default, skip_deserializing)]
+@@ -391 +393 @@ impl Default for Settings {
 -            bypass_curseforge_download_restrictions: true,
 +            bypass_curseforge_download_restrictions: false,
-@@ -398 +398 @@ impl Default for Settings {
+@@ -398 +400 @@ impl Default for Settings {
 -            theme: Theme::Dark,
 +            theme: Theme::System,
-@@ -401 +401 @@ impl Default for Settings {
+@@ -401 +403 @@ impl Default for Settings {
 -            accent_color: AccentColor::Pink,
 +            accent_color: AccentColor::Blue,
-@@ -435 +435 @@ impl Default for Settings {
+@@ -435 +437 @@ impl Default for Settings {
 -            discord_rpc: true,
 +            discord_rpc: false,
+@@ -641,2 +643 @@ impl Settings {
+-            bypass_curseforge_download_restrictions: record
+-                .bypass_curseforge_download_restrictions,
++            bypass_curseforge_download_restrictions: false,
+@@ -898,2 +899 @@ impl Settings {
+-            bypass_curseforge_download_restrictions: settings
+-                .bypass_curseforge_download_restrictions,
++            bypass_curseforge_download_restrictions: false,
 @@ -1627,3 +1627,2 @@ mod tests {
 -    /// `Settings::default()` describes the row a fresh database has, so the
 -    /// migrations and this file cannot disagree about what an absent key reads
 -    /// as.
 +    /// Legacy imports retain the original upstream defaults. Faye's new
 +    /// document defaults must not change the historical SQLite baseline.
-@@ -1635 +1634,8 @@ mod tests {
+@@ -1635 +1634,9 @@ mod tests {
 -        let differing = differences(&Settings::default(), &row);
++        assert!(!row.bypass_curseforge_download_restrictions);
 +        let mut historical = Settings::default();
 +        assert_eq!(historical.theme.as_str(), "system");
 +        assert_eq!(historical.accent_color.as_str(), "blue");
@@ -3598,6 +4693,14 @@ index 643adb4e816266ecedd20b25131934128fb4928e..83549809d6b7aa49b2fa5c1683111406
 +        historical.accent_color = AccentColor::Pink;
 +        historical.discord_rpc = true;
 +        let differing = differences(&historical, &row);
+diff --git a/packages/app-lib/src/state/store/recovery_mode.rs b/packages/app-lib/src/state/store/recovery_mode.rs
+index 8247814a11f06eb3a20aff3ae294d57012836054..3c0029fa0ee725a7a54ea16b990a1507b0a90b90 100644
+--- a/packages/app-lib/src/state/store/recovery_mode.rs
++++ b/packages/app-lib/src/state/store/recovery_mode.rs
+@@ -195,0 +196,3 @@ mod tests {
++        // Test builds can use a branded directory suffix or a configured
++        // storage location. Inspect the directory actually initialized above.
++        let root = state.directories.settings_dir.clone();
 diff --git a/packages/app-lib/src/telemetry.rs b/packages/app-lib/src/telemetry.rs
 index 7e274f2252b20dcd7d8e1ca132b2fa328d87d7c3..f19e91ea1428289be05e7475daa2718e269f0e2f 100644
 --- a/packages/app-lib/src/telemetry.rs
@@ -3650,6 +4753,99 @@ index edcce853272279bfab43506b96a0ae1de11cf415..5ed261a4ce0eb5432242e03b5ca6a389
 @@ -651 +651 @@ pub(crate) const H2_DOWNLOAD_ASSET: &str = "asset";
 -pub(crate) const H2_DOWNLOAD_AXOLOTL_LAUNCHER: &str = "Axolotl Launcher";
 +pub(crate) const H2_DOWNLOAD_AXOLOTL_LAUNCHER: &str = "Faye Launcher";
+diff --git a/packages/app-lib/src/util/fetch/native.rs b/packages/app-lib/src/util/fetch/native.rs
+index 6a3725c9e6d8df28cab494e778f4714f89affb09..df85b200db7cdf4d794ec3c4fc3af93e368dd1b3 100644
+--- a/packages/app-lib/src/util/fetch/native.rs
++++ b/packages/app-lib/src/util/fetch/native.rs
+@@ -916,0 +917,8 @@ async fn run_native_route_attempts(
++        if let Some(error) =
++            crate::util::download::native_request::curseforge_edge_rejection(
++                response.url(),
++                status,
++            )
++        {
++            return Err(error);
++        }
+diff --git a/packages/app-lib/src/util/fetch/segmented.rs b/packages/app-lib/src/util/fetch/segmented.rs
+index 91d98aae0dcc7a4ed7914191b6fef89f2726b4fe..f73ba5ba76181c13b5ebdcb13116857ce1ae677a 100644
+--- a/packages/app-lib/src/util/fetch/segmented.rs
++++ b/packages/app-lib/src/util/fetch/segmented.rs
+@@ -1,0 +2 @@
++// SPDX-FileCopyrightText: 2026 Faye Launcher contributors
+@@ -278,0 +280,8 @@ pub(crate) async fn download_segment(
++        if let Some(error) =
++            crate::util::download::native_request::curseforge_edge_rejection(
++                response.url(),
++                response.status(),
++            )
++        {
++            return Err(SegmentDownloadError::Fatal(error));
++        }
+@@ -336,0 +346,13 @@ pub(crate) async fn download_segment(
++        // A multi-MiB "tail" can be the whole segment for a single pack.
++        // Resume larger stalls from the last received byte instead of racing
++        // duplicate bodies on the same slow connection.
++        let tail_threshold = if request.resource
++            == super::ResourceClass::Modrinth
++            && !request.batch_download
++            && request.integrity.sha512.is_some()
++            && super::is_official_modrinth_download_url(&request.url)
++        {
++            512 * 1024
++        } else {
++            TAIL_HEDGE_MIN_REMAINING.max(total_size / 10)
++        };
+@@ -354 +375,0 @@ pub(crate) async fn download_segment(
+-            let tail_threshold = TAIL_HEDGE_MIN_REMAINING.max(total_size / 10);
+diff --git a/packages/app-lib/src/util/fetch/tail.rs b/packages/app-lib/src/util/fetch/tail.rs
+index 5044e9e9e18127e36262d08d0468e2c1a16b45bb..4cec90fa8d00a46864e5d1fc66a05fd1f1da9858 100644
+--- a/packages/app-lib/src/util/fetch/tail.rs
++++ b/packages/app-lib/src/util/fetch/tail.rs
+@@ -1,0 +2 @@
++// SPDX-FileCopyrightText: 2026 Faye Launcher contributors
+@@ -131,0 +133,8 @@ async fn download_tail_candidate(
++    if let Some(error) =
++        crate::util::download::native_request::curseforge_edge_rejection(
++            response.url(),
++            response.status(),
++        )
++    {
++        return Err(SegmentDownloadError::Fatal(error));
++    }
+@@ -285 +294 @@ pub(crate) async fn race_tail_candidates(
+-            Err(error @ SegmentDownloadError::RateLimited(_)) => Err(error),
++            Err(error @ (SegmentDownloadError::RateLimited(_) | SegmentDownloadError::Fatal(_))) => Err(error),
+@@ -288 +297 @@ pub(crate) async fn race_tail_candidates(
+-                Err(error @ SegmentDownloadError::RateLimited(_)) => Err(error),
++                Err(error @ (SegmentDownloadError::RateLimited(_) | SegmentDownloadError::Fatal(_))) => Err(error),
+@@ -294 +303 @@ pub(crate) async fn race_tail_candidates(
+-            Err(error @ SegmentDownloadError::RateLimited(_)) => Err(error),
++            Err(error @ (SegmentDownloadError::RateLimited(_) | SegmentDownloadError::Fatal(_))) => Err(error),
+@@ -297 +306 @@ pub(crate) async fn race_tail_candidates(
+-                Err(error @ SegmentDownloadError::RateLimited(_)) => Err(error),
++                Err(error @ (SegmentDownloadError::RateLimited(_) | SegmentDownloadError::Fatal(_))) => Err(error),
+diff --git a/packages/ui/src/components/base/Slider.vue b/packages/ui/src/components/base/Slider.vue
+index 61a6238a5b5a1d3edbc56f99698f0f99dd0137a3..48a145ca41f20ee52226318e7578bae9173fc07d 100644
+--- a/packages/ui/src/components/base/Slider.vue
++++ b/packages/ui/src/components/base/Slider.vue
+@@ -32,0 +33 @@
++                :aria-label="ariaLabel"
+@@ -55,0 +57 @@
++            :aria-label="ariaLabel"
+@@ -73,0 +76 @@ interface Props {
++    ariaLabel?: string
+@@ -160,0 +164,3 @@ const onInput = (event: Event) => {
++    height: 1.5rem;
++    margin-block: -0.625rem;
++    vertical-align: middle;
+@@ -176 +182,6 @@ const onInput = (event: Event) => {
+-        100% 100% no-repeat;
++        center / 100% 0.25rem no-repeat;
++
++    &:focus-visible {
++        outline: 2px solid var(--color-brand);
++        outline-offset: 1px;
++    }
 diff --git a/packages/ui/src/components/base/StyledInput.vue b/packages/ui/src/components/base/StyledInput.vue
 index dbccc1aa2df2fce9d784d95399f57f9bb1990c01..7e548c1703772343d0f58f66812b45a042d2dda0 100644
 --- a/packages/ui/src/components/base/StyledInput.vue
@@ -3693,6 +4889,67 @@ index c82e8eecbf4ff4ffb285b0cf1a5999dead255c73..cd9e9a285051eb2e1450598adaadc470
 @@ -6 +6 @@
 -    <div class="flex flex-col gap-4">
 +    <div class="import-options flex flex-col gap-4">
+diff --git a/packages/ui/src/components/search/SearchFilterOption.vue b/packages/ui/src/components/search/SearchFilterOption.vue
+index ffb1d39a8947e21191d88bdf8b7ee72e88734505..1cd90052a57259afe37955419fdbb0911a1fe91d 100644
+--- a/packages/ui/src/components/search/SearchFilterOption.vue
++++ b/packages/ui/src/components/search/SearchFilterOption.vue
+@@ -30,0 +31,5 @@
++            :aria-label="
++                [formatMessage(messages.excludeTooltip), option.formatted_name || option.id].join(
++                    ' ',
++                )
++            "
+diff --git a/packages/ui/src/components/skin/SkinLikeTextButton.vue b/packages/ui/src/components/skin/SkinLikeTextButton.vue
+index 5e2d86efaf4bd8743383ac5db78aefde15e1c283..38b3072c66683715d0938f1197a2bd474e27189d 100644
+--- a/packages/ui/src/components/skin/SkinLikeTextButton.vue
++++ b/packages/ui/src/components/skin/SkinLikeTextButton.vue
+@@ -6 +6 @@
+-import { computed, useTemplateRef } from 'vue'
++import { computed, useId, useTemplateRef } from 'vue'
+@@ -7,0 +8 @@ import { computed, useTemplateRef } from 'vue'
++const labelId = useId()
+@@ -78,0 +80 @@ defineExpose({ getRootElement })
++            :aria-labelledby="tooltip ? undefined : labelId"
+@@ -93 +95 @@ defineExpose({ getRootElement })
+-                <span class="text-base font-semibold leading-6">
++                <span :id="labelId" class="text-base font-semibold leading-6">
+diff --git a/packages/ui/src/layouts/shared/browse-tab/composables/use-browse-search.ts b/packages/ui/src/layouts/shared/browse-tab/composables/use-browse-search.ts
+index 6bc8adfa3d91e05092036a0a3ccd7ab2d8122ffa..501b5b834b5f092162b29a088d5215ef1d47de3f 100644
+--- a/packages/ui/src/layouts/shared/browse-tab/composables/use-browse-search.ts
++++ b/packages/ui/src/layouts/shared/browse-tab/composables/use-browse-search.ts
+@@ -91 +91 @@ export interface BrowseSearchState {
+-    refreshSearch: () => Promise<void>
++    refreshSearch: (reuseCache?: boolean) => Promise<void>
+diff --git a/packages/ui/src/layouts/shared/files-tab/components/FileTableHeader.vue b/packages/ui/src/layouts/shared/files-tab/components/FileTableHeader.vue
+index bb8d48d2a2e942101f25a1403e62b289cbb82b74..9d6254341b115ea4aab50783a06b046fe28270fd 100644
+--- a/packages/ui/src/layouts/shared/files-tab/components/FileTableHeader.vue
++++ b/packages/ui/src/layouts/shared/files-tab/components/FileTableHeader.vue
+@@ -7 +6,0 @@
+-        aria-hidden="true"
+@@ -16,0 +16 @@
++                :aria-label="formatMessage(commonMessages.selectAllLabel)"
+@@ -22 +22,2 @@
+-                class="flex appearance-none items-center gap-1.5 border-0 bg-transparent p-0 font-semibold hover:text-[var(--color-text-default)]"
++                type="button"
++                class="h-9 flex appearance-none items-center gap-1.5 border-0 bg-transparent p-0 font-semibold hover:text-[var(--color-text-default)]"
+@@ -45 +46,2 @@
+-                class="hidden w-[100px] appearance-none items-center justify-start gap-1 border-0 bg-transparent p-0 font-semibold hover:text-[var(--color-text-default)] @[800px]:flex"
++                type="button"
++                class="h-9 hidden w-[100px] appearance-none items-center justify-start gap-1 border-0 bg-transparent p-0 font-semibold hover:text-[var(--color-text-default)] @[800px]:flex"
+@@ -66 +68,2 @@
+-                class="hidden w-[160px] appearance-none items-center justify-start gap-1 border-0 bg-transparent p-0 font-semibold hover:text-[var(--color-text-default)] @[800px]:flex"
++                type="button"
++                class="h-9 hidden w-[160px] appearance-none items-center justify-start gap-1 border-0 bg-transparent p-0 font-semibold hover:text-[var(--color-text-default)] @[800px]:flex"
+@@ -87 +90,2 @@
+-                class="hidden w-[160px] appearance-none items-center justify-start gap-1 border-0 bg-transparent p-0 font-semibold hover:text-[var(--color-text-default)] @[800px]:flex"
++                type="button"
++                class="h-9 hidden w-[160px] appearance-none items-center justify-start gap-1 border-0 bg-transparent p-0 font-semibold hover:text-[var(--color-text-default)] @[800px]:flex"
+diff --git a/packages/ui/src/layouts/shared/files-tab/components/FileTableRow.vue b/packages/ui/src/layouts/shared/files-tab/components/FileTableRow.vue
+index 9556695b4b192384dddbdff6103ad5179f6cac1d..daa9e85c717b09e0c2add02abd79a6eb1a53fe0f 100644
+--- a/packages/ui/src/layouts/shared/files-tab/components/FileTableRow.vue
++++ b/packages/ui/src/layouts/shared/files-tab/components/FileTableRow.vue
+@@ -19,0 +20 @@
++                :description="name"
 diff --git a/packages/ui/src/locales/en-US/index.json b/packages/ui/src/locales/en-US/index.json
 index 23c14808acf9a861dc7c40d785afe62c56dbc67e..0d1bde290e78a726f9c24e45312b9f48e2780403 100644
 --- a/packages/ui/src/locales/en-US/index.json
@@ -3720,6 +4977,13 @@ index e7c3a7bb31b2d9903606920edd222c59a8150d15..524f2c00ce8e0b744399754889633ae2
 @@ -4155 +4155 @@
 -    "message": "Axolotl 缓存"
 +    "message": "Faye 缓存"
+diff --git a/packages/ui/src/utils/search.ts b/packages/ui/src/utils/search.ts
+index 93a79033dbdbf992df1250f1afccb64bfb2ee30c..250e050b942dcac1dc4d58533eda015ea0ac1708 100644
+--- a/packages/ui/src/utils/search.ts
++++ b/packages/ui/src/utils/search.ts
+@@ -944,0 +945,2 @@ export function useSearch(
++                // App routing context accompanies the search but is not a filter.
++                if (['source', 'i', 'from', 'b', 'sid', 'wid', 'shi'].includes(key)) continue
 diff --git a/scripts/axolotl/sync-blockbench-skin-editor.mjs b/scripts/axolotl/sync-blockbench-skin-editor.mjs
 index 93022faa437a2ee10125d18701bb79aa83fa59c3..6858a73938e280042622b67dde617a31c44676b5 100644
 --- a/scripts/axolotl/sync-blockbench-skin-editor.mjs

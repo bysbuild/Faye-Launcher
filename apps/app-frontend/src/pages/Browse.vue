@@ -57,6 +57,11 @@ import BrowseInstanceSelector from '@/components/browse/BrowseInstanceSelector.v
 import SundialCard from '@/components/browse/SundialCard.vue'
 import { cfSettingsUrl } from '@/components/faye/curseforge'
 import { discoveryDrafts } from '@/components/faye/discovery'
+import {
+    compactDiscoveryQuery,
+    discoveryCache,
+    readFilterOptions,
+} from '@/components/faye/discoveryRequests'
 import FayeContextHeading from '@/components/faye/FayeContextHeading.vue'
 import FayeMapHub from '@/components/faye/FayeMapHub.vue'
 import { currentGame } from '@/components/faye/model'
@@ -282,16 +287,16 @@ const mcArchiveGameVersions = ref<McArchiveGameVersion[]>([])
 async function loadFilterMetadata(type: ProjectType, source: BrowseContentSource) {
     if (type === WORLD_BROWSE_PROJECT_TYPE) return
     const requests: Promise<unknown>[] = [
-        get_game_versions().then((versions) => {
+        readFilterOptions<Labrinth.Tags.v2.GameVersion>(get_game_versions).then((versions) => {
             if (!isUnmounted) availableGameVersions.value = versions
         }),
     ]
     if (source !== 'mcarchive' && source !== 'planet_minecraft') {
         requests.push(
-            get_categories().then((result) => {
+            readFilterOptions<Labrinth.Tags.v2.Category>(get_categories).then((result) => {
                 if (!isUnmounted) categories.value = result
             }),
-            get_loaders().then((result) => {
+            readFilterOptions<Labrinth.Tags.v2.Loader>(get_loaders).then((result) => {
                 if (!isUnmounted) loaders.value = result
             }),
         )
@@ -567,6 +572,7 @@ let instanceContextVersion = 0
 async function initInstanceContext() {
     const version = ++instanceContextVersion
     initialInstanceFilterPromise = Promise.resolve()
+    isServerInstance.value = false
     initialInstalledProjectsPromise = Promise.resolve(false)
     const requestedInstanceId = route.query.i
     const isCurrent = () =>
@@ -613,34 +619,26 @@ async function initInstanceContext() {
             loader: instance.value?.loader,
             gameVersion: instance.value?.game_version,
         })
-
-        isServerInstance.value = isServerProjectLink(instance.value?.link)
-        const projectId = instanceServerProjectId(instance.value?.link)
-        if (projectId) {
-            debugLog('checking linked project for server status', projectId)
-            initialInstanceFilterPromise = get_project_v3(projectId, 'must_revalidate')
-                .then((projectV3) => {
-                    if (isCurrent() && projectV3?.minecraft_server != null) {
-                        debugLog('instance is a server instance')
-                        isServerInstance.value = true
-                    }
-                })
-                .catch((error) => {
-                    handleError(error)
-                    throw error
-                })
-        }
     }
-    const activeProjectId = instanceServerProjectId(activeInstance.value?.link)
-    if (!instance.value && activeProjectId) {
-        isServerInstance.value = isServerProjectLink(activeInstance.value?.link)
-        initialInstanceFilterPromise = get_project_v3(activeProjectId, 'must_revalidate')
-            .then((projectV3) => {
-                if (isCurrent()) isServerInstance.value = projectV3?.minecraft_server != null
+
+    // Current server links already carry this information. Older Modrinth
+    // links may still point to servers. An unrelated project lookup must not
+    // block the public rankings or undo a more recent target selection.
+    const selected = activeInstance.value
+    isServerInstance.value = isServerProjectLink(selected?.link)
+    const legacyId = instanceServerProjectId(selected?.link)
+    if (!isServerInstance.value && legacyId) {
+        initialInstanceFilterPromise = get_project_v3(legacyId, 'stale_while_revalidate')
+            .then((project) => {
+                if (
+                    isCurrent() &&
+                    selected?.id === activeInstance.value?.id &&
+                    project?.minecraft_server != null
+                )
+                    isServerInstance.value = true
             })
-            .catch((error) => {
-                handleError(error)
-                throw error
+            .catch(() => {
+                // A missing legacy project cannot make local instances unusable.
             })
     }
 
@@ -649,7 +647,6 @@ async function initInstanceContext() {
         instanceHideInstalled.value = route.query.ai === 'true'
     }
     initialInstalledProjectsPromise = refreshInstalledProjectIds()
-    await initialInstanceFilterPromise
 }
 
 const instanceFilters = computed(() => {
@@ -1235,6 +1232,7 @@ function setProjectInstalling(projectId: string, installing: boolean, instanceId
 
 async function selectTargetInstance(target: GameInstance) {
     contentSelection.setTarget(target)
+    isServerInstance.value = isServerProjectLink(target.link)
     newlyInstalled.value = []
     hiddenInstanceProjectIds.value = new Set()
     hiddenInstanceProjectIdsInitialized.value = false
@@ -1700,7 +1698,7 @@ function resourceEnvironmentSides(environments: string[]): {
 const resourceSearchNotice = computed(
     () => searchState.committed.value?.response.resourceNotice ?? '',
 )
-const resourceSearchPages = new ResourceSearchPages(resourceSearch)
+const resourceSearchPages = new ResourceSearchPages(resourceSearch, discoveryCache)
 
 async function search(requestParams: string, signal: AbortSignal) {
     const params = new URLSearchParams(requestParams)
@@ -1789,7 +1787,7 @@ async function search(requestParams: string, signal: AbortSignal) {
         pageSize: limit,
     }
     const page = await resourceSearchPages.get(
-        query,
+        compactDiscoveryQuery(query),
         Math.floor(Number(params.get('offset') ?? 0) / limit),
         signal,
     )
@@ -2153,6 +2151,27 @@ function toggleTranslation() {
     toggleResultTranslation()
 }
 
+// The default lists don't consume any of the version/category options.
+// Resolve real filters before querying, but keep a slow filter service
+// independent from an otherwise usable catalogue.
+async function startFilterOptions(
+    type: ProjectType,
+    source: BrowseContentSource,
+    initial: boolean,
+) {
+    const memory = getBrowseFilterMemory(type)
+    const needsOptions =
+        type === 'server' ||
+        (initial && hasExplicitFilterQuery()) ||
+        !!memory?.filters.length ||
+        !!memory?.overriddenProvidedFilterTypes?.length ||
+        (!initial && type === initializedFilterType && !!searchState.currentFilters.value.length) ||
+        combinedProvidedFilters.value.some((filter) => filter.type !== 'project_id')
+    const request = prepareFilterMetadata(type, source)
+    if (needsOptions) await request
+    else void request.catch(() => {})
+}
+
 let sourceRequestVersion = 0
 let initializedFilterType = projectType.value
 let initializedFilterSource = contentSource.value
@@ -2183,7 +2202,7 @@ async function prepareBrowseContext(previousType = projectType.value) {
         } finally {
             normalizingSource = false
         }
-        await prepareFilterMetadata(type, contentSource.value)
+        await startFilterOptions(type, contentSource.value, false)
         if (version !== sourceRequestVersion || isUnmounted) return
         if (type !== initializedFilterType) applyRememberedFilters(type, true)
         else if (contentSource.value !== initializedFilterSource) {
@@ -2198,7 +2217,7 @@ async function prepareBrowseContext(previousType = projectType.value) {
         initializedFilterSource = contentSource.value
         searchEnabled.value = !mapHub.value
         if (mapHub.value) searchState.loading.value = false
-        else await searchState.refreshSearch()
+        else await searchState.refreshSearch(true)
     } catch (error) {
         if (version !== sourceRequestVersion || isUnmounted) return
         searchState.loading.value = false
@@ -2320,16 +2339,15 @@ async function initializeBrowse() {
                 sourceBeforeWorldMapBrowse.value = capability.configured
                     ? (getLastBrowseContentSource() ?? 'all')
                     : 'modrinth'
-            const memory = getBrowseFilterMemory(projectType.value)
-            const metadataRequest = prepareFilterMetadata()
-            const requiresFilterMetadata =
-                hasExplicitFilterQuery() ||
-                !!memory?.filters.length ||
-                !!activeInstance.value ||
-                projectType.value === 'server'
-            if (requiresFilterMetadata) await metadataRequest
-            else void metadataRequest.catch(() => {})
-            await initialInstanceFilterPromise
+            const options = startFilterOptions(projectType.value, contentSource.value, true)
+            if (
+                instance.value ||
+                (projectType.value !== 'modpack' && projectType.value !== 'resourcepack')
+            ) {
+                await Promise.all([options, initialInstanceFilterPromise])
+            } else {
+                await options
+            }
             if (instanceHideInstalled.value) {
                 await initialInstalledProjectsPromise
                 if (activeInstance.value && installedProjectIds.value === null)
@@ -2359,7 +2377,7 @@ async function initializeBrowse() {
             browseInitialized.value = true
             searchEnabled.value = !mapHub.value
             if (mapHub.value) searchState.loading.value = false
-            else await searchState.refreshSearch()
+            else await searchState.refreshSearch(true)
             if (pendingRouteInstanceSwitch.value) {
                 instanceSelector.value?.requestSwitch(pendingRouteInstanceSwitch.value)
                 pendingRouteInstanceSwitch.value = null

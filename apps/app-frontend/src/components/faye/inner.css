@@ -513,3 +513,10 @@ html.faye-still .faye-profile {
         transition: none !important;
     }
 }
+
+.faye-inner button.faye-project-more,
+.faye-inner .faye-project-more > button {
+    min-width: 2.5rem;
+    min-height: 2.5rem;
+    border-radius: 50%;
+}

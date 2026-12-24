@@ -58,10 +58,24 @@
                 <ProjectBackgroundGradient :project="data" />
             </Teleport>
             <BrowseInstallHeader
-                v-if="fromInstanceContent && cartInstallContext"
+                v-if="activeTab !== 'files' && fromInstanceContent && cartInstallContext"
                 :install-context="cartInstallContext"
             />
+            <FayeFileHeader
+                v-if="activeTab === 'files'"
+                :title="data.title"
+                :icon="data.icon_url"
+                source="CurseForge"
+                :author="project?.authors?.[0]?.name"
+                :target="fileTarget"
+                :pack="projectType === 'modpack'"
+                :resolving="selectingTarget && projectType !== 'modpack'"
+                :fixed="!!instanceId"
+                :blocked="!!pendingFile"
+                @choose="browseInstanceSelector?.show()"
+            />
             <ProjectHeader
+                v-else
                 :project="data"
                 :show-followers="false"
                 :translated-title="translationActive ? translations.title : undefined"
@@ -92,7 +106,12 @@
                         type="colored"
                         color="brand"
                         size="xl"
-                        :disabled="installing || cartProjectInstalling || !filesReady"
+                        :disabled="
+                            installing ||
+                            cartProjectInstalling ||
+                            !filesReady ||
+                            project?.allowModDistribution === false
+                        "
                         @click="installSelected(null)"
                         ><SpinnerIcon v-if="installing" class="animate-spin" />
                         <PlusIcon v-else-if="isWorldMap || cartProjectSelected" />
@@ -112,6 +131,7 @@
                         }}
                     </Button>
                     <OverflowMenu
+                        class="faye-project-more"
                         :tooltip="formatMessage(commonMessages.moreOptionsButton)"
                         :options="[
                             ...(favoriteSupported
@@ -183,7 +203,12 @@
                 :selected-count="contentSelection.selectedCount.value"
                 :install-current="contentSelection.installSelected"
                 :clear-current="contentSelection.clear"
-                @select="contentSelection.setTarget"
+                @select="
+                    (game) => {
+                        contentSelection.setTarget(game)
+                        void contentSelection.refreshInstalledIdentities().catch(handleError)
+                    }
+                "
             />
 
             <div v-if="filesFailed || tagsFailed" role="alert" class="flex items-center gap-3">
@@ -193,11 +218,20 @@
                 }}</Button>
             </div>
             <NavTabs
+                replace
                 route-sync
                 :links="[
                     {
-                        label: formatMessage(messages.description),
+                        label: ft('filesTab'),
                         href: projectDescriptionHref,
+                        shown: managedProjectType || isWorldMap,
+                    },
+                    {
+                        label: formatMessage(messages.description),
+                        href:
+                            managedProjectType || isWorldMap
+                                ? projectAboutHref
+                                : projectDescriptionHref,
                     },
                     {
                         label: formatMessage(messages.versions),
@@ -215,7 +249,34 @@
                 ]"
             />
 
-            <Changelog v-if="activeTab === 'changelog'" :project="data" source="curseforge" />
+            <FayeProjectFiles
+                v-if="activeTab === 'files' && (!filesFailed || filesReady)"
+                :key="data.id"
+                :releases="versions"
+                :kind="projectType"
+                :target="fileTarget"
+                :loading="versionsLoading"
+                :more="filesReady && !filesComplete"
+                :resolving="selectingTarget && projectType !== 'modpack'"
+                :busy="
+                    installing ||
+                    !filesReady ||
+                    cartProjectInstalling ||
+                    (instanceId !== null && !fileTarget && projectType !== 'modpack')
+                "
+                :pending="pendingFile"
+                :queued="
+                    fileTarget ? contentSelection.queuedFile(fileTarget.id, cartProjectKey) : null
+                "
+                :installed="
+                    fileTarget
+                        ? contentSelection.installedFile(fileTarget.id, cartProjectKey)
+                        : null
+                "
+                @install="installFile"
+                @history="loadAllProjectFiles(Number(route.params.id))"
+            />
+            <Changelog v-else-if="activeTab === 'changelog'" :project="data" source="curseforge" />
             <Gallery
                 v-else-if="activeTab === 'gallery'"
                 :project="data"
@@ -249,8 +310,12 @@
                         icon-only
                         type="quiet"
                         :color="isWorldMap ? 'brand' : 'green'"
-                        :disabled="installing"
-                        @click.stop="installSelected(version.id)"
+                        :disabled="
+                            installing ||
+                            !versions.some((file) => file.id === version.id && file.available)
+                        "
+                        :aria-label="ft('fileInstall') + ' ' + version.name"
+                        @click.stop="installFile(version.id)"
                     >
                         <PlusIcon v-if="isWorldMap" />
                         <DownloadIcon v-else />
@@ -331,6 +396,10 @@ import { computed, onScopeDispose, ref, shallowRef, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
 import BrowseInstanceSelector from '@/components/browse/BrowseInstanceSelector.vue'
+import FayeFileHeader from '@/components/faye/FayeFileHeader.vue'
+import FayeProjectFiles from '@/components/faye/FayeProjectFiles.vue'
+import { useFayeText } from '@/components/faye/messages'
+import { selectedFile } from '@/components/faye/quickFile'
 import ResourceDescription from '@/components/ui/ResourceDescription.vue'
 import TranslatedProjectDescription from '@/components/ui/TranslatedProjectDescription.vue'
 import { useContentFavorites } from '@/composables/useContentFavorites'
@@ -377,6 +446,7 @@ import Changelog from './Changelog.vue'
 import Gallery from './Gallery.vue'
 import UpgradeProjectReturnBar from './UpgradeProjectReturnBar.vue'
 
+const ft = useFayeText()
 const route = useRoute()
 const previewTitle = computed(() => readProjectPreviewTitle(route.path))
 const router = useRouter()
@@ -592,6 +662,17 @@ const cartEligible = computed(
         (fromBrowse.value || instanceContentTarget.value !== null) &&
         ['mod', 'resourcepack', 'shader', 'datapack', 'world'].includes(projectType.value),
 )
+const pendingFile = ref<string | null>(null)
+const selectingTarget = ref(false)
+const fileTarget = computed(() =>
+    projectType.value === 'modpack'
+        ? null
+        : instanceId.value
+          ? (contentSelection.instances.value.find(
+                (instance) => instance.id === instanceId.value,
+            ) ?? null)
+          : contentSelection.targetInstance.value,
+)
 const cartProjectKey = computed(() =>
     project.value ? makeContentSelectionKey('curseforge', project.value.id.toString()) : '',
 )
@@ -674,7 +755,10 @@ const minecraftVersions = computed(() => {
 })
 
 type CurseForgeGalleryImage = Labrinth.Projects.v2.GalleryImage & { raw_url?: string }
-type CurseForgeVersionView = Labrinth.Versions.v2.Version & { displayUrlEnding: string }
+type CurseForgeVersionView = Labrinth.Versions.v2.Version & {
+    displayUrlEnding: string
+    available: boolean
+}
 type CurseForgeProjectView = Omit<
     Labrinth.Projects.v2.Project,
     | 'project_type'
@@ -793,7 +877,8 @@ const versions = computed<CurseForgeVersionView[]>(() =>
             date_published: file.fileDate,
             downloads: file.downloadCount,
             game_versions: gameVersions,
-            loaders: loaders.length ? loaders : projectLoaders.value,
+            available: file.isAvailable && project.value?.allowModDistribution !== false,
+            loaders,
             files: [
                 {
                     filename: file.fileName,
@@ -816,6 +901,8 @@ const activeTab = computed(() => {
     if (route.path.endsWith('/changelog')) return 'changelog'
     if (route.path.endsWith('/versions')) return 'versions'
     if (route.path.endsWith('/gallery')) return 'gallery'
+    if (route.name === 'CurseForgeProject' && (managedProjectType.value || isWorldMap.value))
+        return 'files'
     return 'description'
 })
 
@@ -832,6 +919,9 @@ function buildProjectHref(path: string) {
     return query ? `${path}?${query}` : path
 }
 
+const projectAboutHref = computed(() =>
+    buildProjectHref(`/project/curseforge/${route.params.id}/about`),
+)
 const projectDescriptionHref = computed(() =>
     buildProjectHref(`/project/curseforge/${route.params.id}`),
 )
@@ -847,6 +937,8 @@ const projectGalleryHref = computed(() =>
 
 async function loadProject(projectId: number) {
     const requestVersion = ++projectRequestVersion
+    pendingFile.value = null
+    installing.value = false
     filesRequestVersion++
     translationRequestVersion++
     translationActive.value = false
@@ -993,13 +1085,27 @@ watch([activeTab, () => project.value?.id, filesReady], ([tab, projectId, ready]
 })
 
 watch(
-    [fromBrowse, fromInstanceContent, instanceId],
+    [fromBrowse, fromInstanceContent, instanceId, () => route.params.id],
     async ([fromBrowseEnabled, fromInstanceContentEnabled, preferredInstanceId]) => {
-        if (fromBrowseEnabled || fromInstanceContentEnabled) {
+        if (
+            fromBrowseEnabled ||
+            fromInstanceContentEnabled ||
+            preferredInstanceId ||
+            route.name === 'CurseForgeProject' ||
+            route.name === 'CurseForgeProjectVersions'
+        ) {
             const version = projectRequestVersion
             const isCurrent = () =>
                 version === projectRequestVersion && instanceId.value === preferredInstanceId
-            await contentSelection.refreshInstances(preferredInstanceId, isCurrent)
+            selectingTarget.value = true
+            try {
+                await contentSelection.refreshInstances(preferredInstanceId, isCurrent)
+            } catch (error) {
+                if (isCurrent()) handleError(error)
+                return
+            } finally {
+                if (isCurrent()) selectingTarget.value = false
+            }
             if (!isCurrent()) return
             if (fromInstanceContentEnabled && preferredInstanceId) {
                 const preferredInstance = contentSelection.instances.value.find(
@@ -1007,13 +1113,90 @@ watch(
                 )
                 if (preferredInstance) contentSelection.setTarget(preferredInstance)
             }
+            void contentSelection.refreshInstalledIdentities().catch(handleError)
         }
     },
     { immediate: true },
 )
 
+async function installFile(id: string) {
+    if (
+        !project.value ||
+        pendingFile.value ||
+        !filesReady.value ||
+        cartProjectInstalling.value ||
+        installing.value ||
+        !versions.value.some((v) => v.id === id && v.available)
+    )
+        return
+    if (
+        projectType.value !== 'modpack' &&
+        (selectingTarget.value || (instanceId.value && !fileTarget.value))
+    )
+        return
+    pendingFile.value = id
+    const selectedKey = cartProjectKey.value
+    const requestVersion = projectRequestVersion
+    const target = fileTarget.value?.id ?? null
+    const settle = (release?: string) => {
+        if (requestVersion !== projectRequestVersion || pendingFile.value !== id) return
+        pendingFile.value = null
+        installing.value = false
+        if (
+            release &&
+            target &&
+            target === contentSelection.targetInstance.value?.id &&
+            contentSelection.items.value.get(cartProjectKey.value)?.versionId === id
+        ) {
+            contentSelection.remove(cartProjectKey.value)
+        }
+    }
+    installing.value = true
+    try {
+        if (isWorldMap.value) {
+            await installCurseForgeWorld(project.value.id, id, target, 'ProjectPage', settle)
+        } else {
+            await installCurseForge(
+                project.value.id.toString(),
+                id,
+                target,
+                'ProjectPage',
+                settle,
+                (profile) => router.push(`/instance/${profile}`),
+                {
+                    onQueued: (jobId: string) => {
+                        if (target) contentSelection.recordFileJob(target, selectedKey, id, jobId)
+                    },
+                    quickFile:
+                        activeTab.value === 'files'
+                            ? selectedFile(
+                                  'curseforge',
+                                  String(project.value.id),
+                                  project.value.name,
+                                  fileTarget.value,
+                                  versions.value.find((v) => v.id === id),
+                                  files.value
+                                      .find((f) => String(f.id) === id)
+                                      ?.hashes?.find((h) => h.algo === 1)?.value,
+                              )
+                            : undefined,
+                },
+            )
+        }
+    } catch (error) {
+        settle()
+        handleError(error)
+    }
+}
+
 async function installSelected(fileId: string | null) {
-    if (!project.value || !filesReady.value || installing.value) return
+    if (
+        !project.value ||
+        !filesReady.value ||
+        installing.value ||
+        project.value.allowModDistribution === false
+    )
+        return
     if (cartEligible.value && !contentSelection.targetInstance.value) {
         await contentSelection.refreshInstances()
         browseInstanceSelector.value?.show()

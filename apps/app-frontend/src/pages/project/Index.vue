@@ -79,12 +79,19 @@
         </Teleport>
         <div class="flex flex-col gap-4 p-6">
             <div
-                v-if="projectInstallContext && projectInstallContext.showInstallHeader !== false"
+                v-if="
+                    !fileHome &&
+                    projectInstallContext &&
+                    projectInstallContext.showInstallHeader !== false
+                "
                 class="sticky top-0 z-20 -mx-6 -mt-6 rounded-tl-[--radius-xl] border-0 border-b border-solid border-surface-5 bg-[color-mix(in_srgb,var(--surface-1-opaque,var(--surface-1))_20%,transparent)] p-3 backdrop-blur-xl"
             >
                 <BrowseInstallHeader :install-context="projectInstallContext" />
             </div>
-            <InstanceIndicator v-if="instance && !projectInstallContext" :instance="instance" />
+            <InstanceIndicator
+                v-if="!fileHome && instance && !projectInstallContext"
+                :instance="instance"
+            />
             <template v-if="data">
                 <Teleport
                     v-if="themeStore.featureFlags.project_background"
@@ -92,7 +99,22 @@
                 >
                     <ProjectBackgroundGradient :project="data" />
                 </Teleport>
+                <FayeFileHeader
+                    v-if="fileHome"
+                    :title="data.title"
+                    :icon="data.icon_url"
+                    source="Modrinth"
+                    :author="fileAuthor"
+                    :target="fileTarget"
+                    :pack="data.project_type === 'modpack'"
+                    :resolving="fileTargetPending"
+                    :fixed="!!route.query.i"
+                    :blocked="!!pendingFile"
+                    @choose="browseInstanceSelector?.show()"
+                    @contextmenu.prevent.stop="handleRightClick"
+                />
                 <ProjectHeader
+                    v-else
                     :project="data"
                     :project-v3="projectV3"
                     :ping="serverPing"
@@ -154,6 +176,7 @@
                             ><PlusIcon />
                         </Button>
                         <OverflowMenu
+                            class="faye-project-more"
                             :tooltip="formatMessage(commonMessages.moreOptionsButton)"
                             :options="[
                                 {
@@ -261,6 +284,7 @@
                         </Transition>
                         -->
                         <OverflowMenu
+                            class="faye-project-more"
                             :tooltip="formatMessage(commonMessages.moreOptionsButton)"
                             :options="[
                                 {
@@ -356,11 +380,17 @@
                     >
                 </div>
                 <NavTabs
+                    replace
                     route-sync
                     :links="[
                         {
-                            label: formatMessage(commonProjectSettingsMessages.description),
+                            label: ft('filesTab'),
                             href: projectDescriptionHref,
+                            shown: !isServerProject,
+                        },
+                        {
+                            label: formatMessage(commonProjectSettingsMessages.description),
+                            href: isServerProject ? projectDescriptionHref : projectAboutHref,
                         },
                         {
                             label: formatMessage(commonProjectSettingsMessages.versions),
@@ -382,8 +412,43 @@
                         },
                     ]"
                 />
+                <FayeProjectFiles
+                    v-if="fileHome"
+                    :key="data.id"
+                    :releases="versions"
+                    :kind="data.project_type"
+                    :target="fileTarget"
+                    :installed="
+                        (fileTarget &&
+                            contentSelection.installedFile(fileTarget.id, cartProjectKey)) ||
+                        installedVersion
+                    "
+                    :loading="versionsLoading"
+                    :resolving="
+                        !classificationFailed &&
+                        !supplementalFailed &&
+                        (!projectClassificationReady || fileTargetPending)
+                    "
+                    :busy="
+                        !!pendingFile ||
+                        installButtonLoading ||
+                        !projectClassificationReady ||
+                        !versionsReady ||
+                        !instanceReady ||
+                        fileTargetPending
+                    "
+                    :pending="pendingFile"
+                    :queued="
+                        fileTarget
+                            ? contentSelection.queuedFile(fileTarget.id, cartProjectKey)
+                            : null
+                    "
+                    has-details
+                    @install="installFile"
+                    @details="openFileDetails"
+                />
                 <ProjectPageSkeleton
-                    v-if="versionsLoading && (onVersionsPage || route.params.version)"
+                    v-else-if="versionsLoading && (onVersionsPage || route.params.version)"
                     variant="versions"
                 />
                 <RouterView
@@ -392,9 +457,11 @@
                     :versions="versions"
                     :members="members"
                     :instance="instance"
-                    :install="install"
+                    :install="route.name === 'Version' ? installFile : install"
                     :installed="installed"
-                    :installing="installing || instanceContextLoading"
+                    :installing="
+                        installing || instanceContextLoading || !!pendingFile || fileTargetPending
+                    "
                     :installed-version="installedVersion"
                     :translation-active="translationActive"
                     :translations="translations"
@@ -416,7 +483,12 @@
             :selected-count="contentSelection.selectedCount.value"
             :install-current="contentSelection.installSelected"
             :clear-current="contentSelection.clear"
-            @select="contentSelection.setTarget"
+            @select="
+                (game) => {
+                    contentSelection.setTarget(game)
+                    void contentSelection.refreshInstalledIdentities().catch(handleError)
+                }
+            "
         />
         <ContextMenu ref="options" @option-clicked="handleOptionsClick">
             <template #install>
@@ -494,6 +566,10 @@ import { useRoute, useRouter } from 'vue-router'
 
 import { SwapIcon } from '@/assets/icons/index.js'
 import BrowseInstanceSelector from '@/components/browse/BrowseInstanceSelector.vue'
+import FayeFileHeader from '@/components/faye/FayeFileHeader.vue'
+import FayeProjectFiles from '@/components/faye/FayeProjectFiles.vue'
+import { useFayeText } from '@/components/faye/messages'
+import { selectedFile } from '@/components/faye/quickFile'
 import CreateModpackServerModal from '@/components/multiplayer/servers/modpack/CreateModpackServerModal.vue'
 import ContextMenu from '@/components/ui/ContextMenu.vue'
 import InstanceIndicator from '@/components/ui/InstanceIndicator.vue'
@@ -554,6 +630,7 @@ const { addNotification, handleError } = injectNotificationManager()
 const popupNotificationManager = injectPopupNotificationManager()
 const { install: installVersion } = injectContentInstall()
 const contentSelection = injectContentSelection()
+const ft = useFayeText()
 const route = useRoute()
 const previewTitle = computed(() => readProjectPreviewTitle(route.path))
 const router = useRouter()
@@ -837,6 +914,13 @@ function buildBrowseHref(path) {
     return qs ? `${path}?${qs}` : path
 }
 
+const fileHome = computed(() => route.name === 'ProjectFiles' && !isServerProject.value)
+const projectAboutHref = computed(() => buildProjectHref(`/project/${route.params.id}/about`))
+const fileAuthor = computed(() => {
+    const owner =
+        members.value.find((member) => member.role?.toLowerCase() === 'owner') ?? members.value[0]
+    return organization.value?.name || owner?.user?.name || owner?.user?.username || ''
+})
 const projectDescriptionHref = computed(() => buildProjectHref(`/project/${route.params.id}`))
 const versionsHref = computed(() =>
     buildProjectHref(`/project/${route.params.id}/versions`, {
@@ -878,6 +962,20 @@ const cartEligible = computed(
         ['mod', 'resourcepack', 'datapack', 'shader'].includes(data.value.project_type),
 )
 const cartTarget = computed(() => contentSelection.targetInstance.value)
+const pendingFile = ref(null)
+const selectingTarget = ref(false)
+const fileTarget = computed(() =>
+    data.value?.project_type === 'modpack'
+        ? null
+        : route.query.i
+          ? instance.value
+          : cartTarget.value,
+)
+const fileTargetPending = computed(
+    () =>
+        data.value?.project_type !== 'modpack' &&
+        (selectingTarget.value || instanceContextLoading.value),
+)
 const cartProjectKey = computed(() =>
     data.value ? makeContentSelectionKey('modrinth', data.value.id) : '',
 )
@@ -886,8 +984,14 @@ const cartProjectSelected = computed(
 )
 
 async function syncContentSelectionTarget(isCurrent = () => true) {
-    if (!fromBrowse.value && !route.query.i) return
-    await contentSelection.refreshInstances(instance.value?.id ?? null, isCurrent)
+    if (!fromBrowse.value && !route.query.i && !fileHome.value && route.name !== 'Version') return
+    if (data.value?.project_type === 'modpack' || isServerProject.value) return
+    selectingTarget.value = true
+    try {
+        await contentSelection.refreshInstances(instance.value?.id ?? null, isCurrent)
+    } finally {
+        if (isCurrent()) selectingTarget.value = false
+    }
     if (isCurrent()) await contentSelection.refreshInstalledIdentities()
 }
 
@@ -1417,6 +1521,8 @@ let projectLoadVersion = 0
 
 async function loadProjectPage() {
     const loadVersion = ++projectLoadVersion
+    pendingFile.value = null
+    selectingTarget.value = false
     loading.value = true
     loadFailed.value = false
     data.value = null
@@ -1486,7 +1592,77 @@ watch([() => route.params.id, () => route.query.i], () => {
     }
 })
 
+function openFileDetails(id) {
+    return router.push(
+        buildProjectHref(`/project/${route.params.id}/version/${encodeURIComponent(id)}`),
+    )
+}
+
+async function installFile(id) {
+    if (
+        !id ||
+        !data.value ||
+        pendingFile.value ||
+        installButtonLoading.value ||
+        fileTargetPending.value ||
+        !instanceReady.value ||
+        !versionsReady.value ||
+        !projectClassificationReady.value ||
+        isServerProject.value ||
+        !versions.value.some((v) => v.id === id)
+    )
+        return
+    const version = projectLoadVersion
+    const projectId = data.value.id
+    const target = fileTarget.value?.id ?? null
+    pendingFile.value = id
+    const selectedKey = cartProjectKey.value
+    const settle = (release) => {
+        if (version !== projectLoadVersion || pendingFile.value !== id) return
+        pendingFile.value = null
+        // The callback means the job was queued. Completion belongs to the download manager.
+        if (
+            release &&
+            target &&
+            target === cartTarget.value?.id &&
+            contentSelection.items.value.get(cartProjectKey.value)?.versionId === id
+        ) {
+            contentSelection.remove(cartProjectKey.value)
+        }
+    }
+    try {
+        await installVersion(
+            projectId,
+            id,
+            target,
+            'ProjectPage',
+            settle,
+            (profile) => router.push(`/instance/${profile}`),
+            {
+                onQueued: (jobId) => {
+                    if (target) contentSelection.recordFileJob(target, selectedKey, id, jobId)
+                },
+                quickFile: fileHome.value
+                    ? selectedFile(
+                          'modrinth',
+                          projectId,
+                          data.value.title,
+                          fileTarget.value,
+                          versions.value.find((v) => v.id === id),
+                      )
+                    : undefined,
+            },
+        )
+    } catch (error) {
+        settle()
+        handleError(error)
+    }
+}
+
 async function install(version) {
+    if (route.name === 'Version' && typeof route.params.version === 'string')
+        return installFile(route.params.version)
+
     if (!projectClassificationReady.value || !versionsReady.value || !instanceReady.value) return
     if (cartEligible.value && !cartTarget.value) {
         await contentSelection.refreshInstances()
